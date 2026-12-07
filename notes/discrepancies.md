@@ -50,6 +50,7 @@
 | 23 | `azd ai eval init` と azure.yaml | help: Existing entries are never replaced | 実行: 既存の項目の値は保つが、azure.yaml 全体を書き直す（インデント 4、キーをアルファベット順、コメントはすべて消える） | 値は保たれる。コメントは消える（手で戻した） |
 | 24 | 最適化の対象の自動選択 | 概要・実行: ホスト型では `instructions.md`・`skills/`・`tools.json` があれば対象が自動で有効になる | CLI のコード（`optimize.go`）: ベースラインから対象を導く処理（`DeriveTargetAttributes`）は対話モードで設定を確認したときだけ動く。`--no-prompt` では対象を送らず、サービスの自動判定に任せる | Run B の実測（`--eval`・`--no-prompt`）: ベースラインにスキル 2 つとツール 5 つを送ったが、作られたジョブの対象は `instructions` だけ |
 | 25 | 変更の理由 | SDK: 候補に `rationale` と付属ファイル（例: `trace_analysis`）が付く | — | Run A の実測: 3 候補とも `rationale` は空、`results.json` の `optimizationReasoning` は null。付属ファイルは `config.json` と `results.json` だけ |
+| 26 | 全件評価の行 | 費用: 候補ごとに同じデータセットの全行で評価する。GEPA 論文: 受理した候補はパレート集合の全件で評価する | — | 実測（`data/derived/<run>/candidates.json` の `full_evaluation`）: 候補を生んだ screening の行と同じ番号の行が全件評価から外れた。Run A の候補 1（screening: train-21/05/03）は val-03/05、候補 2（train-09/02/14）は val-02/09 が外れ、候補 3（train-25/25/14）は 12 行すべて。Run B の候補（train-19/07/06）は train-06/07/19 が外れた。行には `name` があり名前は違うので、行を位置で扱っていると考えられる。外れた候補の `avgScore`（0.570、0.666、0.534）は評価した行の平均（0.539、0.687、0.519）と合わない。全件の行数で割った平均とみると、外れた行の分の値が足されているが、ベースラインの値ではない（screening の値と考えると説明がつくが、screening の基準の点数が取れないので確かめられない）。同じ行で比べると、Run B の候補 0.519 に対しベースライン 0.522 |
 
 ## コードを読んで分かったこと（記事で「コード上の記述」として扱う）
 

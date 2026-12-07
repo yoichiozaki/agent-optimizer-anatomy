@@ -21,6 +21,17 @@
         "size_in_bytes": 164578
       }
     ],
+    "full_evaluation": {
+      "rows": 25,
+      "of": 25,
+      "missing_rows": [],
+      "screening_rows": [],
+      "avg_score": 0.5134000000000001,
+      "mean_of_rows": 0.5134,
+      "implied_sum_for_missing": 0.0,
+      "baseline_sum_for_missing": 0,
+      "baseline_mean_on_same_rows": 0.5134
+    },
     "fingerprints": {
       "config": "f6c7f6518fd0",
       "instructions": "e5b943734acb",
@@ -180,6 +191,25 @@
         "size_in_bytes": 175031
       }
     ],
+    "full_evaluation": {
+      "rows": 22,
+      "of": 25,
+      "missing_rows": [
+        "train-06",
+        "train-07",
+        "train-19"
+      ],
+      "screening_rows": [
+        "train-19",
+        "train-07",
+        "train-06"
+      ],
+      "avg_score": 0.5344,
+      "mean_of_rows": 0.518864,
+      "implied_sum_for_missing": 1.945,
+      "baseline_sum_for_missing": 1.355,
+      "baseline_mean_on_same_rows": 0.521818
+    },
     "fingerprints": {
       "config": "c7b8e3ef6bd4",
       "instructions": "4b9b7be9847d",

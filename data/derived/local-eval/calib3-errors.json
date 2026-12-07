@@ -1,0 +1,19 @@
+{
+  "tags": [
+    "calib3-baseline-train-r2",
+    "calib3-baseline-val-r3"
+  ],
+  "runs": 86,
+  "exact": 52,
+  "wrong_by_field": {
+    "decision": 3,
+    "violations": 10,
+    "reimbursable_jpy": 34,
+    "approver": 4
+  },
+  "reimbursable_errors": {
+    "arithmetic": 21,
+    "off_by_1_to_3_yen": 7,
+    "follows_own_violations": 6
+  }
+}

@@ -40,7 +40,8 @@ Microsoft Foundry の Agent Optimizer が、ホスト型エージェントに対
 | ホールドアウトの正解率（4 項目一致、25 行 × 3 回） | 40.0% → 48.0%（差の 95% 区間 −5.3〜+22.7 ポイント） | 38.7% → 37.3%（−17.3〜+14.7 ポイント） |
 | モデルの費用（小売価格で換算） | 277 円 | 151 円 |
 
-- 各ラウンドで、親と子に同じ訓練用の 3 行を解かせ、子が上回ったときだけ全件で評価していました（GEPA と同じ形）。書き換える部品は 1 ラウンドに 1 つで、指示文、スキル 2 つ、ツールの順に回ります。
+- 各ラウンドで、親と子に同じ訓練用の 3 行を解かせ、子が受理されたときだけ全件で評価していました（GEPA と同じ形）。書き換える部品は 1 ラウンドに 1 つで、指示文、スキル 2 つ、ツールの順に回ります。
+- 全件評価からは、候補を生んだ screening の行と同じ番号の行が外れました。外れた候補の点数は評価した行の平均と合わず、同じ行で比べると、Run B の候補はベースラインを上回っていませんでした（`data/derived/<run>/candidates.json` の `full_evaluation`）。
 - 試行ごとに、デプロイ済みの版を写した一時版（`draft-<ミリ秒>`）が作られます。`load_config()` は `OPTIMIZATION_CANDIDATE_ID` と `OPTIMIZATION_RESOLVE_ENDPOINT` を使って Resolver API から設定を取り、`OPTIMIZATION_CONFIG` は使われませんでした。
 - `task_adherence` の採点役に渡るのは依頼文と最終回答だけで、合否は正解とほとんど関係がありませんでした。受理を左右していたのは、期待する値を書いた行ごとの基準（criteria）の採点です。
 - 行ごとの基準の採点は、費用のページの式にも見積もり API にも入っておらず、Run A では総額の 4 割を占めました。
@@ -117,6 +118,7 @@ done
 uv run python -m analysis.canaries --derived data/derived/run-a --run data/raw/run-a
 uv run python -m analysis.costs --run data/raw/run-a --prices data/raw/prices-2026-12-07.json --rows 12 --candidates 3 --out data/derived/run-a
 uv run python -m analysis.costs --run data/raw/run-b --prices data/raw/prices-2026-12-07.json --rows 25 --candidates 1 --out data/derived/run-b
+uv run python -m analysis.calibration --tags calib3-baseline-train-r2 calib3-baseline-val-r3 --out data/derived/local-eval/calib3-errors.json
 ```
 
 ### ホールドアウトでの比較（課金あり）

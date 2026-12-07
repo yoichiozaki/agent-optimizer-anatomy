@@ -12,10 +12,18 @@ import json
 import re
 from pathlib import Path
 
+from analysis.requests import load_jsonl
+
 # Static per-call token assumptions from the Learn cost page.
 STATIC_TOKENS = {"agent": (2_000, 400), "evaluation": (3_000, 120), "optimization": (6_000, 2_000)}
-# The cost page's worked example: 12 reflection calls for 2 candidates.
+# The cost page gives no reflection count ("determined by the optimization algorithm"); its worked
+# example has 12 reflection calls for 2 candidates, so the static estimate assumes 6 per candidate.
 REFLECTIONS_PER_CANDIDATE = 6
+# Hosted agent container compute, from https://azure.microsoft.com/pricing/details/foundry-agent-service/
+# (checked 2026-12-07), and the container size and idle timeout in azure.yaml.
+HOSTED_USD_PER_VCPU_HOUR = 0.0994
+HOSTED_USD_PER_GIB_HOUR = 0.0118
+CONTAINER_VCPU, CONTAINER_GIB, IDLE_TIMEOUT_S = 0.5, 1.0, 120
 
 
 def price_of(prices: dict, model: str | None) -> dict | None:
@@ -83,6 +91,21 @@ def judge_calls(run: Path) -> dict:
             "input_tokens": sum(u[0] for u in usage), "output_tokens": sum(u[1] for u in usage)}
 
 
+def hosted_compute(events: list[dict], prices: dict) -> dict:
+    """Container time per session, from process start to its last response plus the idle timeout.
+
+    An estimate from observed times, not a bill: the job result reports no compute.
+    """
+    from analysis.timeline import _ts, processes
+
+    sessions = [p for p in processes(events, {}) if p["last_request_end"]]
+    seconds = sum(_ts(p["last_request_end"]) - _ts(p["process_start"]) + IDLE_TIMEOUT_S for p in sessions)
+    usd = seconds / 3600 * (CONTAINER_VCPU * HOSTED_USD_PER_VCPU_HOUR + CONTAINER_GIB * HOSTED_USD_PER_GIB_HOUR)
+    jpy_per_usd = next(e["input_jpy"] / e["input_usd"] for e in prices["models"].values() if e.get("input_usd"))
+    return {"sessions": len(sessions), "seconds": round(seconds), "vcpu": CONTAINER_VCPU, "gib": CONTAINER_GIB,
+            "cost_usd": round(usd, 4), "cost_jpy": round(usd * jpy_per_usd, 1)}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--run", type=Path, required=True)
@@ -105,6 +128,8 @@ def main() -> None:
         "estimate_api": json.loads(estimate_path.read_text(encoding="utf-8")) if estimate_path.exists() else None,
         "measured": measured(job, prices, models),
         "judge_calls_in_eval_runs": judge_calls(args.run) if (args.run / "eval_runs").is_dir() else None,
+        "hosted_compute_estimate": hosted_compute(load_jsonl(args.run / "agent_events.jsonl"), prices)
+        if (args.run / "agent_events.jsonl").exists() else None,
         "prices": {"date": prices["date"], "region": prices["region"]},
     }
     report["measured_total_jpy"] = round(sum(r["cost_jpy"] or 0 for r in report["measured"]), 2)
@@ -112,7 +137,8 @@ def main() -> None:
     (args.out / "costs.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n",
                                          encoding="utf-8", newline="\n")
     print(json.dumps({k: report[k] for k in ("static_formula", "measured", "judge_calls_in_eval_runs",
-                                              "measured_total_jpy")}, ensure_ascii=False, indent=2))
+                                              "hosted_compute_estimate", "measured_total_jpy")},
+                     ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

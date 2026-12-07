@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import statistics
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -55,6 +56,8 @@ def versions(version_poll: list[dict]) -> dict[str, dict]:
 
 def processes(events: list[dict], version_info: dict[str, dict]) -> list[dict]:
     starts = {e["process_id"]: e for e in events if e.get("event") == "process_start"}
+    resolver_ms = {e["process_id"]: e.get("elapsed_ms") for e in events
+                   if e.get("event") == "resolver_http" and e.get("process_id")}
     requests: dict[str, list[dict]] = {}
     for event in events:
         if event.get("event") in ("request_start", "request_end") and event.get("process_id"):
@@ -71,6 +74,7 @@ def processes(events: list[dict], version_info: dict[str, dict]) -> list[dict]:
             "session": (start.get("env_values") or {}).get("FOUNDRY_AGENT_SESSION_ID"),
             "version_created_at": created,
             "process_start": start["ts"],
+            "resolver_ms": resolver_ms.get(process_id),
             "first_request": min(begun) if begun else None,
             "last_request_end": max(ended) if ended else None,
             "requests": len(begun),
@@ -88,10 +92,14 @@ def main() -> None:
     args = parser.parse_args()
     version_poll = args.run / "agent_versions.poll.jsonl"
     version_info = versions(load_jsonl(version_poll)) if version_poll.exists() else {}
+    process_rows = processes(load_jsonl(args.run / "agent_events.jsonl"), version_info)
+    resolver = sorted(r["resolver_ms"] for r in process_rows if r["resolver_ms"] is not None)
     report = {
         "job_states": job_states(load_jsonl(args.run / "poll.jsonl")),
         "versions": version_info,
-        "processes": processes(load_jsonl(args.run / "agent_events.jsonl"), version_info),
+        "processes": process_rows,
+        "resolver_ms": {"calls": len(resolver), "min": resolver[0], "median": statistics.median(resolver),
+                        "max": resolver[-1]} if resolver else {},
     }
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "timeline.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n",

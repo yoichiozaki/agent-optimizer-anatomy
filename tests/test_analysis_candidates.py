@@ -1,4 +1,4 @@
-from analysis.candidates import apply_mutations, config_fingerprints, describe
+from analysis.candidates import apply_mutations, config_fingerprints, coverage, describe
 from analysis.canaries import find
 from analysis.costs import static_formula
 
@@ -48,3 +48,15 @@ def test_static_formula_reproduces_the_learn_worked_example():
     calls = {stage: v["calls"] for stage, v in static_formula(
         rows=20, candidates=2, evaluators=2, models={"agent": "gpt-4.1"}, prices=prices).items()}
     assert calls == {"agent": 60, "evaluation": 120, "optimization": 12}
+
+
+def test_coverage_reports_missing_rows_and_what_the_score_implies_for_them():
+    baseline = {"avg_score": 0.5, "rows": {"val-01": 0.2, "val-02": 0.4, "val-03": 0.9}}
+    # The candidate ran two of three rows, but its score is a mean over three.
+    candidate = {"avg_score": 0.6, "rows": {"val-01": 0.5, "val-03": 0.7}}
+    report = coverage(candidate, baseline, ["train-02", "train-07", "train-11"])
+    assert report["missing_rows"] == ["val-02"] and (report["rows"], report["of"]) == (2, 3)
+    assert report["mean_of_rows"] == 0.6
+    assert report["implied_sum_for_missing"] == 0.6  # 0.6 * 3 - (0.5 + 0.7)
+    assert report["baseline_sum_for_missing"] == 0.4
+    assert report["baseline_mean_on_same_rows"] == 0.55

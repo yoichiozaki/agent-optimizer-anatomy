@@ -89,6 +89,26 @@ def _schema(parameters: dict | None) -> dict:
     return stripped
 
 
+def _description_chars(value) -> int:
+    """Characters in every "description" of a JSON schema, nested properties included."""
+    if isinstance(value, dict):
+        own = len(value["description"]) if isinstance(value.get("description"), str) else 0
+        return own + sum(_description_chars(v) for k, v in value.items() if k != "description")
+    if isinstance(value, list):
+        return sum(_description_chars(v) for v in value)
+    return 0
+
+
+def sizes(config: dict) -> dict:
+    """Length of each rewritable text, as served (the service's "(no parameters)" included)."""
+    tools = [tool.get("function") or tool for tool in config.get("tools") or []]
+    return {
+        "instructions_chars": len(config.get("instructions") or ""),
+        "tool_text_chars": sum(_description_chars(tool) for tool in tools),
+        "skill_body_chars": {s["name"]: len(s.get("body") or "") for s in config.get("skills") or []},
+    }
+
+
 def changes(baseline: dict, config: dict) -> dict:
     result: dict = {}
     if baseline.get("instructions") != config.get("instructions"):
@@ -174,6 +194,7 @@ def attempts(events: list[dict], answers: dict, canary_patterns: dict[str, list[
             "first_seen": entry["first_seen"],
             "is_baseline": version == baseline_version,
             "changes": changes(baseline, config),
+            "sizes": sizes(config),
             "screening": screening(block_list, entry["config_fp"]) if version != baseline_version else {},
             "markers": {where: hits for where, text in texts.items() if (hits := find(canary_patterns, text))},
         })

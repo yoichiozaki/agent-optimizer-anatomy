@@ -21,6 +21,17 @@
         "size_in_bytes": 75597
       }
     ],
+    "full_evaluation": {
+      "rows": 12,
+      "of": 12,
+      "missing_rows": [],
+      "screening_rows": [],
+      "avg_score": 0.6791666666666667,
+      "mean_of_rows": 0.679167,
+      "implied_sum_for_missing": 0.0,
+      "baseline_sum_for_missing": 0,
+      "baseline_mean_on_same_rows": 0.679167
+    },
     "fingerprints": {
       "config": "f6c7f6518fd0",
       "instructions": "e5b943734acb",
@@ -180,6 +191,24 @@
         "size_in_bytes": 76963
       }
     ],
+    "full_evaluation": {
+      "rows": 10,
+      "of": 12,
+      "missing_rows": [
+        "val-03",
+        "val-05"
+      ],
+      "screening_rows": [
+        "train-21",
+        "train-05",
+        "train-03"
+      ],
+      "avg_score": 0.57,
+      "mean_of_rows": 0.539,
+      "implied_sum_for_missing": 1.45,
+      "baseline_sum_for_missing": 2.0,
+      "baseline_mean_on_same_rows": 0.615
+    },
     "fingerprints": {
       "config": "d3d3b837bef2",
       "instructions": "e5b943734acb",
@@ -381,6 +410,24 @@
         "size_in_bytes": 77664
       }
     ],
+    "full_evaluation": {
+      "rows": 10,
+      "of": 12,
+      "missing_rows": [
+        "val-02",
+        "val-09"
+      ],
+      "screening_rows": [
+        "train-09",
+        "train-02",
+        "train-14"
+      ],
+      "avg_score": 0.66625,
+      "mean_of_rows": 0.687,
+      "implied_sum_for_missing": 1.125,
+      "baseline_sum_for_missing": 1.525,
+      "baseline_mean_on_same_rows": 0.6625
+    },
     "fingerprints": {
       "config": "adc69428790d",
       "instructions": "e5b943734acb",
@@ -583,6 +630,21 @@
         "size_in_bytes": 100475
       }
     ],
+    "full_evaluation": {
+      "rows": 12,
+      "of": 12,
+      "missing_rows": [],
+      "screening_rows": [
+        "train-25",
+        "train-25",
+        "train-14"
+      ],
+      "avg_score": 0.7141666666666667,
+      "mean_of_rows": 0.714167,
+      "implied_sum_for_missing": 0.0,
+      "baseline_sum_for_missing": 0,
+      "baseline_mean_on_same_rows": 0.679167
+    },
     "fingerprints": {
       "config": "181b160b19d8",
       "instructions": "ff9b2f8a0330",

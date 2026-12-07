@@ -116,6 +116,14 @@
     "input_tokens": 197682,
     "output_tokens": 12447
   },
+  "hosted_compute_estimate": {
+    "sessions": 22,
+    "seconds": 3890,
+    "vcpu": 0.5,
+    "gib": 1.0,
+    "cost_usd": 0.0665,
+    "cost_jpy": 10.6
+  },
   "prices": {
     "date": "2026-12-07",
     "region": "eastus2"

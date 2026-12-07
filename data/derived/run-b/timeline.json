@@ -129,6 +129,7 @@
       "session": "s-07aea223-f6c0-415c-b9f2-95a24a95bc4e",
       "version_created_at": "2026-12-07T13:44:41+00:00",
       "process_start": "2026-12-07T13:52:12.763+00:00",
+      "resolver_ms": null,
       "first_request": "2026-12-07T13:52:14.700+00:00",
       "last_request_end": "2026-12-07T13:57:25.955+00:00",
       "requests": 25,
@@ -142,6 +143,7 @@
       "session": "s-6ce1f4eb-e89c-47c1-9498-e2fc1cd9a5a3",
       "version_created_at": "2026-12-07T13:44:41+00:00",
       "process_start": "2026-12-07T13:59:47.973+00:00",
+      "resolver_ms": null,
       "first_request": "2026-12-07T13:59:50.097+00:00",
       "last_request_end": "2026-12-07T14:00:27.371+00:00",
       "requests": 3,
@@ -155,6 +157,7 @@
       "session": "s-fa895498-88ac-43f7-b038-329fbf915f80",
       "version_created_at": "2026-12-07T14:01:09+00:00",
       "process_start": "2026-12-07T14:02:11.254+00:00",
+      "resolver_ms": 214.3,
       "first_request": "2026-12-07T14:02:13.115+00:00",
       "last_request_end": "2026-12-07T14:03:05.216+00:00",
       "requests": 3,
@@ -168,6 +171,7 @@
       "session": "s-699514db-25ff-4392-904d-dbdd29ad9715",
       "version_created_at": "2026-12-07T13:44:41+00:00",
       "process_start": "2026-12-07T14:03:37.471+00:00",
+      "resolver_ms": null,
       "first_request": "2026-12-07T14:03:39.240+00:00",
       "last_request_end": "2026-12-07T14:04:15.096+00:00",
       "requests": 3,
@@ -181,6 +185,7 @@
       "session": "s-0c30174d-de8f-438c-8ee9-2a61305c674a",
       "version_created_at": "2026-12-07T14:04:57+00:00",
       "process_start": "2026-12-07T14:05:59.273+00:00",
+      "resolver_ms": 802.7,
       "first_request": "2026-12-07T14:06:01.935+00:00",
       "last_request_end": "2026-12-07T14:06:53.610+00:00",
       "requests": 3,
@@ -194,6 +199,7 @@
       "session": "s-7336c4cb-6ef0-4b38-84b2-7004c78445b7",
       "version_created_at": "2026-12-07T14:04:57+00:00",
       "process_start": "2026-12-07T14:07:23.690+00:00",
+      "resolver_ms": 191.8,
       "first_request": "2026-12-07T14:07:25.528+00:00",
       "last_request_end": "2026-12-07T14:13:49.729+00:00",
       "requests": 22,
@@ -201,5 +207,11 @@
       "process_to_first_request_s": 1.8,
       "batch_s": 384.2
     }
-  ]
+  ],
+  "resolver_ms": {
+    "calls": 3,
+    "min": 191.8,
+    "median": 214.3,
+    "max": 802.7
+  }
 }

@@ -44,7 +44,8 @@ def main() -> None:
             for result in item.get("results") or []:
                 if request and "exact" in request:
                     adherence.append((bool(result.get("passed")), bool(request["exact"])))
-                reasons["no_evidence" if NO_EVIDENCE.search(result.get("reason") or "") else "other"] += 1
+                cites = "no_evidence" if NO_EVIDENCE.search(result.get("reason") or "") else "other"
+                reasons[(result.get("label") or ("pass" if result.get("passed") else "fail"), cites)] += 1
 
     criteria: dict[str, list[tuple[bool, bool]]] = {name: [] for name in CRITERIA_FIELDS}
     for path in sorted((args.run / "files").glob("*/results.json")):
@@ -58,7 +59,9 @@ def main() -> None:
 
     report = {
         "task_adherence_vs_exact": table(adherence),
-        "task_adherence_reasons": dict(reasons),
+        # Reasons that mention missing tool evidence, split by verdict: a pass can mention it without penalizing.
+        "task_adherence_reasons": {label: {cites: reasons[(label, cites)] for cites in ("no_evidence", "other")}
+                                   for label in sorted({label for label, _ in reasons})},
         "criteria_vs_fields": {name: table(pairs) for name, pairs in criteria.items()},
     }
     (args.derived / "judge.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n",

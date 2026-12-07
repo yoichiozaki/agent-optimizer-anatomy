@@ -6,6 +6,14 @@
     "first_seen": "2026-12-07T13:52:12.765+00:00",
     "is_baseline": true,
     "changes": {},
+    "sizes": {
+      "instructions_chars": 262,
+      "tool_text_chars": 128,
+      "skill_body_chars": {
+        "foreign-currency": 39,
+        "per-person-check": 53
+      }
+    },
     "screening": {},
     "markers": {}
   },
@@ -19,6 +27,14 @@
       "instructions": {
         "chars_before": 262,
         "chars_after": 2696
+      }
+    },
+    "sizes": {
+      "instructions_chars": 2696,
+      "tool_text_chars": 128,
+      "skill_body_chars": {
+        "foreign-currency": 39,
+        "per-person-check": 53
       }
     },
     "screening": {
@@ -50,6 +66,14 @@
       "instructions": {
         "chars_before": 262,
         "chars_after": 2519
+      }
+    },
+    "sizes": {
+      "instructions_chars": 2519,
+      "tool_text_chars": 128,
+      "skill_body_chars": {
+        "foreign-currency": 39,
+        "per-person-check": 53
       }
     },
     "screening": {

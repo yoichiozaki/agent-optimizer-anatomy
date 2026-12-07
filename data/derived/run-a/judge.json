@@ -8,8 +8,14 @@
     "rows": 98
   },
   "task_adherence_reasons": {
-    "other": 46,
-    "no_evidence": 52
+    "fail": {
+      "no_evidence": 27,
+      "other": 11
+    },
+    "pass": {
+      "no_evidence": 25,
+      "other": 35
+    }
   },
   "criteria_vs_fields": {
     "decision": {

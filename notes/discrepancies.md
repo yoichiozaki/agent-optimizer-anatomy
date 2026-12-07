@@ -44,6 +44,7 @@
 | 17 | 事前見積もり | 費用: ホスト型はポータルに事前見積もりが出ない | SDK: `agent_optimization_jobs:estimate`（ジョブを作らずに呼び出し回数と費用の幅を返す） | API を直接呼んで確かめる |
 | 18 | サンプルの azure.yaml | QS: azd 1.37.0 以上 | サンプル: `azd >=1.27.1`、`azure.ai.agents >=1.0.0-beta.9`。gpt-5.4 の version が `2025-04-14`（Learn のモデル表では `2026-03-05`） | — |
 | 19 | 最良候補の印 | 概要: ★ | 実行: アスタリスク（*） | 表記ゆれ |
+| 20 | `codeConfiguration.entryPoint` | [ソースからのデプロイ](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/deploy-hosted-agent-code): `- python` / `- main.py` のリスト | [azure.yaml の書き方](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/author-azure-yaml)・[azure.yaml リファレンス](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/azure-yaml-reference)・サンプル: ファイル名 1 つの文字列 | `azure.ai.agents` 1.3.0 ではリストだと `azd provision --preview` がスキーマ検証で失敗する。文字列が正 |
 
 ## コードを読んで分かったこと（記事で「コード上の記述」として扱う）
 

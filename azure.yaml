@@ -9,7 +9,8 @@ services:
   ai-project:
     host: azure.ai.project
     deployments:
-      # Agent model
+      # Capacities are rate limits (K TPM), not cost; pay-as-you-go bills per token.
+      # Agent model (non-reasoning, so temperature 0 works; retires 2027-04-14)
       - name: gpt-4.1-mini
         model:
           format: OpenAI
@@ -17,17 +18,18 @@ services:
           version: '2025-04-14'
         sku:
           name: GlobalStandard
-          capacity: 100
-      # Eval (judge) model
+          capacity: 200
+      # Eval (judge) model. DataZoneStandard has its own quota; the author's
+      # Global Standard quota for gpt-5.4-mini was taken by other deployments.
       - name: gpt-5.4-mini
         model:
           format: OpenAI
           name: gpt-5.4-mini
           version: '2026-03-17'
         sku:
-          name: GlobalStandard
-          capacity: 100
-      # Optimization (reflection) model
+          name: DataZoneStandard
+          capacity: 200
+      # Optimization (reflection) model; a single reflection prompt can be large.
       - name: gpt-5.4
         model:
           format: OpenAI
@@ -35,7 +37,7 @@ services:
           version: '2026-03-05'
         sku:
           name: GlobalStandard
-          capacity: 50
+          capacity: 300
   expense-review-agent:
     host: azure.ai.agent
     project: src/expense-review-agent
@@ -48,9 +50,8 @@ services:
     description: Reviews expense reports with read-only mock tools and records what Agent Optimizer does to it.
     codeConfiguration:
       runtime: python_3_13
-      entryPoint:
-        - python
-        - main.py
+      # A string here; the Learn code-deploy page shows a list, which azure.ai.agents 1.3.0 rejects.
+      entryPoint: main.py
       dependencyResolution: remote_build
     protocols:
       - protocol: responses

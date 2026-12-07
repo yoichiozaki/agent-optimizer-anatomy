@@ -28,6 +28,8 @@ Microsoft Foundry の Agent Optimizer が、ホスト型エージェントに対
 
 課金が発生します。目安は [記事](https://yoichiozaki.github.io/) を参照してください。サブスクリプションが Agent Optimizer の許可リストに入っている必要があります。
 
+モデルは `azure.yaml` で 3 つデプロイします。エージェントは gpt-4.1-mini です。推論モデルではないので temperature 0 で動かせます（2027-04-14 に提供終了予定）。採点役は gpt-5.4-mini、反省役（最適化）は gpt-5.4 です。作者のサブスクリプションでは gpt-5.4-mini の Global Standard クォータがほかのデプロイで埋まっていたため、採点役だけ DataZoneStandard にしています（単価は 1 割高い）。
+
 ```sh
 uv sync
 uv run pytest                                   # 規程の参照実装・データ・採点・ループのテスト

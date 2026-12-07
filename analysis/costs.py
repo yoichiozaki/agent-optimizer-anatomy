@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from pathlib import Path
 
 # Static per-call token assumptions from the Learn cost page.
@@ -18,10 +19,11 @@ REFLECTIONS_PER_CANDIDATE = 6
 
 
 def price_of(prices: dict, model: str | None) -> dict | None:
+    """Price entry for a deployment name or a versioned model name such as gpt-5.4-mini-2026-03-17."""
     if not model:
         return None
     for name, entry in prices["models"].items():
-        if model == name or model.startswith(name):
+        if model == name or re.fullmatch(re.escape(name) + r"-\d{4}-\d{2}-\d{2}", model):
             return entry
     return None
 

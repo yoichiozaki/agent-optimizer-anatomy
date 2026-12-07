@@ -14,16 +14,16 @@ import requests
 
 ROOT = Path(__file__).resolve().parents[1]
 API = "https://prices.azure.com/api/retail/prices"
-# meterName prefixes for Global Standard input / output / cached input per 1M tokens
+# Deployment name -> (SKU in azure.yaml, meterName prefixes for input / output / cached input per 1M tokens)
 METERS = {
-    "gpt-5.4": ("5.4 inp Gl", "5.4 opt Gl", "5.4 cd inp Gl"),
-    "gpt-5.4-mini": ("5.4 mini Inp Gl", "5.4 mini Opt Gl", "5.4 mini cd Inp Gl"),
-    "gpt-4.1-mini": ("gpt 4.1 mini Inp glbl", "gpt 4.1 mini Outp glbl", "gpt 4.1 mini cached Inp glbl"),
+    "gpt-5.4": ("GlobalStandard", ("5.4 inp Gl", "5.4 opt Gl", "5.4 cd inp Gl")),
+    "gpt-5.4-mini": ("DataZoneStandard", ("5.4 mini Inp Dz", "5.4 mini Opt Dz", "5.4 mini cd Inp Dz")),
+    "gpt-4.1-mini": ("GlobalStandard", ("gpt 4.1 mini Inp glbl", "gpt 4.1 mini Outp glbl", "gpt 4.1 mini cached Inp glbl")),
 }
 
 
 def fetch(region: str, currency: str) -> list[dict]:
-    names = [name for triple in METERS.values() for name in triple]
+    names = [name for _, triple in METERS.values() for name in triple]
     clauses = " or ".join(f"meterName eq '{name} Tokens'" for name in names) + " or " + " or ".join(
         f"meterName eq '{name} 1M Tokens'" for name in names)
     params = {"api-version": "2023-01-01-preview", "currencyCode": f"'{currency}'",
@@ -48,8 +48,8 @@ def main() -> None:
     snapshot = {"date": date.today().isoformat(), "region": args.region, "unit": "per 1M tokens", "models": {}}
     for currency in ("USD", "JPY"):
         items = {item["meterName"]: item for item in fetch(args.region, currency)}
-        for model, (inp, out, cached) in METERS.items():
-            entry = snapshot["models"].setdefault(model, {})
+        for model, (sku, (inp, out, cached)) in METERS.items():
+            entry = snapshot["models"].setdefault(model, {"sku": sku})
             for kind, meter in (("input", inp), ("output", out), ("cached_input", cached)):
                 item = items.get(f"{meter} 1M Tokens") or items.get(f"{meter} Tokens")
                 if item:

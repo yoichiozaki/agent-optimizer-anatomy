@@ -4,6 +4,7 @@
   "unit": "per 1M tokens",
   "models": {
     "gpt-5.4": {
+      "sku": "GlobalStandard",
       "input_usd": 2.5,
       "output_usd": 15.0,
       "cached_input_usd": 0.25,
@@ -12,14 +13,16 @@
       "cached_input_jpy": 39.7737
     },
     "gpt-5.4-mini": {
-      "input_usd": 0.75,
-      "output_usd": 4.5,
-      "cached_input_usd": 0.075,
-      "input_jpy": 119.3213,
-      "output_jpy": 715.9275,
-      "cached_input_jpy": 11.9321
+      "sku": "DataZoneStandard",
+      "input_usd": 0.825,
+      "output_usd": 4.95,
+      "cached_input_usd": 0.0825,
+      "input_jpy": 131.2534,
+      "output_jpy": 787.5203,
+      "cached_input_jpy": 13.1253
     },
     "gpt-4.1-mini": {
+      "sku": "GlobalStandard",
       "input_usd": 0.4,
       "output_usd": 1.6,
       "cached_input_usd": 0.1,

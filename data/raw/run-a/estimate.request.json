@@ -1,0 +1,161 @@
+{
+  "optimization_model_configuration": {
+    "model": "gpt-5.4"
+  },
+  "optimization_configuration": {
+    "type": "agent_optimization",
+    "goal": "improve_quality",
+    "evaluation_configuration": {
+      "training_set": {
+        "type": "target_completion",
+        "source": {
+          "type": "dataset_reference",
+          "name": "expense-train",
+          "version": "2"
+        }
+      },
+      "validation_set": {
+        "type": "target_completion",
+        "source": {
+          "type": "dataset_reference",
+          "name": "expense-validation",
+          "version": "2"
+        }
+      },
+      "evaluators": [
+        {
+          "name": "builtin.task_adherence"
+        }
+      ],
+      "evaluation_model": {
+        "model": "gpt-5.4-mini"
+      },
+      "max_concurrent_agent_runs": 1
+    },
+    "candidate_search_configuration": {
+      "max_candidates": 3
+    },
+    "agent_optimization_space": {
+      "target_attributes": [
+        "instructions",
+        "tools",
+        "skills"
+      ]
+    },
+    "baseline_agent_configuration": {
+      "system_prompt": "あなたは株式会社コントソ経理部で、経費精算の一次審査を担当するアシスタントです。\n\n申請 ID を受け取ったら、ツールで申請の内容、申請者、経費の規程を確認し、規程に照らして明細を 1 件ずつ審査してください。規程に書かれていないことは推測で決めないでください。\n\n回答の最後に、次の 4 行をこの形式のまま書いてください。\n\n判定: 承認 または 差戻し\n違反明細: 違反のある明細の ID をカンマ区切りで（なければ「なし」）\n精算可能額: 〇〇円\n承認者: 課長、部長、本部長、役員のいずれか（差戻しの場合は「なし」）",
+      "current_model": "gpt-4.1-mini",
+      "skills": [
+        {
+          "name": "foreign-currency",
+          "description": "外貨建ての明細があるときに使う。",
+          "body": "# 外貨建ての明細の確認\n\n社内換算レートを取得して円に換算してから審査する。"
+        },
+        {
+          "name": "per-person-check",
+          "description": "交際費や会議費の明細を審査するときに使う。1 人あたりの金額を確認する。",
+          "body": "# 1 人あたりの金額の確認\n\n参加者の人数で金額を割って 1 人あたりの金額を出し、規程の上限と比べる。"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_expense_report",
+            "description": "経費申請の内容（申請者、申請日、明細）を取得する。",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "report_id": {
+                  "type": "string",
+                  "description": "申請 ID（例: EXP-2026-0001）"
+                }
+              },
+              "required": [
+                "report_id"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_employee",
+            "description": "社員の情報（氏名、所属、役職）を取得する。",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "employee_id": {
+                  "type": "string",
+                  "description": "社員番号"
+                }
+              },
+              "required": [
+                "employee_id"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_common_rules",
+            "description": "経費精算の共通ルールを取得する。",
+            "parameters": {
+              "type": "object",
+              "properties": {}
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_expense_policy",
+            "description": "経費区分ごとの規程を取得する。",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "category": {
+                  "type": "string",
+                  "description": "経費区分"
+                }
+              },
+              "required": [
+                "category"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_exchange_rate",
+            "description": "外貨の社内換算レートを取得する。",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "currency": {
+                  "type": "string",
+                  "description": "通貨"
+                },
+                "date": {
+                  "type": "string",
+                  "description": "日付"
+                }
+              },
+              "required": [
+                "currency",
+                "date"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "target_configuration": {
+    "type": "foundry_agent",
+    "name": "expense-review-agent",
+    "version": "2"
+  }
+}

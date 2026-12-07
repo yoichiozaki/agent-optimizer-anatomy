@@ -30,7 +30,10 @@ class Foundry:
         query = {"api-version": self.api_version, **(params or {})}
         response = requests.request(method, f"{self.endpoint}{path}", params=query, json=json_body,
                                     headers=self._headers(), timeout=120)
-        response.raise_for_status()
+        if not response.ok:
+            # The body carries the service's reason (for example, a subscription missing from the allowlist).
+            raise requests.HTTPError(f"{response.status_code} {method} {path}: {response.text[:2000]}",
+                                     response=response)
         return response
 
     def get_json(self, path: str, **params):

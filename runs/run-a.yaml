@@ -15,13 +15,13 @@ optimization_configuration:
       source:
         type: dataset_reference
         name: expense-train
-        version: "1"
+        version: "2"
     validation_set:
       type: target_completion
       source:
         type: dataset_reference
         name: expense-validation
-        version: "1"
+        version: "2"
     evaluators:
       - name: builtin.task_adherence
     evaluation_model:

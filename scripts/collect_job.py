@@ -22,7 +22,8 @@ from scripts.foundry import Foundry
 from scripts.redact import redact
 
 ROOT = Path(__file__).resolve().parents[1]
-TERMINAL = {"succeeded", "failed", "cancelled", "skipped"}
+TERMINAL = {"succeeded", "completed", "failed", "cancelled", "canceled", "skipped"}
+MAX_POLL_ERRORS = 30
 
 
 def _dump(path: Path, payload) -> None:
@@ -32,11 +33,23 @@ def _dump(path: Path, payload) -> None:
 
 def poll(api: Foundry, job_id: str, out: Path, interval: float) -> None:
     out.mkdir(parents=True, exist_ok=True)
+    errors = 0
     with (out / "poll.jsonl").open("a", encoding="utf-8", newline="\n") as handle:
         while True:
             observed = datetime.now(timezone.utc).isoformat(timespec="seconds")
-            job = api.get_json(f"/agent_optimization_jobs/{job_id}")
-            candidates = api.list_all(f"/agent_optimization_jobs/{job_id}/candidates", limit=100, order="asc")
+            try:
+                job = api.get_json(f"/agent_optimization_jobs/{job_id}")
+                candidates = api.list_all(f"/agent_optimization_jobs/{job_id}/candidates", limit=100, order="asc")
+            except Exception as exc:  # a transient failure must not end a long recording
+                errors += 1
+                handle.write(json.dumps({"observed_at": observed, "error": repr(exc)[:500]}) + "\n")
+                handle.flush()
+                print(f"{observed} poll error {errors}: {exc!r}"[:300], flush=True)
+                if errors >= MAX_POLL_ERRORS:
+                    raise
+                time.sleep(interval)
+                continue
+            errors = 0
             handle.write(json.dumps(redact({"observed_at": observed, "job": job, "candidates": candidates}),
                                     ensure_ascii=False) + "\n")
             handle.flush()

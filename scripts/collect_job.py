@@ -1,12 +1,15 @@
 """Record an optimization job from the service side.
 
-  poll  : snapshot the job and its candidates every few seconds until it ends
-  final : save the job, every candidate (with mutations, rationale, files), the
-          agent versions, and the per-row results of each candidate's eval run
+  poll     : snapshot the job and its candidates every few seconds until it ends
+  versions : record agent versions (drafts included) as they appear until the job ends
+  final    : save the job, every candidate (with mutations and files such as results.json),
+             the agent versions, and every run of the job's eval (baseline, candidate_N,
+             minibatch_N) with its per-row output
 
 Usage:
-  uv run python -m scripts.collect_job poll  <job_id> --run run-a
-  uv run python -m scripts.collect_job final <job_id> --run run-a --agent expense-review-agent
+  uv run python -m scripts.collect_job poll     <job_id> --run run-a
+  uv run python -m scripts.collect_job versions <job_id> --run run-a --agent expense-review-agent
+  uv run python -m scripts.collect_job final    <job_id> --run run-a --agent expense-review-agent
 """
 
 from __future__ import annotations
@@ -96,14 +99,24 @@ def poll_versions(api: Foundry, job_id: str, agent: str, out: Path, interval: fl
             time.sleep(interval)
 
 
-def _eval_output_items(eval_id: str, run_id: str) -> list:
+def _eval_client():
     from azure.ai.projects import AIProjectClient
     from azure.identity import DefaultAzureCredential
 
     client = AIProjectClient(endpoint=os.environ["FOUNDRY_PROJECT_ENDPOINT"], credential=DefaultAzureCredential())
-    openai_client = client.get_openai_client()
-    return [item.model_dump(mode="json") for item in
-            openai_client.evals.runs.output_items.list(eval_id=eval_id, run_id=run_id)]
+    return client.get_openai_client()
+
+
+def save_eval_runs(eval_id: str, out: Path) -> int:
+    """Every run of the job's eval (baseline, candidate_N, minibatch_N) with its per-row output items."""
+    client = _eval_client()
+    runs = sorted(client.evals.runs.list(eval_id=eval_id, limit=100), key=lambda r: r.created_at)
+    for run in runs:
+        items = [item.model_dump(mode="json") for item in
+                 client.evals.runs.output_items.list(eval_id=eval_id, run_id=run.id)]
+        _dump(out / "eval_runs" / f"{run.created_at}_{run.name}.json", {"run": run.model_dump(mode="json"),
+                                                                       "output_items": items})
+    return len(runs)
 
 
 def final(api: Foundry, job_id: str, out: Path, agent: str | None) -> None:
@@ -111,6 +124,7 @@ def final(api: Foundry, job_id: str, out: Path, agent: str | None) -> None:
     _dump(out / "job.json", job)
     listed = api.list_all(f"/agent_optimization_jobs/{job_id}/candidates", limit=100, order="asc", expand="mutations")
     _dump(out / "candidates.json", listed)
+    eval_ids = set()
     for summary in listed:
         candidate_id = summary["candidate_id"]
         detail = api.get_json(f"/agent_optimization_jobs/{job_id}/candidates/{candidate_id}")
@@ -124,16 +138,14 @@ def final(api: Foundry, job_id: str, out: Path, agent: str | None) -> None:
                 target.write_text(redact(response.content.decode("utf-8")), encoding="utf-8", newline="\n")
             except UnicodeDecodeError:
                 target.write_bytes(response.content)
-        evaluation = detail.get("evaluation") or {}
-        if evaluation.get("eval_id") and evaluation.get("eval_run_id"):
-            try:
-                items = _eval_output_items(evaluation["eval_id"], evaluation["eval_run_id"])
-                _dump(out / "eval_items" / f"{candidate_id}.json", items)
-            except Exception as exc:  # keep collecting the rest
-                print(f"eval items for {candidate_id}: {exc!r}")
+        if (detail.get("evaluation") or {}).get("eval_id"):
+            eval_ids.add(detail["evaluation"]["eval_id"])
     if agent:
         versions = api.list_all(f"/agents/{agent}/versions", limit=100, include_drafts="true")
         _dump(out / "agent_versions.json", [api.get_json(f"/agents/{agent}/versions/{v['version']}") for v in versions])
+    # One eval per job holds every batch the judge scored: baseline, candidate_N, and minibatch_N.
+    for eval_id in sorted(eval_ids):
+        print(f"saved {save_eval_runs(eval_id, out)} eval runs of {eval_id}")
     print(f"saved {len(listed)} candidates to {out}")
 
 

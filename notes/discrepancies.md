@@ -47,6 +47,7 @@
 | 20 | `codeConfiguration.entryPoint` | [ソースからのデプロイ](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/deploy-hosted-agent-code): `- python` / `- main.py` のリスト | [azure.yaml の書き方](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/author-azure-yaml)・[azure.yaml リファレンス](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/azure-yaml-reference)・サンプル: ファイル名 1 つの文字列 | `azure.ai.agents` 1.3.0 ではリストだと `azd provision --preview` がスキーマ検証で失敗する。文字列が正 |
 | 21 | `--config` の `target_configuration` | help: azd プロジェクト内ではデプロイ済みエージェントの名前と版がリクエストの target を置き換える | CLI のコード（`optimize_config.go`）: agent / prompt 最適化では、ファイルに `type: foundry_agent` と `name` がないと `target_configuration must name a foundry_agent` で止まる。未知のキーも拒否 | ファイルにも target が必要（置き換えはその後） |
 | 22 | `temperature` | pkg: metadata.yaml の `temperature` も候補 JSON の `temperature` も読む | CLI: 投入時に `.agent_configs/baseline/metadata.yaml` を 4 項目（model・instruction_file・skill_dir・tool_file）で書き直す（`writeBaselineConfig`）。API のベースライン設定にも `temperature` の欄はない | Run A の実測: ローカルの `temperature: 0` は投入時に消え、配られた設定にも載らず、最適化中のエージェントはモデルの既定値で動いた |
+| 23 | `azd ai eval init` と azure.yaml | help: Existing entries are never replaced | 実行: 既存の項目の値は保つが、azure.yaml 全体を書き直す（インデント 4、キーをアルファベット順、コメントはすべて消える） | 値は保たれる。コメントは消える（手で戻した） |
 
 ## コードを読んで分かったこと（記事で「コード上の記述」として扱う）
 

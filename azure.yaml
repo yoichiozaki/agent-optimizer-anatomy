@@ -69,5 +69,13 @@ services:
       resources:
         cpu: '0.5'
         memory: 1Gi
+  # Added by `azd ai eval init` for run B. The command also rewrote this whole file
+  # (indentation, key order) and dropped every comment; this is the hand-merged result.
+  expense-review-agent-evals:
+    host: azure.ai.eval
+    $ref: ./evals/azure.eval.yaml
+    uses:
+      - ai-project
+      - expense-review-agent
 infra:
   provider: microsoft.foundry

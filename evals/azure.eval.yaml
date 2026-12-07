@@ -1,0 +1,14 @@
+datasets:
+  - name: expense-train
+evals:
+  - name: run-b
+    description: Basic quality evaluation for expense-review-agent
+    dataset: expense-train
+    evaluationLevel: turn
+    evaluators:
+      - evaluator: builtin.task_adherence
+        initializationParameters:
+          model: gpt-5.4-mini
+    target:
+      type: agent
+      name: expense-review-agent

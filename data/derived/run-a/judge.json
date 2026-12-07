@@ -1,0 +1,48 @@
+{
+  "task_adherence_vs_exact": {
+    "judge_pass_correct": 23,
+    "judge_pass_wrong": 37,
+    "judge_fail_correct": 23,
+    "judge_fail_wrong": 15,
+    "agreement": 0.3878,
+    "rows": 98
+  },
+  "task_adherence_reasons": {
+    "other": 46,
+    "no_evidence": 52
+  },
+  "criteria_vs_fields": {
+    "decision": {
+      "judge_pass_correct": 35,
+      "judge_pass_wrong": 0,
+      "judge_fail_correct": 3,
+      "judge_fail_wrong": 6,
+      "agreement": 0.9318,
+      "rows": 44
+    },
+    "violations": {
+      "judge_pass_correct": 31,
+      "judge_pass_wrong": 0,
+      "judge_fail_correct": 6,
+      "judge_fail_wrong": 7,
+      "agreement": 0.8636,
+      "rows": 44
+    },
+    "reimbursable": {
+      "judge_pass_correct": 23,
+      "judge_pass_wrong": 1,
+      "judge_fail_correct": 0,
+      "judge_fail_wrong": 20,
+      "agreement": 0.9773,
+      "rows": 44
+    },
+    "approver": {
+      "judge_pass_correct": 30,
+      "judge_pass_wrong": 0,
+      "judge_fail_correct": 4,
+      "judge_fail_wrong": 10,
+      "agreement": 0.9091,
+      "rows": 44
+    }
+  }
+}

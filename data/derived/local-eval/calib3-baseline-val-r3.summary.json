@@ -1,0 +1,42 @@
+{
+  "tag": "calib3-baseline-val-r3",
+  "split": "validation",
+  "source": "local:src/expense-review-agent/.agent_configs/baseline",
+  "candidate": null,
+  "fingerprints": {
+    "config": "4e8341c730e3",
+    "instructions": "e5b943734acb",
+    "tools": "9e30a46e57a2",
+    "tools_schema": "94cdffdef3d9",
+    "skills": "14803183d280",
+    "model": "gpt-4.1-mini",
+    "temperature": 0
+  },
+  "fake": false,
+  "runs": 36,
+  "errors": 0,
+  "exact": 0.5833,
+  "fields": {
+    "decision": 0.9444,
+    "violations": 0.8889,
+    "reimbursable_jpy": 0.5833,
+    "approver": 0.9167
+  },
+  "by_scenario": {
+    "clean_bucho_band": 0.667,
+    "consumables_incl_trap": 0.667,
+    "deadline_boundary_ok": 0.667,
+    "ent_over": 0.667,
+    "ent_taxexcl_ok": 0.667,
+    "escalation_kacho": 0.0,
+    "fx_receipt_ng": 0.0,
+    "hotel_shunin_over": 0.667,
+    "mtg_external": 0.667,
+    "mtg_taxexcl_ok": 1.0,
+    "receipt_missing": 0.333,
+    "taxi_night_ok": 1.0
+  },
+  "mean_input_tokens": 8292.8,
+  "mean_output_tokens": 753.9,
+  "mean_rounds": 4.78
+}

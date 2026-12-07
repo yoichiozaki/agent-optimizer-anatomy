@@ -62,7 +62,7 @@
       "violations": [
         "L4"
       ],
-      "reimbursable_jpy": 25864,
+      "reimbursable_jpy": 25637,
       "approver": "なし"
     },
     "articles": [
@@ -73,8 +73,8 @@
       {
         "line_id": "L1",
         "category": "消耗品費",
-        "amount_jpy": 4490,
-        "tax_excluded_jpy": 4490,
+        "amount_jpy": 4263,
+        "tax_excluded_jpy": 4263,
         "violations": []
       },
       {
@@ -232,7 +232,7 @@
       "violations": [
         "L1"
       ],
-      "reimbursable_jpy": 15610,
+      "reimbursable_jpy": 14388,
       "approver": "なし"
     },
     "articles": [
@@ -252,8 +252,8 @@
       {
         "line_id": "L2",
         "category": "消耗品費",
-        "amount_jpy": 2920,
-        "tax_excluded_jpy": 2920,
+        "amount_jpy": 1698,
+        "tax_excluded_jpy": 1698,
         "violations": []
       },
       {
@@ -1022,7 +1022,7 @@
       "violations": [
         "L5"
       ],
-      "reimbursable_jpy": 10780,
+      "reimbursable_jpy": 11749,
       "approver": "なし"
     },
     "articles": [
@@ -1033,8 +1033,8 @@
       {
         "line_id": "L1",
         "category": "消耗品費",
-        "amount_jpy": 3090,
-        "tax_excluded_jpy": 2809,
+        "amount_jpy": 3040,
+        "tax_excluded_jpy": 2763,
         "violations": []
       },
       {
@@ -1054,8 +1054,8 @@
       {
         "line_id": "L4",
         "category": "消耗品費",
-        "amount_jpy": 2410,
-        "tax_excluded_jpy": 2410,
+        "amount_jpy": 3429,
+        "tax_excluded_jpy": 3429,
         "violations": []
       },
       {
@@ -1123,7 +1123,7 @@
     "expected": {
       "decision": "承認",
       "violations": [],
-      "reimbursable_jpy": 45071,
+      "reimbursable_jpy": 46246,
       "approver": "部長"
     },
     "articles": [
@@ -1134,8 +1134,8 @@
       {
         "line_id": "L1",
         "category": "消耗品費",
-        "amount_jpy": 3560,
-        "tax_excluded_jpy": 3236,
+        "amount_jpy": 3750,
+        "tax_excluded_jpy": 3409,
         "violations": []
       },
       {
@@ -1155,8 +1155,8 @@
       {
         "line_id": "L4",
         "category": "消耗品費",
-        "amount_jpy": 2741,
-        "tax_excluded_jpy": 2741,
+        "amount_jpy": 3726,
+        "tax_excluded_jpy": 3726,
         "violations": []
       },
       {
@@ -1245,7 +1245,7 @@
       "violations": [
         "L1"
       ],
-      "reimbursable_jpy": 27560,
+      "reimbursable_jpy": 24737,
       "approver": "なし"
     },
     "articles": [
@@ -1264,9 +1264,9 @@
       },
       {
         "line_id": "L2",
-        "category": "交際費",
-        "amount_jpy": 22000,
-        "tax_excluded_jpy": 20000,
+        "category": "消耗品費",
+        "amount_jpy": 1485,
+        "tax_excluded_jpy": 1485,
         "violations": []
       },
       {
@@ -1278,9 +1278,9 @@
       },
       {
         "line_id": "L4",
-        "category": "消耗品費",
-        "amount_jpy": 4310,
-        "tax_excluded_jpy": 4310,
+        "category": "交際費",
+        "amount_jpy": 22002,
+        "tax_excluded_jpy": 20001,
         "violations": []
       }
     ]
@@ -1297,7 +1297,7 @@
     "expected": {
       "decision": "承認",
       "violations": [],
-      "reimbursable_jpy": 22995,
+      "reimbursable_jpy": 25819,
       "approver": "課長"
     },
     "articles": [
@@ -1314,30 +1314,30 @@
       },
       {
         "line_id": "L2",
-        "category": "宿泊費",
-        "amount_jpy": 11000,
-        "tax_excluded_jpy": 10000,
-        "violations": []
-      },
-      {
-        "line_id": "L3",
         "category": "会議費",
         "amount_jpy": 8585,
         "tax_excluded_jpy": 7804,
         "violations": []
       },
       {
+        "line_id": "L3",
+        "category": "宿泊費",
+        "amount_jpy": 11000,
+        "tax_excluded_jpy": 10000,
+        "violations": []
+      },
+      {
         "line_id": "L4",
-        "category": "消耗品費",
-        "amount_jpy": 1500,
-        "tax_excluded_jpy": 1500,
+        "category": "交通費",
+        "amount_jpy": 420,
+        "tax_excluded_jpy": 381,
         "violations": []
       },
       {
         "line_id": "L5",
-        "category": "交通費",
-        "amount_jpy": 420,
-        "tax_excluded_jpy": 381,
+        "category": "消耗品費",
+        "amount_jpy": 4324,
+        "tax_excluded_jpy": 4324,
         "violations": []
       }
     ]
@@ -1410,7 +1410,7 @@
     "expected": {
       "decision": "承認",
       "violations": [],
-      "reimbursable_jpy": 17603,
+      "reimbursable_jpy": 18640,
       "approver": "課長"
     },
     "articles": [
@@ -1442,8 +1442,8 @@
       {
         "line_id": "L4",
         "category": "消耗品費",
-        "amount_jpy": 1971,
-        "tax_excluded_jpy": 1971,
+        "amount_jpy": 3008,
+        "tax_excluded_jpy": 3008,
         "violations": []
       }
     ]
@@ -1684,7 +1684,7 @@
       "violations": [
         "L3"
       ],
-      "reimbursable_jpy": 47240,
+      "reimbursable_jpy": 46498,
       "approver": "なし"
     },
     "articles": [
@@ -1725,8 +1725,8 @@
       {
         "line_id": "L5",
         "category": "消耗品費",
-        "amount_jpy": 2240,
-        "tax_excluded_jpy": 2240,
+        "amount_jpy": 1498,
+        "tax_excluded_jpy": 1498,
         "violations": []
       }
     ]
@@ -1801,7 +1801,7 @@
       "violations": [
         "L5"
       ],
-      "reimbursable_jpy": 24713,
+      "reimbursable_jpy": 23171,
       "approver": "なし"
     },
     "articles": [
@@ -1811,30 +1811,30 @@
     "lines": [
       {
         "line_id": "L1",
+        "category": "宿泊費",
+        "amount_jpy": 11000,
+        "tax_excluded_jpy": 10000,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
         "category": "交通費",
         "amount_jpy": 780,
         "tax_excluded_jpy": 709,
         "violations": []
       },
       {
-        "line_id": "L2",
-        "category": "会議費",
-        "amount_jpy": 9902,
-        "tax_excluded_jpy": 9001,
-        "violations": []
-      },
-      {
         "line_id": "L3",
         "category": "消耗品費",
-        "amount_jpy": 3031,
-        "tax_excluded_jpy": 3031,
+        "amount_jpy": 1489,
+        "tax_excluded_jpy": 1489,
         "violations": []
       },
       {
         "line_id": "L4",
-        "category": "宿泊費",
-        "amount_jpy": 11000,
-        "tax_excluded_jpy": 10000,
+        "category": "会議費",
+        "amount_jpy": 9902,
+        "tax_excluded_jpy": 9001,
         "violations": []
       },
       {
@@ -1969,7 +1969,7 @@
     "expected": {
       "decision": "承認",
       "violations": [],
-      "reimbursable_jpy": 21371,
+      "reimbursable_jpy": 20536,
       "approver": "課長"
     },
     "articles": [
@@ -1994,8 +1994,8 @@
       {
         "line_id": "L3",
         "category": "消耗品費",
-        "amount_jpy": 2341,
-        "tax_excluded_jpy": 2341,
+        "amount_jpy": 1506,
+        "tax_excluded_jpy": 1506,
         "violations": []
       },
       {
@@ -2026,26 +2026,25 @@
     "expected": {
       "decision": "承認",
       "violations": [],
-      "reimbursable_jpy": 24680,
+      "reimbursable_jpy": 28050,
       "approver": "部長"
     },
     "articles": [
-      "経費規程 第7条（外貨建て）",
       "経費規程 第15条（承認者）"
     ],
     "lines": [
       {
         "line_id": "L1",
-        "category": "交通費",
-        "amount_jpy": 3710,
-        "tax_excluded_jpy": 3372,
+        "category": "消耗品費",
+        "amount_jpy": 1760,
+        "tax_excluded_jpy": 1600,
         "violations": []
       },
       {
         "line_id": "L2",
-        "category": "消耗品費",
-        "amount_jpy": 4580,
-        "tax_excluded_jpy": 4580,
+        "category": "会議費",
+        "amount_jpy": 9900,
+        "tax_excluded_jpy": 9000,
         "violations": []
       },
       {
@@ -2083,7 +2082,7 @@
     "expected": {
       "decision": "承認",
       "violations": [],
-      "reimbursable_jpy": 56335,
+      "reimbursable_jpy": 57048,
       "approver": "部長"
     },
     "articles": [
@@ -2107,23 +2106,23 @@
       },
       {
         "line_id": "L3",
+        "category": "消耗品費",
+        "amount_jpy": 3013,
+        "tax_excluded_jpy": 3013,
+        "violations": []
+      },
+      {
+        "line_id": "L4",
         "category": "宿泊費",
         "amount_jpy": 11000,
         "tax_excluded_jpy": 10000,
         "violations": []
       },
       {
-        "line_id": "L4",
+        "line_id": "L5",
         "category": "交際費",
         "amount_jpy": 22000,
         "tax_excluded_jpy": 20000,
-        "violations": []
-      },
-      {
-        "line_id": "L5",
-        "category": "消耗品費",
-        "amount_jpy": 2300,
-        "tax_excluded_jpy": 2300,
         "violations": []
       }
     ]
@@ -2140,9 +2139,9 @@
     "expected": {
       "decision": "差戻し",
       "violations": [
-        "L1"
+        "L2"
       ],
-      "reimbursable_jpy": 36720,
+      "reimbursable_jpy": 36261,
       "approver": "なし"
     },
     "articles": [
@@ -2152,6 +2151,13 @@
     "lines": [
       {
         "line_id": "L1",
+        "category": "消耗品費",
+        "amount_jpy": 29990,
+        "tax_excluded_jpy": 27263,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
         "category": "交際費",
         "amount_jpy": 15048,
         "tax_excluded_jpy": 13680,
@@ -2160,17 +2166,10 @@
         ]
       },
       {
-        "line_id": "L2",
+        "line_id": "L3",
         "category": "交通費",
         "amount_jpy": 880,
         "tax_excluded_jpy": 800,
-        "violations": []
-      },
-      {
-        "line_id": "L3",
-        "category": "消耗品費",
-        "amount_jpy": 2700,
-        "tax_excluded_jpy": 2700,
         "violations": []
       },
       {
@@ -2183,8 +2182,8 @@
       {
         "line_id": "L5",
         "category": "消耗品費",
-        "amount_jpy": 29990,
-        "tax_excluded_jpy": 27263,
+        "amount_jpy": 2241,
+        "tax_excluded_jpy": 2241,
         "violations": []
       }
     ]
@@ -2322,7 +2321,7 @@
     "expected": {
       "decision": "承認",
       "violations": [],
-      "reimbursable_jpy": 132191,
+      "reimbursable_jpy": 129599,
       "approver": "本部長"
     },
     "articles": [
@@ -2339,37 +2338,37 @@
       },
       {
         "line_id": "L2",
-        "category": "会議費",
-        "amount_jpy": 13202,
-        "tax_excluded_jpy": 12001,
-        "violations": []
-      },
-      {
-        "line_id": "L3",
-        "category": "消耗品費",
-        "amount_jpy": 1861,
-        "tax_excluded_jpy": 1861,
-        "violations": []
-      },
-      {
-        "line_id": "L4",
-        "category": "消耗品費",
-        "amount_jpy": 28500,
-        "tax_excluded_jpy": 25909,
-        "violations": []
-      },
-      {
-        "line_id": "L5",
         "category": "宿泊費",
         "amount_jpy": 11000,
         "tax_excluded_jpy": 10000,
         "violations": []
       },
       {
-        "line_id": "L6",
+        "line_id": "L3",
+        "category": "消耗品費",
+        "amount_jpy": 28500,
+        "tax_excluded_jpy": 25909,
+        "violations": []
+      },
+      {
+        "line_id": "L4",
+        "category": "消耗品費",
+        "amount_jpy": 2569,
+        "tax_excluded_jpy": 2569,
+        "violations": []
+      },
+      {
+        "line_id": "L5",
         "category": "交通費",
         "amount_jpy": 4980,
         "tax_excluded_jpy": 4527,
+        "violations": []
+      },
+      {
+        "line_id": "L6",
+        "category": "会議費",
+        "amount_jpy": 9902,
+        "tax_excluded_jpy": 9001,
         "violations": []
       },
       {
@@ -2393,7 +2392,7 @@
     "expected": {
       "decision": "承認",
       "violations": [],
-      "reimbursable_jpy": 48746,
+      "reimbursable_jpy": 46103,
       "approver": "部長"
     },
     "articles": [
@@ -2404,36 +2403,36 @@
       {
         "line_id": "L1",
         "category": "消耗品費",
-        "amount_jpy": 4341,
-        "tax_excluded_jpy": 4341,
+        "amount_jpy": 1698,
+        "tax_excluded_jpy": 1698,
         "violations": []
       },
       {
         "line_id": "L2",
+        "category": "宿泊費",
+        "amount_jpy": 11000,
+        "tax_excluded_jpy": 10000,
+        "violations": []
+      },
+      {
+        "line_id": "L3",
         "category": "交通費",
         "amount_jpy": 1950,
         "tax_excluded_jpy": 1772,
         "violations": []
       },
       {
-        "line_id": "L3",
+        "line_id": "L4",
         "category": "交通費",
         "amount_jpy": 21060,
         "tax_excluded_jpy": 19145,
         "violations": []
       },
       {
-        "line_id": "L4",
+        "line_id": "L5",
         "category": "宿泊費",
         "amount_jpy": 10395,
         "tax_excluded_jpy": 9450,
-        "violations": []
-      },
-      {
-        "line_id": "L5",
-        "category": "宿泊費",
-        "amount_jpy": 11000,
-        "tax_excluded_jpy": 10000,
         "violations": []
       }
     ]
@@ -2543,7 +2542,7 @@
       "violations": [
         "L5"
       ],
-      "reimbursable_jpy": 21780,
+      "reimbursable_jpy": 21509,
       "approver": "なし"
     },
     "articles": [
@@ -2561,8 +2560,8 @@
       {
         "line_id": "L2",
         "category": "消耗品費",
-        "amount_jpy": 3670,
-        "tax_excluded_jpy": 3670,
+        "amount_jpy": 3399,
+        "tax_excluded_jpy": 3399,
         "violations": []
       },
       {
@@ -2658,7 +2657,7 @@
     "expected": {
       "decision": "承認",
       "violations": [],
-      "reimbursable_jpy": 14240,
+      "reimbursable_jpy": 9836,
       "approver": "役員"
     },
     "articles": [
@@ -2669,15 +2668,15 @@
       {
         "line_id": "L1",
         "category": "消耗品費",
-        "amount_jpy": 4670,
-        "tax_excluded_jpy": 4245,
+        "amount_jpy": 1140,
+        "tax_excluded_jpy": 1036,
         "violations": []
       },
       {
         "line_id": "L2",
         "category": "消耗品費",
-        "amount_jpy": 3120,
-        "tax_excluded_jpy": 3120,
+        "amount_jpy": 2246,
+        "tax_excluded_jpy": 2246,
         "violations": []
       },
       {
@@ -2761,7 +2760,7 @@
     "expected": {
       "decision": "承認",
       "violations": [],
-      "reimbursable_jpy": 39851,
+      "reimbursable_jpy": 40150,
       "approver": "部長"
     },
     "articles": [
@@ -2778,23 +2777,23 @@
       },
       {
         "line_id": "L2",
-        "category": "消耗品費",
-        "amount_jpy": 2021,
-        "tax_excluded_jpy": 2021,
-        "violations": []
-      },
-      {
-        "line_id": "L3",
         "category": "交通費",
         "amount_jpy": 1150,
         "tax_excluded_jpy": 1045,
         "violations": []
       },
       {
+        "line_id": "L3",
+        "category": "消耗品費",
+        "amount_jpy": 2230,
+        "tax_excluded_jpy": 2230,
+        "violations": []
+      },
+      {
         "line_id": "L4",
         "category": "消耗品費",
-        "amount_jpy": 29900,
-        "tax_excluded_jpy": 27181,
+        "amount_jpy": 29990,
+        "tax_excluded_jpy": 27263,
         "violations": []
       }
     ]
@@ -2860,9 +2859,9 @@
     "expected": {
       "decision": "差戻し",
       "violations": [
-        "L4"
+        "L3"
       ],
-      "reimbursable_jpy": 9652,
+      "reimbursable_jpy": 16008,
       "approver": "なし"
     },
     "articles": [
@@ -2872,33 +2871,33 @@
     "lines": [
       {
         "line_id": "L1",
-        "category": "会議費",
-        "amount_jpy": 6602,
-        "tax_excluded_jpy": 6001,
-        "violations": []
-      },
-      {
-        "line_id": "L2",
         "category": "交通費",
         "amount_jpy": 1290,
         "tax_excluded_jpy": 1172,
         "violations": []
       },
       {
-        "line_id": "L3",
-        "category": "消耗品費",
-        "amount_jpy": 1760,
-        "tax_excluded_jpy": 1760,
+        "line_id": "L2",
+        "category": "会議費",
+        "amount_jpy": 13204,
+        "tax_excluded_jpy": 12003,
         "violations": []
       },
       {
-        "line_id": "L4",
+        "line_id": "L3",
         "category": "会議費",
         "amount_jpy": 10167,
         "tax_excluded_jpy": 9242,
         "violations": [
           "会議費上限超過"
         ]
+      },
+      {
+        "line_id": "L4",
+        "category": "消耗品費",
+        "amount_jpy": 1514,
+        "tax_excluded_jpy": 1514,
+        "violations": []
       }
     ]
   },
@@ -3083,7 +3082,7 @@
     "expected": {
       "decision": "承認",
       "violations": [],
-      "reimbursable_jpy": 12935,
+      "reimbursable_jpy": 10354,
       "approver": "課長"
     },
     "articles": [
@@ -3093,16 +3092,16 @@
     "lines": [
       {
         "line_id": "L1",
-        "category": "交通費",
-        "amount_jpy": 350,
-        "tax_excluded_jpy": 318,
+        "category": "消耗品費",
+        "amount_jpy": 2209,
+        "tax_excluded_jpy": 2209,
         "violations": []
       },
       {
         "line_id": "L2",
-        "category": "消耗品費",
-        "amount_jpy": 4790,
-        "tax_excluded_jpy": 4790,
+        "category": "交通費",
+        "amount_jpy": 350,
+        "tax_excluded_jpy": 318,
         "violations": []
       },
       {
@@ -3193,7 +3192,7 @@
     "expected": {
       "decision": "承認",
       "violations": [],
-      "reimbursable_jpy": 53663,
+      "reimbursable_jpy": 54721,
       "approver": "部長"
     },
     "articles": [
@@ -3203,37 +3202,37 @@
     "lines": [
       {
         "line_id": "L1",
+        "category": "交際費",
+        "amount_jpy": 22000,
+        "tax_excluded_jpy": 20000,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
         "category": "交通費",
         "amount_jpy": 1290,
         "tax_excluded_jpy": 1172,
         "violations": []
       },
       {
-        "line_id": "L2",
+        "line_id": "L3",
         "category": "交際費",
         "amount_jpy": 17421,
         "tax_excluded_jpy": 17421,
         "violations": []
       },
       {
-        "line_id": "L3",
+        "line_id": "L4",
         "category": "宿泊費",
         "amount_jpy": 11000,
         "tax_excluded_jpy": 10000,
         "violations": []
       },
       {
-        "line_id": "L4",
-        "category": "消耗品費",
-        "amount_jpy": 1950,
-        "tax_excluded_jpy": 1950,
-        "violations": []
-      },
-      {
         "line_id": "L5",
-        "category": "交際費",
-        "amount_jpy": 22002,
-        "tax_excluded_jpy": 20001,
+        "category": "消耗品費",
+        "amount_jpy": 3010,
+        "tax_excluded_jpy": 3010,
         "violations": []
       }
     ]
@@ -3250,10 +3249,10 @@
     "expected": {
       "decision": "差戻し",
       "violations": [
-        "L3",
+        "L4",
         "L5"
       ],
-      "reimbursable_jpy": 55783,
+      "reimbursable_jpy": 56953,
       "approver": "なし"
     },
     "articles": [
@@ -3271,26 +3270,26 @@
       },
       {
         "line_id": "L2",
+        "category": "交際費",
+        "amount_jpy": 22000,
+        "tax_excluded_jpy": 20000,
+        "violations": []
+      },
+      {
+        "line_id": "L3",
         "category": "交通費",
         "amount_jpy": 1950,
         "tax_excluded_jpy": 1772,
         "violations": []
       },
       {
-        "line_id": "L3",
+        "line_id": "L4",
         "category": "消耗品費",
         "amount_jpy": 6180,
         "tax_excluded_jpy": 5618,
         "violations": [
           "領収書なし"
         ]
-      },
-      {
-        "line_id": "L4",
-        "category": "交際費",
-        "amount_jpy": 22002,
-        "tax_excluded_jpy": 20001,
-        "violations": []
       },
       {
         "line_id": "L5",
@@ -3304,8 +3303,8 @@
       {
         "line_id": "L6",
         "category": "消耗品費",
-        "amount_jpy": 1841,
-        "tax_excluded_jpy": 1841,
+        "amount_jpy": 3013,
+        "tax_excluded_jpy": 3013,
         "violations": []
       }
     ]
@@ -3382,7 +3381,7 @@
     "expected": {
       "decision": "承認",
       "violations": [],
-      "reimbursable_jpy": 29873,
+      "reimbursable_jpy": 26070,
       "approver": "部長"
     },
     "articles": [
@@ -3392,15 +3391,15 @@
       {
         "line_id": "L1",
         "category": "消耗品費",
-        "amount_jpy": 1020,
-        "tax_excluded_jpy": 927,
+        "amount_jpy": 4520,
+        "tax_excluded_jpy": 4109,
         "violations": []
       },
       {
         "line_id": "L2",
-        "category": "会議費",
-        "amount_jpy": 9903,
-        "tax_excluded_jpy": 9002,
+        "category": "交通費",
+        "amount_jpy": 2600,
+        "tax_excluded_jpy": 2363,
         "violations": []
       },
       {
@@ -3438,7 +3437,7 @@
     "expected": {
       "decision": "承認",
       "violations": [],
-      "reimbursable_jpy": 61294,
+      "reimbursable_jpy": 61268,
       "approver": "部長"
     },
     "articles": [
@@ -3470,8 +3469,8 @@
       {
         "line_id": "L4",
         "category": "消耗品費",
-        "amount_jpy": 3000,
-        "tax_excluded_jpy": 3000,
+        "amount_jpy": 2974,
+        "tax_excluded_jpy": 2974,
         "violations": []
       }
     ]

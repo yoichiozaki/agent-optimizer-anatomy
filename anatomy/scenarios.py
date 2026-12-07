@@ -365,7 +365,12 @@ def companion_supplies_under_cap(ctx: Ctx, grade: str) -> dict:
 
 
 def companion_fx_small(ctx: Ctx, grade: str) -> dict:
-    return fx_line(ctx, "消耗品費", "海外サイトでの電子書籍購入", ctx.rng.randrange(1_500, 4_900, 10), receipt=False)
+    # A list price, not a target yen amount: the yen value lands anywhere between two integers.
+    day = ctx.day()
+    currency = ctx.rng.choice(("USD", "EUR"))
+    price = ctx.rng.choice((9.99, 12.99, 14.99, 19.99, 24.99))
+    return {"date": day, "category": "消耗品費", "description": "海外サイトでの電子書籍購入", "amount": price,
+            "currency": currency, "tax_rate": 0, "receipt": False, "_violate": False}
 
 
 def companion_hotel_cap(ctx: Ctx, grade: str) -> dict:

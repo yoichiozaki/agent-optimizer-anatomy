@@ -1,0 +1,12 @@
+{
+  "attempt-0001": {
+    "candidate_id": "cand_opt_0c3fdc11d2ab477c98e5a2387de54d69_0001_mini_e5faaee6231500b1b4bce3aed807728dd1aca3754b080f4d080952114b178ee5",
+    "agent_version": "draft-1796652069813",
+    "config_fp": "70ed5b4a3514"
+  },
+  "attempt-0003": {
+    "candidate_id": "cand_opt_0c3fdc11d2ab477c98e5a2387de54d69_0003_mini_2de27dd548d9ac0b847e8f6900544c64abb03b43796788df8b90aa169dbd69b0",
+    "agent_version": "draft-1796652297654",
+    "config_fp": "068054d5128a"
+  }
+}

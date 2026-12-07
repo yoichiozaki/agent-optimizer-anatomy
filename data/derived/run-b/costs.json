@@ -1,0 +1,80 @@
+{
+  "static_formula": {
+    "agent": {
+      "calls": 50,
+      "input_tokens": 100000,
+      "output_tokens": 20000,
+      "cost_jpy": 11.45
+    },
+    "evaluation": {
+      "calls": 50,
+      "input_tokens": 150000,
+      "output_tokens": 6000,
+      "cost_jpy": 24.41
+    },
+    "optimization": {
+      "calls": 6,
+      "input_tokens": 36000,
+      "output_tokens": 12000,
+      "cost_jpy": 42.96
+    }
+  },
+  "estimate_api": null,
+  "measured": [
+    {
+      "stage": "agent",
+      "model": null,
+      "priced_as": "gpt-4.1-mini",
+      "calls": 59,
+      "input_tokens": 893210,
+      "output_tokens": 49309,
+      "cached_tokens": 684928,
+      "reasoning_tokens": 0,
+      "cost_jpy": 36.7
+    },
+    {
+      "stage": "evaluation",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "priced_as": "gpt-5.4-mini-2026-03-17",
+      "calls": null,
+      "input_tokens": 123982,
+      "output_tokens": 7371,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0,
+      "cost_jpy": 22.08
+    },
+    {
+      "stage": "evaluation",
+      "model": "gpt-5.4-mini",
+      "priced_as": "gpt-5.4-mini",
+      "calls": null,
+      "input_tokens": 502376,
+      "output_tokens": 13651,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0,
+      "cost_jpy": 76.69
+    },
+    {
+      "stage": "optimization",
+      "model": "gpt-5.4",
+      "priced_as": "gpt-5.4",
+      "calls": null,
+      "input_tokens": 15451,
+      "output_tokens": 4081,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0,
+      "cost_jpy": 15.88
+    }
+  ],
+  "judge_calls_in_eval_runs": {
+    "eval_runs": 6,
+    "calls": 59,
+    "input_tokens": 123982,
+    "output_tokens": 7371
+  },
+  "prices": {
+    "date": "2026-12-07",
+    "region": "eastus2"
+  },
+  "measured_total_jpy": 151.35
+}

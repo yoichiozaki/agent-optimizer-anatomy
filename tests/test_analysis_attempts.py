@@ -29,6 +29,15 @@ def test_changes_separate_descriptions_from_schema_and_new_skills():
     assert changes(BASE, widened) == {"tools": {"get_x": ["schema"]}}
 
 
+def test_service_normalization_of_parameterless_tools_is_not_a_change():
+    local = {**BASE, "tools": [{"type": "function", "function": {
+        "name": "get_rules", "description": "取得する。", "parameters": {"type": "object", "properties": {}}}}]}
+    served = {**BASE, "tools": [{"type": "function", "function": {
+        "name": "get_rules", "description": "取得する。\n(no parameters)",
+        "parameters": {"type": "object", "properties": {}, "required": []}}}]}
+    assert changes(local, served) == {}
+
+
 def test_screening_pairs_an_attempt_with_the_parent_batch_on_the_same_rows():
     def block(fp, rows, exact):
         return {"config_fp": fp, "rows": rows, "exact_rate": exact, "size": len(rows), "splits": {}}

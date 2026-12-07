@@ -1,0 +1,50 @@
+{
+  "candidate_id": "cand_opt_0c3fdc11d2ab477c98e5a2387de54d69_0000",
+  "job_id": "opt_0c3fdc11d2ab477c98e5a2387de54d69",
+  "name": "baseline",
+  "status": "completed",
+  "started_at": 1796651519,
+  "files": [
+    {
+      "path": "config.json",
+      "type": "config",
+      "size_in_bytes": 2490
+    },
+    {
+      "path": "results.json",
+      "type": "results",
+      "size_in_bytes": 164578
+    }
+  ],
+  "agent_version": "4",
+  "evaluation": {
+    "score": 0.5134000000000001,
+    "evaluator_scores": {
+      "task_adherence": 0.6
+    },
+    "avg_tokens": 9243.8,
+    "candidate_cost": {
+      "model_costs": [
+        {
+          "model": "gpt-4.1-mini",
+          "token_usage": {
+            "prompt_tokens": 212626,
+            "cached_tokens": 111616,
+            "completion_tokens": 18469,
+            "reasoning_tokens": 0,
+            "total_tokens": 231095
+          },
+          "estimated_cost": 0.081116
+        }
+      ],
+      "estimated_cost": 0.081116,
+      "estimated_cost_per_task": 0.0032446399999999996,
+      "measurement_coverage": 1.0,
+      "currency": "USD"
+    },
+    "avg_latency_ms": 12714,
+    "eval_id": "eval_accdc1cfd34c4a5aa55a0a88813f71fa",
+    "eval_run_id": "evalrun_b08ca7c96ba64c16be633c494c1724a6",
+    "completed_at": 1796651976
+  }
+}

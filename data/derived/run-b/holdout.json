@@ -1,0 +1,59 @@
+{
+  "base": {
+    "tag": "runb-hold-base-r3",
+    "runs": 75,
+    "errors": 0,
+    "exact": 0.3867,
+    "exact_by_repeat": {
+      "0": 0.32,
+      "1": 0.4,
+      "2": 0.44
+    },
+    "fields": {
+      "decision": 0.92,
+      "violations": 0.8533,
+      "reimbursable_jpy": 0.3867,
+      "approver": 0.8667
+    },
+    "mean_tokens": {
+      "input_tokens": 7962.7,
+      "output_tokens": 732.4,
+      "cached_tokens": 3305.8
+    },
+    "cost_jpy_per_run": 0.54
+  },
+  "candidate": {
+    "tag": "runb-hold-c1-r3",
+    "runs": 75,
+    "errors": 0,
+    "exact": 0.3733,
+    "exact_by_repeat": {
+      "0": 0.32,
+      "1": 0.32,
+      "2": 0.48
+    },
+    "fields": {
+      "decision": 0.8533,
+      "violations": 0.7733,
+      "reimbursable_jpy": 0.48,
+      "approver": 0.72
+    },
+    "mean_tokens": {
+      "input_tokens": 21010.3,
+      "output_tokens": 923.2,
+      "cached_tokens": 16170.7
+    },
+    "cost_jpy_per_run": 0.8
+  },
+  "paired": {
+    "rows": 25,
+    "mean_difference": -0.0133,
+    "bootstrap_95": [
+      -0.1733,
+      0.1467
+    ],
+    "rows_better": 8,
+    "rows_worse": 9,
+    "rows_same": 8
+  }
+}

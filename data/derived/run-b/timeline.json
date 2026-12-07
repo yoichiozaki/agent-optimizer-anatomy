@@ -1,0 +1,205 @@
+{
+  "job_states": [
+    {
+      "observed_at": "2026-12-07T13:52:06+00:00",
+      "job": "in_progress",
+      "candidates": {
+        "baseline": "evaluating"
+      }
+    },
+    {
+      "observed_at": "2026-12-07T13:59:45+00:00",
+      "job": "in_progress",
+      "candidates": {
+        "baseline": "completed",
+        "candidate_1": "generating"
+      }
+    },
+    {
+      "observed_at": "2026-12-07T14:07:21+00:00",
+      "job": "in_progress",
+      "candidates": {
+        "baseline": "completed",
+        "candidate_1": "evaluating"
+      }
+    },
+    {
+      "observed_at": "2026-12-07T14:15:45+00:00",
+      "job": "in_progress",
+      "candidates": {
+        "baseline": "completed",
+        "candidate_1": "completed"
+      }
+    },
+    {
+      "observed_at": "2026-12-07T14:15:57+00:00",
+      "job": "succeeded",
+      "candidates": {
+        "baseline": "completed",
+        "candidate_1": "completed"
+      }
+    }
+  ],
+  "versions": {
+    "4": {
+      "created_at": "2026-12-07T13:44:41+00:00",
+      "draft": false,
+      "candidate_id": null
+    },
+    "draft-1796649639692": {
+      "created_at": "2026-12-07T13:20:39+00:00",
+      "draft": true,
+      "candidate_id": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0017_mini_f4785a94127caa5cc3fa6fa5cf5a99a48d170c04d3575de40c3292a816729f21"
+    },
+    "draft-1796649266043": {
+      "created_at": "2026-12-07T13:14:26+00:00",
+      "draft": true,
+      "candidate_id": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0015_mini_29805c9b662ddf94c08267312d03ee27f54a6b92b2fcd6e09e773e06b214b9b7"
+    },
+    "draft-1796649061898": {
+      "created_at": "2026-12-07T13:11:01+00:00",
+      "draft": true,
+      "candidate_id": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0013_mini_93ea3a52ac39b12b4560cea910a0f6d016d38230716deafc35259126c6f8fbcc"
+    },
+    "draft-1796648848960": {
+      "created_at": "2026-12-07T13:07:29+00:00",
+      "draft": true,
+      "candidate_id": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0011_mini_cd977eac75d6bfcd66e64b27f351d2a500d26a08937ab5a48eaa4054bd89131e"
+    },
+    "draft-1796648624473": {
+      "created_at": "2026-12-07T13:03:44+00:00",
+      "draft": true,
+      "candidate_id": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0009_mini_f900d14fd7e332b8bde2777f8fe84cbdaf0603368b72d23121bbabff73538546"
+    },
+    "draft-1796648210633": {
+      "created_at": "2026-12-07T12:56:50+00:00",
+      "draft": true,
+      "candidate_id": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0007_mini_1935f9a4230d63db6b3a3fa32eb3e0e75b9ac1b76736ff1d22c351af8306ef0d"
+    },
+    "draft-1796647996024": {
+      "created_at": "2026-12-07T12:53:16+00:00",
+      "draft": true,
+      "candidate_id": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0005_mini_4a4a5da9540cb6260c1ec017f125e81216e6145e223a107b7483463d85700911"
+    },
+    "draft-1796647777468": {
+      "created_at": "2026-12-07T12:49:37+00:00",
+      "draft": true,
+      "candidate_id": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0003_mini_bcd936c2dbc9fb1460e9d74a2c417416101ff97004ead86decff8f53bfd35280"
+    },
+    "draft-1796647575239": {
+      "created_at": "2026-12-07T12:46:15+00:00",
+      "draft": true,
+      "candidate_id": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0001_mini_10608d4ba00bc68435c2af834dc32d3d74442bc738e31d98c89cec7beca7b5c9"
+    },
+    "draft-1796647203413": {
+      "created_at": "2026-12-07T12:40:03+00:00",
+      "draft": true,
+      "candidate_id": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0000_mini_013103c97b9c58e65f6aebe0dca39b2a982eaad57e0d79d378cc604e6d7db8d5"
+    },
+    "3": {
+      "created_at": "2026-12-07T12:37:13+00:00",
+      "draft": false,
+      "candidate_id": null
+    },
+    "2": {
+      "created_at": "2026-12-07T12:33:14+00:00",
+      "draft": false,
+      "candidate_id": null
+    },
+    "1": {
+      "created_at": "2026-12-07T12:00:53+00:00",
+      "draft": false,
+      "candidate_id": null
+    },
+    "draft-1796652069813": {
+      "created_at": "2026-12-07T14:01:09+00:00",
+      "draft": true,
+      "candidate_id": "cand_opt_0c3fdc11d2ab477c98e5a2387de54d69_0001_mini_e5faaee6231500b1b4bce3aed807728dd1aca3754b080f4d080952114b178ee5"
+    },
+    "draft-1796652297654": {
+      "created_at": "2026-12-07T14:04:57+00:00",
+      "draft": true,
+      "candidate_id": "cand_opt_0c3fdc11d2ab477c98e5a2387de54d69_0003_mini_2de27dd548d9ac0b847e8f6900544c64abb03b43796788df8b90aa169dbd69b0"
+    }
+  },
+  "processes": [
+    {
+      "process_id": "e5145a6ee604",
+      "agent_version": "4",
+      "session": "s-07aea223-f6c0-415c-b9f2-95a24a95bc4e",
+      "version_created_at": "2026-12-07T13:44:41+00:00",
+      "process_start": "2026-12-07T13:52:12.763+00:00",
+      "first_request": "2026-12-07T13:52:14.700+00:00",
+      "last_request_end": "2026-12-07T13:57:25.955+00:00",
+      "requests": 25,
+      "version_to_process_s": 451.8,
+      "process_to_first_request_s": 1.9,
+      "batch_s": 311.3
+    },
+    {
+      "process_id": "2506852c6da0",
+      "agent_version": "4",
+      "session": "s-6ce1f4eb-e89c-47c1-9498-e2fc1cd9a5a3",
+      "version_created_at": "2026-12-07T13:44:41+00:00",
+      "process_start": "2026-12-07T13:59:47.973+00:00",
+      "first_request": "2026-12-07T13:59:50.097+00:00",
+      "last_request_end": "2026-12-07T14:00:27.371+00:00",
+      "requests": 3,
+      "version_to_process_s": 907.0,
+      "process_to_first_request_s": 2.1,
+      "batch_s": 37.3
+    },
+    {
+      "process_id": "88a37ebc013e",
+      "agent_version": "draft-1796652069813",
+      "session": "s-fa895498-88ac-43f7-b038-329fbf915f80",
+      "version_created_at": "2026-12-07T14:01:09+00:00",
+      "process_start": "2026-12-07T14:02:11.254+00:00",
+      "first_request": "2026-12-07T14:02:13.115+00:00",
+      "last_request_end": "2026-12-07T14:03:05.216+00:00",
+      "requests": 3,
+      "version_to_process_s": 62.3,
+      "process_to_first_request_s": 1.9,
+      "batch_s": 52.1
+    },
+    {
+      "process_id": "3b6bfa052390",
+      "agent_version": "4",
+      "session": "s-699514db-25ff-4392-904d-dbdd29ad9715",
+      "version_created_at": "2026-12-07T13:44:41+00:00",
+      "process_start": "2026-12-07T14:03:37.471+00:00",
+      "first_request": "2026-12-07T14:03:39.240+00:00",
+      "last_request_end": "2026-12-07T14:04:15.096+00:00",
+      "requests": 3,
+      "version_to_process_s": 1136.5,
+      "process_to_first_request_s": 1.8,
+      "batch_s": 35.9
+    },
+    {
+      "process_id": "4d591d52648d",
+      "agent_version": "draft-1796652297654",
+      "session": "s-0c30174d-de8f-438c-8ee9-2a61305c674a",
+      "version_created_at": "2026-12-07T14:04:57+00:00",
+      "process_start": "2026-12-07T14:05:59.273+00:00",
+      "first_request": "2026-12-07T14:06:01.935+00:00",
+      "last_request_end": "2026-12-07T14:06:53.610+00:00",
+      "requests": 3,
+      "version_to_process_s": 62.3,
+      "process_to_first_request_s": 2.7,
+      "batch_s": 51.7
+    },
+    {
+      "process_id": "343b945efe43",
+      "agent_version": "draft-1796652297654",
+      "session": "s-7336c4cb-6ef0-4b38-84b2-7004c78445b7",
+      "version_created_at": "2026-12-07T14:04:57+00:00",
+      "process_start": "2026-12-07T14:07:23.690+00:00",
+      "first_request": "2026-12-07T14:07:25.528+00:00",
+      "last_request_end": "2026-12-07T14:13:49.729+00:00",
+      "requests": 22,
+      "version_to_process_s": 146.7,
+      "process_to_first_request_s": 1.8,
+      "batch_s": 384.2
+    }
+  ]
+}

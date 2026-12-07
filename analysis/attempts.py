@@ -42,8 +42,41 @@ def served_configs(events: list[dict]) -> dict[str, dict]:
     return served
 
 
+def local_baseline(events: list[dict]) -> tuple[str, dict] | None:
+    """The configuration a process read from its own files.
+
+    In run B the service ran the baseline on the deployed version itself, so no
+    resolver call carried it; config_loaded holds what the agent actually used.
+    """
+    for event in events:
+        if event.get("event") == "config_loaded" and str(event.get("source", "")).startswith("local:"):
+            config = {"instructions": event.get("payload_instructions") or "", "model": event.get("model"),
+                      "tools": event.get("payload_tool_definitions") or [], "skills": event.get("payload_skills") or []}
+            return event.get("agent_version"), {"candidate_id": "local:baseline", "config": config,
+                                                "config_fp": (event.get("fingerprints") or {}).get("config"),
+                                                "first_seen": event.get("ts")}
+    return None
+
+
+NO_PARAMETERS = "\n(no parameters)"
+
+
 def _tools(config: dict) -> dict[str, dict]:
-    return {(t.get("function") or t)["name"]: (t.get("function") or t) for t in config.get("tools") or []}
+    """Tools by name, without the service's normalization of parameterless tools.
+
+    The service appends "\\n(no parameters)" to their description and adds an empty
+    "required"; neither is a change the optimizer made.
+    """
+    tools = {}
+    for tool in config.get("tools") or []:
+        function = json.loads(json.dumps(tool.get("function") or tool))
+        if function.get("description", "").endswith(NO_PARAMETERS):
+            function["description"] = function["description"][: -len(NO_PARAMETERS)]
+        parameters = function.get("parameters")
+        if isinstance(parameters, dict) and parameters.get("required") == []:
+            parameters.pop("required")
+        tools[function["name"]] = function
+    return tools
 
 
 def _schema(parameters: dict | None) -> dict:
@@ -118,10 +151,14 @@ def screening(block_list: list[dict], config_fp: str | None) -> dict:
 
 def attempts(events: list[dict], answers: dict, canary_patterns: dict[str, list[str]]) -> list[dict]:
     served = served_configs(events)
+    baseline_version = next((v for v, s in served.items() if "_0000_" in s["candidate_id"]), None)
+    if baseline_version is None and (local := local_baseline(events)):
+        baseline_version = local[0]
+        served = {baseline_version: local[1], **served}
     if not served:
         return []
-    baseline_version = next((v for v, s in served.items() if "_0000_" in s["candidate_id"]),
-                            min(served, key=lambda v: served[v]["first_seen"] or ""))
+    if baseline_version is None:
+        baseline_version = min(served, key=lambda v: served[v]["first_seen"] or "")
     baseline = served[baseline_version]["config"]
     block_list = blocks(build_requests(events, answers))
     result = []
@@ -158,7 +195,8 @@ def main() -> None:
     for item in report:
         s = item["screening"]
         index = re.search(r"_(\d{4})_", item["candidate_id"])
-        print(f"{item['first_seen']}  #{index.group(1) if index else '?'}  changes={sorted(item['changes'])}  "
+        label = "base" if item["is_baseline"] else (index.group(1) if index else "?")
+        print(f"{item['first_seen']}  #{label}  changes={sorted(item['changes'])}  "
               f"parent={s.get('parent_exact')} -> {s.get('exact')}  later={[b['size'] for b in s.get('later_batches', [])]}  "
               f"markers={sorted({k for hits in item['markers'].values() for k in hits})}")
 

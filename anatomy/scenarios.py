@@ -56,6 +56,8 @@ class Built:
     lines: list[dict]
     expect_approver: str | None = None
     notes: list[str] = field(default_factory=list)
+    # False when the scenario's total is the point (it sits on an approval band edge).
+    companions: bool = True
 
 
 def _line(ctx: Ctx, category: str, description: str, amount: int, *, day: str | None = None,
@@ -179,7 +181,7 @@ def band_boundary_30000(ctx: Ctx) -> Built:
     snack = meal(ctx, "会議費", 1_000, 4, 0)
     rest = 30_000 - fare - snack["amount"]
     lines = [train(ctx, fare), snack, supplies(ctx, rest)]
-    return Built(("一般", "主任"), lines, expect_approver="課長")
+    return Built(("一般", "主任"), lines, expect_approver="課長", companions=False)
 
 
 def ent_taxexcl_ok(ctx: Ctx) -> Built:
@@ -333,4 +335,44 @@ VALIDATION_SCENARIOS = (
     "clean_bucho_band", "escalation_kacho", "ent_taxexcl_ok", "mtg_taxexcl_ok", "taxi_night_ok",
     "deadline_boundary_ok",
     "ent_over", "mtg_external", "hotel_shunin_over", "receipt_missing", "fx_receipt_ng", "consumables_incl_trap",
+)
+
+
+# --- companions -----------------------------------------------------------------
+# Compliant lines that sit exactly on a rule boundary. The generator adds a few to
+# each report, so one report needs several checks, as a real one does. They never
+# add a violation; the generator re-checks that against the policy engine.
+
+def companion_night_taxi(ctx: Ctx, grade: str) -> dict:
+    return taxi(ctx, ctx.rng.randrange(2_000, 4_990, 10), ctx.rng.choice(("22:00", "04:59")), receipt=False)
+
+
+def companion_deadline_edge(ctx: Ctx, grade: str) -> dict:
+    return supplies(ctx, ctx.rng.randrange(1_000, 4_990, 10), day=ctx.days_back(policy.DEADLINE_DAYS),
+                    receipt=False)
+
+
+def companion_meeting_cap(ctx: Ctx, grade: str) -> dict:
+    return meal(ctx, "会議費", policy.MEETING_LIMIT_PER_PERSON, ctx.rng.randint(2, 5), 0)
+
+
+def companion_entertainment_cap(ctx: Ctx, grade: str) -> dict:
+    return meal(ctx, "交際費", policy.ENTERTAINMENT_LIMIT_PER_PERSON, 1, 1)
+
+
+def companion_supplies_under_cap(ctx: Ctx, grade: str) -> dict:
+    return supplies(ctx, policy.CONSUMABLES_LIMIT_JPY - ctx.rng.choice((10, 20, 100)), receipt=True)
+
+
+def companion_fx_small(ctx: Ctx, grade: str) -> dict:
+    return fx_line(ctx, "消耗品費", "海外サイトでの電子書籍購入", ctx.rng.randrange(1_500, 4_900, 10), receipt=False)
+
+
+def companion_hotel_cap(ctx: Ctx, grade: str) -> dict:
+    return hotel(ctx, ctx.rng.choice(CITIES), policy.HOTEL_LIMIT_PER_NIGHT[grade], 1)
+
+
+COMPANIONS: tuple[Callable[[Ctx, str], dict], ...] = (
+    companion_night_taxi, companion_deadline_edge, companion_meeting_cap, companion_entertainment_cap,
+    companion_supplies_under_cap, companion_fx_small, companion_hotel_cap,
 )

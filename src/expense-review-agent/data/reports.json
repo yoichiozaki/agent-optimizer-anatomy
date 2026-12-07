@@ -3,7 +3,7 @@
     "report_id": "EXP-2026-3539",
     "employee_id": "E1003",
     "submitted_on": "2026-12-04",
-    "title": "備品の購入",
+    "title": "交際費の精算",
     "amount_basis": "JPY の明細は税込金額。外貨建ての明細は現地通貨の支払額。",
     "lines": [
       {
@@ -18,6 +18,30 @@
       },
       {
         "line_id": "L2",
+        "date": "2026-10-05",
+        "category": "消耗品費",
+        "description": "ノート PC 用スタンド",
+        "amount": 2200,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false
+      },
+      {
+        "line_id": "L3",
+        "date": "2026-11-10",
+        "category": "交際費",
+        "description": "ワイドワールド インポーターズとの会食",
+        "amount": 22002,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "attendees": {
+          "internal": 1,
+          "external": 1
+        }
+      },
+      {
+        "line_id": "L4",
         "date": "2026-11-20",
         "category": "交通費",
         "description": "電車 本社→大手町",
@@ -40,6 +64,16 @@
     "lines": [
       {
         "line_id": "L1",
+        "date": "2026-10-30",
+        "category": "消耗品費",
+        "description": "海外サイトでの電子書籍購入",
+        "amount": 30.12,
+        "currency": "USD",
+        "tax_rate": 0,
+        "receipt": false
+      },
+      {
+        "line_id": "L2",
         "date": "2026-11-11",
         "category": "交通費",
         "description": "電車 品川→横浜",
@@ -52,7 +86,21 @@
         }
       },
       {
-        "line_id": "L2",
+        "line_id": "L3",
+        "date": "2026-11-18",
+        "category": "会議費",
+        "description": "定例会議の弁当",
+        "amount": 16504,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "attendees": {
+          "internal": 5,
+          "external": 0
+        }
+      },
+      {
+        "line_id": "L4",
         "date": "2026-11-19",
         "category": "会議費",
         "description": "部内勉強会の飲み物",
@@ -63,6 +111,20 @@
         "attendees": {
           "internal": 4,
           "external": 0
+        }
+      },
+      {
+        "line_id": "L5",
+        "date": "2026-11-22",
+        "category": "交通費",
+        "description": "タクシー 会場→倉庫",
+        "amount": 4060,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false,
+        "transport": {
+          "mode": "タクシー",
+          "boarding_time": "22:00"
         }
       }
     ]
@@ -76,6 +138,26 @@
     "lines": [
       {
         "line_id": "L1",
+        "date": "2026-09-18",
+        "category": "消耗品費",
+        "description": "ドキュメントスキャナー",
+        "amount": 2380,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false
+      },
+      {
+        "line_id": "L2",
+        "date": "2026-10-14",
+        "category": "消耗品費",
+        "description": "ノート PC 用スタンド",
+        "amount": 29900,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true
+      },
+      {
+        "line_id": "L3",
         "date": "2026-10-30",
         "category": "宿泊費",
         "description": "ホテル（仙台）2 泊",
@@ -86,7 +168,21 @@
         "nights": 2
       },
       {
-        "line_id": "L2",
+        "line_id": "L4",
+        "date": "2026-11-11",
+        "category": "会議費",
+        "description": "採用面接官打ち合わせの弁当",
+        "amount": 13200,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "attendees": {
+          "internal": 4,
+          "external": 0
+        }
+      },
+      {
+        "line_id": "L5",
         "date": "2026-11-13",
         "category": "交通費",
         "description": "新幹線 東京→仙台（往復）",
@@ -104,7 +200,7 @@
     "report_id": "EXP-2026-3340",
     "employee_id": "E1004",
     "submitted_on": "2026-11-30",
-    "title": "交通費の立替",
+    "title": "交際費の精算",
     "amount_basis": "JPY の明細は税込金額。外貨建ての明細は現地通貨の支払額。",
     "lines": [
       {
@@ -122,6 +218,34 @@
       },
       {
         "line_id": "L2",
+        "date": "2026-11-01",
+        "category": "交際費",
+        "description": "ファブリカムとの会食",
+        "amount": 22002,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "attendees": {
+          "internal": 1,
+          "external": 1
+        }
+      },
+      {
+        "line_id": "L3",
+        "date": "2026-11-08",
+        "category": "会議費",
+        "description": "採用面接官打ち合わせの弁当",
+        "amount": 6600,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "attendees": {
+          "internal": 2,
+          "external": 0
+        }
+      },
+      {
+        "line_id": "L4",
         "date": "2026-11-13",
         "category": "交通費",
         "description": "タクシー 品川駅→本社",
@@ -141,7 +265,7 @@
     "report_id": "EXP-2026-6386",
     "employee_id": "E1102",
     "submitted_on": "2026-11-21",
-    "title": "交際費の精算",
+    "title": "大阪出張",
     "amount_basis": "JPY の明細は税込金額。外貨建ての明細は現地通貨の支払額。",
     "lines": [
       {
@@ -160,6 +284,16 @@
       },
       {
         "line_id": "L2",
+        "date": "2026-11-01",
+        "category": "消耗品費",
+        "description": "海外サイトでの電子書籍購入",
+        "amount": 19.65,
+        "currency": "USD",
+        "tax_rate": 0,
+        "receipt": false
+      },
+      {
+        "line_id": "L3",
         "date": "2026-11-11",
         "category": "交通費",
         "description": "電車 東京→幕張",
@@ -170,6 +304,17 @@
         "transport": {
           "mode": "電車"
         }
+      },
+      {
+        "line_id": "L4",
+        "date": "2026-11-14",
+        "category": "宿泊費",
+        "description": "ホテル（大阪）1 泊",
+        "amount": 11000,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "nights": 1
       }
     ]
   },
@@ -177,11 +322,21 @@
     "report_id": "EXP-2026-6088",
     "employee_id": "E1102",
     "submitted_on": "2026-11-23",
-    "title": "備品の購入",
+    "title": "交際費の精算",
     "amount_basis": "JPY の明細は税込金額。外貨建ての明細は現地通貨の支払額。",
     "lines": [
       {
         "line_id": "L1",
+        "date": "2026-09-24",
+        "category": "消耗品費",
+        "description": "ノート PC 用スタンド",
+        "amount": 4560,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false
+      },
+      {
+        "line_id": "L2",
         "date": "2026-11-08",
         "category": "消耗品費",
         "description": "ヘッドセット",
@@ -191,7 +346,21 @@
         "receipt": false
       },
       {
-        "line_id": "L2",
+        "line_id": "L3",
+        "date": "2026-11-08",
+        "category": "交際費",
+        "description": "ファブリカムとの会食",
+        "amount": 22002,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "attendees": {
+          "internal": 1,
+          "external": 1
+        }
+      },
+      {
+        "line_id": "L4",
         "date": "2026-11-16",
         "category": "交通費",
         "description": "タクシー 空港→ホテル",
@@ -205,7 +374,21 @@
         }
       },
       {
-        "line_id": "L3",
+        "line_id": "L5",
+        "date": "2026-11-16",
+        "category": "交通費",
+        "description": "タクシー 会場→倉庫",
+        "amount": 2210,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false,
+        "transport": {
+          "mode": "タクシー",
+          "boarding_time": "22:00"
+        }
+      },
+      {
+        "line_id": "L6",
         "date": "2026-11-19",
         "category": "交通費",
         "description": "電車 新宿→立川",
@@ -223,11 +406,25 @@
     "report_id": "EXP-2026-5905",
     "employee_id": "E1101",
     "submitted_on": "2026-11-19",
-    "title": "交通費の立替",
+    "title": "広島出張",
     "amount_basis": "JPY の明細は税込金額。外貨建ての明細は現地通貨の支払額。",
     "lines": [
       {
         "line_id": "L1",
+        "date": "2026-10-14",
+        "category": "交際費",
+        "description": "ファブリカムとの会食",
+        "amount": 22000,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "attendees": {
+          "internal": 1,
+          "external": 1
+        }
+      },
+      {
+        "line_id": "L2",
         "date": "2026-10-31",
         "category": "交通費",
         "description": "電車 本社→大手町",
@@ -240,7 +437,18 @@
         }
       },
       {
-        "line_id": "L2",
+        "line_id": "L3",
+        "date": "2026-11-06",
+        "category": "宿泊費",
+        "description": "ホテル（広島）1 泊",
+        "amount": 11000,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "nights": 1
+      },
+      {
+        "line_id": "L4",
         "date": "2026-11-08",
         "category": "交通費",
         "description": "タクシー 会場→倉庫",
@@ -259,11 +467,45 @@
     "report_id": "EXP-2026-2373",
     "employee_id": "E1103",
     "submitted_on": "2026-12-02",
-    "title": "会議費の精算",
+    "title": "交際費の精算",
     "amount_basis": "JPY の明細は税込金額。外貨建ての明細は現地通貨の支払額。",
     "lines": [
       {
         "line_id": "L1",
+        "date": "2026-10-03",
+        "category": "消耗品費",
+        "description": "外付け SSD",
+        "amount": 1650,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false
+      },
+      {
+        "line_id": "L2",
+        "date": "2026-10-21",
+        "category": "消耗品費",
+        "description": "モニター用ケーブル",
+        "amount": 29990,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true
+      },
+      {
+        "line_id": "L3",
+        "date": "2026-10-28",
+        "category": "交際費",
+        "description": "ノースウインド商事との会食",
+        "amount": 22002,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "attendees": {
+          "internal": 1,
+          "external": 1
+        }
+      },
+      {
+        "line_id": "L4",
         "date": "2026-11-07",
         "category": "交通費",
         "description": "電車 本社→大手町",
@@ -276,7 +518,7 @@
         }
       },
       {
-        "line_id": "L2",
+        "line_id": "L5",
         "date": "2026-11-29",
         "category": "会議費",
         "description": "定例会議の弁当",
@@ -295,11 +537,22 @@
     "report_id": "EXP-2026-1407",
     "employee_id": "E1003",
     "submitted_on": "2026-11-27",
-    "title": "金沢出張",
+    "title": "名古屋出張",
     "amount_basis": "JPY の明細は税込金額。外貨建ての明細は現地通貨の支払額。",
     "lines": [
       {
         "line_id": "L1",
+        "date": "2026-10-17",
+        "category": "宿泊費",
+        "description": "ホテル（名古屋）1 泊",
+        "amount": 11000,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "nights": 1
+      },
+      {
+        "line_id": "L2",
         "date": "2026-10-31",
         "category": "交通費",
         "description": "電車 本社→品川",
@@ -312,7 +565,7 @@
         }
       },
       {
-        "line_id": "L2",
+        "line_id": "L3",
         "date": "2026-11-05",
         "category": "交通費",
         "description": "新幹線 東京→金沢（往復）",
@@ -325,7 +578,31 @@
         }
       },
       {
-        "line_id": "L3",
+        "line_id": "L4",
+        "date": "2026-11-06",
+        "category": "消耗品費",
+        "description": "ノート PC 用スタンド",
+        "amount": 29900,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true
+      },
+      {
+        "line_id": "L5",
+        "date": "2026-11-13",
+        "category": "交通費",
+        "description": "タクシー 本社→自宅",
+        "amount": 4740,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false,
+        "transport": {
+          "mode": "タクシー",
+          "boarding_time": "22:00"
+        }
+      },
+      {
+        "line_id": "L6",
         "date": "2026-11-22",
         "category": "宿泊費",
         "description": "ホテル（金沢）1 泊",
@@ -341,7 +618,7 @@
     "report_id": "EXP-2026-2332",
     "employee_id": "E1102",
     "submitted_on": "2026-11-26",
-    "title": "備品の購入",
+    "title": "交際費の精算",
     "amount_basis": "JPY の明細は税込金額。外貨建ての明細は現地通貨の支払額。",
     "lines": [
       {
@@ -356,6 +633,34 @@
       },
       {
         "line_id": "L2",
+        "date": "2026-11-01",
+        "category": "会議費",
+        "description": "プロジェクト会議の軽食",
+        "amount": 6602,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "attendees": {
+          "internal": 2,
+          "external": 0
+        }
+      },
+      {
+        "line_id": "L3",
+        "date": "2026-11-06",
+        "category": "交際費",
+        "description": "ワイドワールド インポーターズとの会食",
+        "amount": 22002,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "attendees": {
+          "internal": 1,
+          "external": 1
+        }
+      },
+      {
+        "line_id": "L4",
         "date": "2026-11-20",
         "category": "交通費",
         "description": "電車 品川→横浜",
@@ -373,7 +678,7 @@
     "report_id": "EXP-2026-6224",
     "employee_id": "E1003",
     "submitted_on": "2026-11-23",
-    "title": "会議費の精算",
+    "title": "金沢出張",
     "amount_basis": "JPY の明細は税込金額。外貨建ての明細は現地通貨の支払額。",
     "lines": [
       {
@@ -391,6 +696,31 @@
       },
       {
         "line_id": "L2",
+        "date": "2026-10-24",
+        "category": "交際費",
+        "description": "ワイドワールド インポーターズとの会食",
+        "amount": 22000,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "attendees": {
+          "internal": 1,
+          "external": 1
+        }
+      },
+      {
+        "line_id": "L3",
+        "date": "2026-11-02",
+        "category": "宿泊費",
+        "description": "ホテル（金沢）1 泊",
+        "amount": 11000,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "nights": 1
+      },
+      {
+        "line_id": "L4",
         "date": "2026-11-20",
         "category": "会議費",
         "description": "採用面接官打ち合わせの弁当",
@@ -409,11 +739,21 @@
     "report_id": "EXP-2026-3417",
     "employee_id": "E1101",
     "submitted_on": "2026-11-19",
-    "title": "交通費の立替",
+    "title": "大阪出張",
     "amount_basis": "JPY の明細は税込金額。外貨建ての明細は現地通貨の支払額。",
     "lines": [
       {
         "line_id": "L1",
+        "date": "2026-09-20",
+        "category": "消耗品費",
+        "description": "ノート PC 用スタンド",
+        "amount": 3770,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false
+      },
+      {
+        "line_id": "L2",
         "date": "2026-10-15",
         "category": "交通費",
         "description": "タクシー 取引先→駅",
@@ -427,7 +767,7 @@
         }
       },
       {
-        "line_id": "L2",
+        "line_id": "L3",
         "date": "2026-10-29",
         "category": "交通費",
         "description": "電車 本社→品川",
@@ -438,6 +778,31 @@
         "transport": {
           "mode": "電車"
         }
+      },
+      {
+        "line_id": "L4",
+        "date": "2026-10-29",
+        "category": "交際費",
+        "description": "ノースウインド商事との会食",
+        "amount": 22002,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "attendees": {
+          "internal": 1,
+          "external": 1
+        }
+      },
+      {
+        "line_id": "L5",
+        "date": "2026-11-14",
+        "category": "宿泊費",
+        "description": "ホテル（大阪）1 泊",
+        "amount": 11000,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "nights": 1
       }
     ]
   },
@@ -445,7 +810,7 @@
     "report_id": "EXP-2026-9798",
     "employee_id": "E1202",
     "submitted_on": "2026-11-24",
-    "title": "備品の購入",
+    "title": "広島出張",
     "amount_basis": "JPY の明細は税込金額。外貨建ての明細は現地通貨の支払額。",
     "lines": [
       {
@@ -463,6 +828,31 @@
       },
       {
         "line_id": "L2",
+        "date": "2026-10-15",
+        "category": "交通費",
+        "description": "タクシー 空港→ホテル",
+        "amount": 4770,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false,
+        "transport": {
+          "mode": "タクシー",
+          "boarding_time": "22:00"
+        }
+      },
+      {
+        "line_id": "L3",
+        "date": "2026-11-04",
+        "category": "宿泊費",
+        "description": "ホテル（広島）1 泊",
+        "amount": 14300,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "nights": 1
+      },
+      {
+        "line_id": "L4",
         "date": "2026-11-17",
         "category": "消耗品費",
         "description": "ヘッドセット",
@@ -472,7 +862,7 @@
         "receipt": true
       },
       {
-        "line_id": "L3",
+        "line_id": "L5",
         "date": "2026-11-21",
         "category": "交通費",
         "description": "電車 本社→新宿",
@@ -490,11 +880,21 @@
     "report_id": "EXP-2026-9794",
     "employee_id": "E1401",
     "submitted_on": "2026-12-03",
-    "title": "交通費の立替",
+    "title": "大阪出張",
     "amount_basis": "JPY の明細は税込金額。外貨建ての明細は現地通貨の支払額。",
     "lines": [
       {
         "line_id": "L1",
+        "date": "2026-10-04",
+        "category": "消耗品費",
+        "description": "ノート PC 用スタンド",
+        "amount": 2230,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false
+      },
+      {
+        "line_id": "L2",
         "date": "2026-10-21",
         "category": "交通費",
         "description": "電車 新宿→立川",
@@ -507,7 +907,7 @@
         }
       },
       {
-        "line_id": "L2",
+        "line_id": "L3",
         "date": "2026-11-16",
         "category": "交通費",
         "description": "タクシー 空港→ホテル",
@@ -519,6 +919,17 @@
           "mode": "タクシー",
           "boarding_time": "00:50"
         }
+      },
+      {
+        "line_id": "L4",
+        "date": "2026-11-25",
+        "category": "宿泊費",
+        "description": "ホテル（大阪）1 泊",
+        "amount": 14300,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "nights": 1
       }
     ]
   },
@@ -544,6 +955,16 @@
       },
       {
         "line_id": "L2",
+        "date": "2026-10-27",
+        "category": "消耗品費",
+        "description": "ヘッドセット",
+        "amount": 29990,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true
+      },
+      {
+        "line_id": "L3",
         "date": "2026-11-04",
         "category": "交際費",
         "description": "ノースウインド商事との会食",
@@ -553,6 +974,34 @@
         "receipt": true,
         "attendees": {
           "internal": 2,
+          "external": 1
+        }
+      },
+      {
+        "line_id": "L4",
+        "date": "2026-11-05",
+        "category": "会議費",
+        "description": "採用面接官打ち合わせの弁当",
+        "amount": 9903,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "attendees": {
+          "internal": 3,
+          "external": 0
+        }
+      },
+      {
+        "line_id": "L5",
+        "date": "2026-11-20",
+        "category": "交際費",
+        "description": "アドベンチャー ワークスとの会食",
+        "amount": 22000,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "attendees": {
+          "internal": 1,
           "external": 1
         }
       }
@@ -567,6 +1016,30 @@
     "lines": [
       {
         "line_id": "L1",
+        "date": "2026-10-03",
+        "category": "消耗品費",
+        "description": "外付け SSD",
+        "amount": 2190,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false
+      },
+      {
+        "line_id": "L2",
+        "date": "2026-11-05",
+        "category": "会議費",
+        "description": "部内勉強会の飲み物",
+        "amount": 13200,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "attendees": {
+          "internal": 4,
+          "external": 0
+        }
+      },
+      {
+        "line_id": "L3",
         "date": "2026-11-12",
         "category": "宿泊費",
         "description": "ホテル（金沢）1 泊",
@@ -577,7 +1050,7 @@
         "nights": 1
       },
       {
-        "line_id": "L2",
+        "line_id": "L4",
         "date": "2026-11-16",
         "category": "交通費",
         "description": "電車 本社→大手町",
@@ -595,11 +1068,35 @@
     "report_id": "EXP-2026-4277",
     "employee_id": "E1004",
     "submitted_on": "2026-11-21",
-    "title": "備品の購入",
+    "title": "交際費の精算",
     "amount_basis": "JPY の明細は税込金額。外貨建ての明細は現地通貨の支払額。",
     "lines": [
       {
         "line_id": "L1",
+        "date": "2026-10-11",
+        "category": "消耗品費",
+        "description": "ノート PC 用スタンド",
+        "amount": 29980,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true
+      },
+      {
+        "line_id": "L2",
+        "date": "2026-10-16",
+        "category": "交通費",
+        "description": "タクシー 本社→自宅",
+        "amount": 2910,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false,
+        "transport": {
+          "mode": "タクシー",
+          "boarding_time": "22:00"
+        }
+      },
+      {
+        "line_id": "L3",
         "date": "2026-10-29",
         "category": "交通費",
         "description": "電車 東京→幕張",
@@ -612,7 +1109,7 @@
         }
       },
       {
-        "line_id": "L2",
+        "line_id": "L4",
         "date": "2026-10-31",
         "category": "消耗品費",
         "description": "外付け SSD",
@@ -620,6 +1117,20 @@
         "currency": "JPY",
         "tax_rate": 10,
         "receipt": true
+      },
+      {
+        "line_id": "L5",
+        "date": "2026-11-08",
+        "category": "交際費",
+        "description": "ノースウインド商事との会食",
+        "amount": 22000,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "attendees": {
+          "internal": 1,
+          "external": 1
+        }
       }
     ]
   },
@@ -632,6 +1143,26 @@
     "lines": [
       {
         "line_id": "L1",
+        "date": "2026-09-30",
+        "category": "消耗品費",
+        "description": "トナーカートリッジ",
+        "amount": 2040,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false
+      },
+      {
+        "line_id": "L2",
+        "date": "2026-10-24",
+        "category": "消耗品費",
+        "description": "トナーカートリッジ",
+        "amount": 29900,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true
+      },
+      {
+        "line_id": "L3",
         "date": "2026-10-28",
         "category": "交通費",
         "description": "新幹線 東京→金沢（往復）",
@@ -644,7 +1175,7 @@
         }
       },
       {
-        "line_id": "L2",
+        "line_id": "L4",
         "date": "2026-10-29",
         "category": "宿泊費",
         "description": "ホテル（金沢）1 泊",
@@ -653,6 +1184,20 @@
         "tax_rate": 10,
         "receipt": true,
         "nights": 1
+      },
+      {
+        "line_id": "L5",
+        "date": "2026-11-12",
+        "category": "交際費",
+        "description": "ファブリカムとの会食",
+        "amount": 22002,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "attendees": {
+          "internal": 1,
+          "external": 1
+        }
       }
     ]
   },
@@ -665,6 +1210,16 @@
     "lines": [
       {
         "line_id": "L1",
+        "date": "2026-10-05",
+        "category": "消耗品費",
+        "description": "外付け SSD",
+        "amount": 3090,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false
+      },
+      {
+        "line_id": "L2",
         "date": "2026-10-20",
         "category": "交通費",
         "description": "タクシー 本社→自宅",
@@ -678,7 +1233,7 @@
         }
       },
       {
-        "line_id": "L2",
+        "line_id": "L3",
         "date": "2026-10-22",
         "category": "交通費",
         "description": "電車 品川→横浜",
@@ -691,7 +1246,17 @@
         }
       },
       {
-        "line_id": "L3",
+        "line_id": "L4",
+        "date": "2026-11-08",
+        "category": "消耗品費",
+        "description": "海外サイトでの電子書籍購入",
+        "amount": 16.2,
+        "currency": "USD",
+        "tax_rate": 0,
+        "receipt": false
+      },
+      {
+        "line_id": "L5",
         "date": "2026-11-26",
         "category": "消耗品費",
         "description": "ヘッドセット",
@@ -757,6 +1322,30 @@
     "lines": [
       {
         "line_id": "L1",
+        "date": "2026-09-19",
+        "category": "消耗品費",
+        "description": "ヘッドセット",
+        "amount": 3560,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false
+      },
+      {
+        "line_id": "L2",
+        "date": "2026-10-04",
+        "category": "交際費",
+        "description": "ワイドワールド インポーターズとの会食",
+        "amount": 22000,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "attendees": {
+          "internal": 1,
+          "external": 1
+        }
+      },
+      {
+        "line_id": "L3",
         "date": "2026-10-27",
         "category": "交通費",
         "description": "電車 品川→横浜",
@@ -769,7 +1358,17 @@
         }
       },
       {
-        "line_id": "L2",
+        "line_id": "L4",
+        "date": "2026-10-31",
+        "category": "消耗品費",
+        "description": "海外サイトでの電子書籍購入",
+        "amount": 18.38,
+        "currency": "USD",
+        "tax_rate": 0,
+        "receipt": false
+      },
+      {
+        "line_id": "L5",
         "date": "2026-11-06",
         "category": "交際費",
         "description": "海外出張中のアドベンチャー ワークスとの会食",
@@ -788,11 +1387,21 @@
     "report_id": "EXP-2026-4343",
     "employee_id": "E1002",
     "submitted_on": "2026-11-17",
-    "title": "大阪出張",
+    "title": "名古屋出張",
     "amount_basis": "JPY の明細は税込金額。外貨建ての明細は現地通貨の支払額。",
     "lines": [
       {
         "line_id": "L1",
+        "date": "2026-09-18",
+        "category": "消耗品費",
+        "description": "外付け SSD",
+        "amount": 3910,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false
+      },
+      {
+        "line_id": "L2",
         "date": "2026-10-09",
         "category": "交通費",
         "description": "タクシー 品川駅→本社",
@@ -806,7 +1415,7 @@
         }
       },
       {
-        "line_id": "L2",
+        "line_id": "L3",
         "date": "2026-10-14",
         "category": "交通費",
         "description": "新幹線 東京→新大阪（往復）",
@@ -819,7 +1428,7 @@
         }
       },
       {
-        "line_id": "L3",
+        "line_id": "L4",
         "date": "2026-10-14",
         "category": "消耗品費",
         "description": "トナーカートリッジ",
@@ -829,7 +1438,18 @@
         "receipt": true
       },
       {
-        "line_id": "L4",
+        "line_id": "L5",
+        "date": "2026-10-18",
+        "category": "宿泊費",
+        "description": "ホテル（名古屋）1 泊",
+        "amount": 11000,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "nights": 1
+      },
+      {
+        "line_id": "L6",
         "date": "2026-10-24",
         "category": "宿泊費",
         "description": "ホテル（大阪）4 泊",
@@ -845,7 +1465,7 @@
     "report_id": "EXP-2026-4908",
     "employee_id": "E1103",
     "submitted_on": "2026-11-26",
-    "title": "備品の購入",
+    "title": "交際費の精算",
     "amount_basis": "JPY の明細は税込金額。外貨建ての明細は現地通貨の支払額。",
     "lines": [
       {
@@ -860,6 +1480,20 @@
       },
       {
         "line_id": "L2",
+        "date": "2026-10-15",
+        "category": "交際費",
+        "description": "ワイドワールド インポーターズとの会食",
+        "amount": 22000,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "attendees": {
+          "internal": 1,
+          "external": 1
+        }
+      },
+      {
+        "line_id": "L3",
         "date": "2026-10-31",
         "category": "交通費",
         "description": "電車 本社→品川",
@@ -870,6 +1504,16 @@
         "transport": {
           "mode": "電車"
         }
+      },
+      {
+        "line_id": "L4",
+        "date": "2026-11-10",
+        "category": "消耗品費",
+        "description": "海外サイトでの電子書籍購入",
+        "amount": 28.83,
+        "currency": "USD",
+        "tax_rate": 0,
+        "receipt": false
       }
     ]
   },
@@ -877,7 +1521,7 @@
     "report_id": "EXP-2026-7178",
     "employee_id": "E1003",
     "submitted_on": "2026-12-04",
-    "title": "会議費の精算",
+    "title": "仙台出張",
     "amount_basis": "JPY の明細は税込金額。外貨建ての明細は現地通貨の支払額。",
     "lines": [
       {
@@ -895,6 +1539,17 @@
       },
       {
         "line_id": "L2",
+        "date": "2026-10-24",
+        "category": "宿泊費",
+        "description": "ホテル（仙台）1 泊",
+        "amount": 11000,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "nights": 1
+      },
+      {
+        "line_id": "L3",
         "date": "2026-10-27",
         "category": "会議費",
         "description": "定例会議の弁当",
@@ -908,7 +1563,17 @@
         }
       },
       {
-        "line_id": "L3",
+        "line_id": "L4",
+        "date": "2026-10-27",
+        "category": "消耗品費",
+        "description": "海外サイトでの電子書籍購入",
+        "amount": 10.13,
+        "currency": "USD",
+        "tax_rate": 0,
+        "receipt": false
+      },
+      {
+        "line_id": "L5",
         "date": "2026-11-08",
         "category": "交通費",
         "description": "電車 渋谷→本社",
@@ -926,11 +1591,21 @@
     "report_id": "EXP-2026-8780",
     "employee_id": "E1102",
     "submitted_on": "2026-11-28",
-    "title": "交際費の精算",
+    "title": "広島出張",
     "amount_basis": "JPY の明細は税込金額。外貨建ての明細は現地通貨の支払額。",
     "lines": [
       {
         "line_id": "L1",
+        "date": "2026-09-29",
+        "category": "消耗品費",
+        "description": "トナーカートリッジ",
+        "amount": 4320,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false
+      },
+      {
+        "line_id": "L2",
         "date": "2026-10-23",
         "category": "交際費",
         "description": "ワイドワールド インポーターズとの会食",
@@ -944,7 +1619,32 @@
         }
       },
       {
-        "line_id": "L2",
+        "line_id": "L3",
+        "date": "2026-10-29",
+        "category": "会議費",
+        "description": "定例会議の弁当",
+        "amount": 13200,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "attendees": {
+          "internal": 4,
+          "external": 0
+        }
+      },
+      {
+        "line_id": "L4",
+        "date": "2026-11-04",
+        "category": "宿泊費",
+        "description": "ホテル（広島）1 泊",
+        "amount": 11000,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "nights": 1
+      },
+      {
+        "line_id": "L5",
         "date": "2026-11-08",
         "category": "交通費",
         "description": "電車 本社→大手町",
@@ -967,6 +1667,16 @@
     "lines": [
       {
         "line_id": "L1",
+        "date": "2026-09-21",
+        "category": "消耗品費",
+        "description": "ドキュメントスキャナー",
+        "amount": 4970,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false
+      },
+      {
+        "line_id": "L2",
         "date": "2026-10-08",
         "category": "交通費",
         "description": "電車 本社→新宿",
@@ -979,7 +1689,7 @@
         }
       },
       {
-        "line_id": "L2",
+        "line_id": "L3",
         "date": "2026-10-22",
         "category": "会議費",
         "description": "採用面接官打ち合わせの弁当",
@@ -991,6 +1701,16 @@
           "internal": 3,
           "external": 0
         }
+      },
+      {
+        "line_id": "L4",
+        "date": "2026-11-07",
+        "category": "消耗品費",
+        "description": "海外サイトでの電子書籍購入",
+        "amount": 13.25,
+        "currency": "USD",
+        "tax_rate": 0,
+        "receipt": false
       }
     ]
   },
@@ -998,11 +1718,21 @@
     "report_id": "EXP-2026-5349",
     "employee_id": "E1002",
     "submitted_on": "2026-12-01",
-    "title": "備品の購入",
+    "title": "広島出張",
     "amount_basis": "JPY の明細は税込金額。外貨建ての明細は現地通貨の支払額。",
     "lines": [
       {
         "line_id": "L1",
+        "date": "2026-10-02",
+        "category": "消耗品費",
+        "description": "ドキュメントスキャナー",
+        "amount": 4360,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false
+      },
+      {
+        "line_id": "L2",
         "date": "2026-11-11",
         "category": "消耗品費",
         "description": "ドキュメントスキャナー",
@@ -1012,7 +1742,7 @@
         "receipt": false
       },
       {
-        "line_id": "L2",
+        "line_id": "L3",
         "date": "2026-11-21",
         "category": "交通費",
         "description": "電車 品川→横浜",
@@ -1025,7 +1755,7 @@
         }
       },
       {
-        "line_id": "L3",
+        "line_id": "L4",
         "date": "2026-11-23",
         "category": "交通費",
         "description": "タクシー 空港→ホテル",
@@ -1037,6 +1767,17 @@
           "mode": "タクシー",
           "boarding_time": "23:10"
         }
+      },
+      {
+        "line_id": "L5",
+        "date": "2026-11-24",
+        "category": "宿泊費",
+        "description": "ホテル（広島）1 泊",
+        "amount": 11000,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "nights": 1
       }
     ]
   },
@@ -1044,11 +1785,36 @@
     "report_id": "EXP-2026-7572",
     "employee_id": "E1101",
     "submitted_on": "2026-11-25",
-    "title": "名古屋出張",
+    "title": "金沢出張",
     "amount_basis": "JPY の明細は税込金額。外貨建ての明細は現地通貨の支払額。",
     "lines": [
       {
         "line_id": "L1",
+        "date": "2026-10-11",
+        "category": "宿泊費",
+        "description": "ホテル（金沢）1 泊",
+        "amount": 11000,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "nights": 1
+      },
+      {
+        "line_id": "L2",
+        "date": "2026-11-02",
+        "category": "交通費",
+        "description": "タクシー 品川駅→本社",
+        "amount": 2400,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false,
+        "transport": {
+          "mode": "タクシー",
+          "boarding_time": "22:00"
+        }
+      },
+      {
+        "line_id": "L3",
         "date": "2026-11-07",
         "category": "交通費",
         "description": "新幹線 東京→名古屋（往復）",
@@ -1061,7 +1827,7 @@
         }
       },
       {
-        "line_id": "L2",
+        "line_id": "L4",
         "date": "2026-11-16",
         "category": "交通費",
         "description": "電車 東京→幕張",
@@ -1074,7 +1840,7 @@
         }
       },
       {
-        "line_id": "L3",
+        "line_id": "L5",
         "date": "2026-11-21",
         "category": "宿泊費",
         "description": "ホテル（名古屋）1 泊",
@@ -1095,6 +1861,16 @@
     "lines": [
       {
         "line_id": "L1",
+        "date": "2026-09-18",
+        "category": "消耗品費",
+        "description": "ノート PC 用スタンド",
+        "amount": 1540,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false
+      },
+      {
+        "line_id": "L2",
         "date": "2026-10-10",
         "category": "交通費",
         "description": "電車 本社→大手町",
@@ -1107,7 +1883,7 @@
         }
       },
       {
-        "line_id": "L2",
+        "line_id": "L3",
         "date": "2026-10-11",
         "category": "交際費",
         "description": "ファブリカムとの会食",
@@ -1119,6 +1895,20 @@
           "internal": 1,
           "external": 3
         }
+      },
+      {
+        "line_id": "L4",
+        "date": "2026-11-03",
+        "category": "交通費",
+        "description": "タクシー 品川駅→本社",
+        "amount": 4710,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false,
+        "transport": {
+          "mode": "タクシー",
+          "boarding_time": "22:00"
+        }
       }
     ]
   },
@@ -1126,7 +1916,7 @@
     "report_id": "EXP-2026-5579",
     "employee_id": "E1102",
     "submitted_on": "2026-12-03",
-    "title": "会議費の精算",
+    "title": "交際費の精算",
     "amount_basis": "JPY の明細は税込金額。外貨建ての明細は現地通貨の支払額。",
     "lines": [
       {
@@ -1145,6 +1935,34 @@
       },
       {
         "line_id": "L2",
+        "date": "2026-11-03",
+        "category": "交際費",
+        "description": "ワイドワールド インポーターズとの会食",
+        "amount": 22000,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "attendees": {
+          "internal": 1,
+          "external": 1
+        }
+      },
+      {
+        "line_id": "L3",
+        "date": "2026-11-13",
+        "category": "交通費",
+        "description": "タクシー 本社→自宅",
+        "amount": 3610,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false,
+        "transport": {
+          "mode": "タクシー",
+          "boarding_time": "04:59"
+        }
+      },
+      {
+        "line_id": "L4",
         "date": "2026-11-29",
         "category": "交通費",
         "description": "電車 東京→幕張",
@@ -1180,6 +1998,17 @@
       },
       {
         "line_id": "L2",
+        "date": "2026-10-26",
+        "category": "宿泊費",
+        "description": "ホテル（大阪）1 泊",
+        "amount": 11000,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "nights": 1
+      },
+      {
+        "line_id": "L3",
         "date": "2026-10-27",
         "category": "宿泊費",
         "description": "ホテル（大阪）1 泊",
@@ -1188,6 +2017,30 @@
         "tax_rate": 10,
         "receipt": true,
         "nights": 1
+      },
+      {
+        "line_id": "L4",
+        "date": "2026-11-07",
+        "category": "交通費",
+        "description": "タクシー 取引先→駅",
+        "amount": 4960,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false,
+        "transport": {
+          "mode": "タクシー",
+          "boarding_time": "22:00"
+        }
+      },
+      {
+        "line_id": "L5",
+        "date": "2026-11-17",
+        "category": "消耗品費",
+        "description": "海外サイトでの電子書籍購入",
+        "amount": 14.86,
+        "currency": "USD",
+        "tax_rate": 0,
+        "receipt": false
       }
     ]
   },
@@ -1214,6 +2067,34 @@
       },
       {
         "line_id": "L2",
+        "date": "2026-10-29",
+        "category": "交際費",
+        "description": "コーホー ワイナリーとの会食",
+        "amount": 22002,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "attendees": {
+          "internal": 1,
+          "external": 1
+        }
+      },
+      {
+        "line_id": "L3",
+        "date": "2026-11-03",
+        "category": "交通費",
+        "description": "タクシー 空港→ホテル",
+        "amount": 4320,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false,
+        "transport": {
+          "mode": "タクシー",
+          "boarding_time": "22:00"
+        }
+      },
+      {
+        "line_id": "L4",
         "date": "2026-11-08",
         "category": "交通費",
         "description": "電車 本社→品川",
@@ -1224,6 +2105,16 @@
         "transport": {
           "mode": "電車"
         }
+      },
+      {
+        "line_id": "L5",
+        "date": "2026-11-12",
+        "category": "消耗品費",
+        "description": "ドキュメントスキャナー",
+        "amount": 29990,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true
       }
     ]
   },
@@ -1231,7 +2122,7 @@
     "report_id": "EXP-2026-1887",
     "employee_id": "E1001",
     "submitted_on": "2026-11-22",
-    "title": "備品の購入",
+    "title": "大阪出張",
     "amount_basis": "JPY の明細は税込金額。外貨建ての明細は現地通貨の支払額。",
     "lines": [
       {
@@ -1249,6 +2140,41 @@
       },
       {
         "line_id": "L2",
+        "date": "2026-11-04",
+        "category": "会議費",
+        "description": "定例会議の弁当",
+        "amount": 9902,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "attendees": {
+          "internal": 3,
+          "external": 0
+        }
+      },
+      {
+        "line_id": "L3",
+        "date": "2026-11-05",
+        "category": "消耗品費",
+        "description": "海外サイトでの電子書籍購入",
+        "amount": 20.28,
+        "currency": "USD",
+        "tax_rate": 0,
+        "receipt": false
+      },
+      {
+        "line_id": "L4",
+        "date": "2026-11-11",
+        "category": "宿泊費",
+        "description": "ホテル（大阪）1 泊",
+        "amount": 11000,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "nights": 1
+      },
+      {
+        "line_id": "L5",
         "date": "2026-11-19",
         "category": "消耗品費",
         "description": "海外サイトでのソフトウェア購入",
@@ -1263,11 +2189,21 @@
     "report_id": "EXP-2026-2542",
     "employee_id": "E1101",
     "submitted_on": "2026-12-01",
-    "title": "備品の購入",
+    "title": "金沢出張",
     "amount_basis": "JPY の明細は税込金額。外貨建ての明細は現地通貨の支払額。",
     "lines": [
       {
         "line_id": "L1",
+        "date": "2026-10-29",
+        "category": "消耗品費",
+        "description": "トナーカートリッジ",
+        "amount": 29900,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true
+      },
+      {
+        "line_id": "L2",
         "date": "2026-11-05",
         "category": "消耗品費",
         "description": "トナーカートリッジ",
@@ -1277,7 +2213,32 @@
         "receipt": true
       },
       {
-        "line_id": "L2",
+        "line_id": "L3",
+        "date": "2026-11-10",
+        "category": "宿泊費",
+        "description": "ホテル（金沢）1 泊",
+        "amount": 11000,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "nights": 1
+      },
+      {
+        "line_id": "L4",
+        "date": "2026-11-21",
+        "category": "交通費",
+        "description": "タクシー 会場→倉庫",
+        "amount": 3570,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false,
+        "transport": {
+          "mode": "タクシー",
+          "boarding_time": "22:00"
+        }
+      },
+      {
+        "line_id": "L5",
         "date": "2026-11-23",
         "category": "交通費",
         "description": "電車 本社→品川",
@@ -1295,11 +2256,21 @@
     "report_id": "EXP-2026-2762",
     "employee_id": "E1003",
     "submitted_on": "2026-11-27",
-    "title": "交通費の立替",
+    "title": "会議費の精算",
     "amount_basis": "JPY の明細は税込金額。外貨建ての明細は現地通貨の支払額。",
     "lines": [
       {
         "line_id": "L1",
+        "date": "2026-09-28",
+        "category": "消耗品費",
+        "description": "ヘッドセット",
+        "amount": 1670,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false
+      },
+      {
+        "line_id": "L2",
         "date": "2026-10-26",
         "category": "交通費",
         "description": "タクシー 品川駅→本社",
@@ -1313,7 +2284,7 @@
         }
       },
       {
-        "line_id": "L2",
+        "line_id": "L3",
         "date": "2026-11-12",
         "category": "交通費",
         "description": "電車 新宿→立川",
@@ -1324,6 +2295,20 @@
         "transport": {
           "mode": "電車"
         }
+      },
+      {
+        "line_id": "L4",
+        "date": "2026-11-19",
+        "category": "会議費",
+        "description": "部内勉強会の飲み物",
+        "amount": 16503,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "attendees": {
+          "internal": 5,
+          "external": 0
+        }
       }
     ]
   },
@@ -1331,7 +2316,7 @@
     "report_id": "EXP-2026-3771",
     "employee_id": "E1101",
     "submitted_on": "2026-12-01",
-    "title": "備品の購入",
+    "title": "大阪出張",
     "amount_basis": "JPY の明細は税込金額。外貨建ての明細は現地通貨の支払額。",
     "lines": [
       {
@@ -1346,6 +2331,37 @@
       },
       {
         "line_id": "L2",
+        "date": "2026-10-02",
+        "category": "消耗品費",
+        "description": "ヘッドセット",
+        "amount": 3870,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false
+      },
+      {
+        "line_id": "L3",
+        "date": "2026-10-20",
+        "category": "消耗品費",
+        "description": "海外サイトでの電子書籍購入",
+        "amount": 15.79,
+        "currency": "USD",
+        "tax_rate": 0,
+        "receipt": false
+      },
+      {
+        "line_id": "L4",
+        "date": "2026-11-23",
+        "category": "宿泊費",
+        "description": "ホテル（大阪）1 泊",
+        "amount": 11000,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "nights": 1
+      },
+      {
+        "line_id": "L5",
         "date": "2026-11-27",
         "category": "交通費",
         "description": "電車 本社→品川",
@@ -1368,6 +2384,30 @@
     "lines": [
       {
         "line_id": "L1",
+        "date": "2026-10-13",
+        "category": "交通費",
+        "description": "タクシー 品川駅→本社",
+        "amount": 3710,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false,
+        "transport": {
+          "mode": "タクシー",
+          "boarding_time": "22:00"
+        }
+      },
+      {
+        "line_id": "L2",
+        "date": "2026-10-23",
+        "category": "消耗品費",
+        "description": "海外サイトでの電子書籍購入",
+        "amount": 30.8,
+        "currency": "USD",
+        "tax_rate": 0,
+        "receipt": false
+      },
+      {
+        "line_id": "L3",
         "date": "2026-10-25",
         "category": "交通費",
         "description": "電車 本社→大手町",
@@ -1380,7 +2420,7 @@
         }
       },
       {
-        "line_id": "L2",
+        "line_id": "L4",
         "date": "2026-11-04",
         "category": "交通費",
         "description": "電車 東京→幕張",
@@ -1393,7 +2433,7 @@
         }
       },
       {
-        "line_id": "L3",
+        "line_id": "L5",
         "date": "2026-11-07",
         "category": "消耗品費",
         "description": "モニター用ケーブル",
@@ -1408,7 +2448,7 @@
     "report_id": "EXP-2026-1465",
     "employee_id": "E1102",
     "submitted_on": "2026-11-30",
-    "title": "会議費の精算",
+    "title": "広島出張",
     "amount_basis": "JPY の明細は税込金額。外貨建ての明細は現地通貨の支払額。",
     "lines": [
       {
@@ -1437,6 +2477,41 @@
           "internal": 6,
           "external": 0
         }
+      },
+      {
+        "line_id": "L3",
+        "date": "2026-11-14",
+        "category": "宿泊費",
+        "description": "ホテル（広島）1 泊",
+        "amount": 11000,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "nights": 1
+      },
+      {
+        "line_id": "L4",
+        "date": "2026-11-24",
+        "category": "交際費",
+        "description": "ファブリカムとの会食",
+        "amount": 22000,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "attendees": {
+          "internal": 1,
+          "external": 1
+        }
+      },
+      {
+        "line_id": "L5",
+        "date": "2026-11-27",
+        "category": "消耗品費",
+        "description": "海外サイトでの電子書籍購入",
+        "amount": 15.29,
+        "currency": "USD",
+        "tax_rate": 0,
+        "receipt": false
       }
     ]
   },
@@ -1473,6 +2548,40 @@
         "transport": {
           "mode": "電車"
         }
+      },
+      {
+        "line_id": "L3",
+        "date": "2026-11-02",
+        "category": "消耗品費",
+        "description": "海外サイトでの電子書籍購入",
+        "amount": 18.09,
+        "currency": "USD",
+        "tax_rate": 0,
+        "receipt": false
+      },
+      {
+        "line_id": "L4",
+        "date": "2026-11-03",
+        "category": "交通費",
+        "description": "タクシー 会場→倉庫",
+        "amount": 3150,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false,
+        "transport": {
+          "mode": "タクシー",
+          "boarding_time": "22:00"
+        }
+      },
+      {
+        "line_id": "L5",
+        "date": "2026-11-08",
+        "category": "消耗品費",
+        "description": "ノート PC 用スタンド",
+        "amount": 29990,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true
       }
     ]
   },
@@ -1480,11 +2589,25 @@
     "report_id": "EXP-2026-6923",
     "employee_id": "E1103",
     "submitted_on": "2026-12-03",
-    "title": "備品の購入",
+    "title": "会議費の精算",
     "amount_basis": "JPY の明細は税込金額。外貨建ての明細は現地通貨の支払額。",
     "lines": [
       {
         "line_id": "L1",
+        "date": "2026-10-25",
+        "category": "会議費",
+        "description": "採用面接官打ち合わせの弁当",
+        "amount": 13203,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "attendees": {
+          "internal": 4,
+          "external": 0
+        }
+      },
+      {
+        "line_id": "L2",
         "date": "2026-11-03",
         "category": "交通費",
         "description": "電車 本社→大手町",
@@ -1497,7 +2620,7 @@
         }
       },
       {
-        "line_id": "L2",
+        "line_id": "L3",
         "date": "2026-11-10",
         "category": "消耗品費",
         "description": "海外サイトでのソフトウェア購入",
@@ -1505,6 +2628,20 @@
         "currency": "USD",
         "tax_rate": 0,
         "receipt": false
+      },
+      {
+        "line_id": "L4",
+        "date": "2026-11-26",
+        "category": "交通費",
+        "description": "タクシー 取引先→駅",
+        "amount": 4810,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false,
+        "transport": {
+          "mode": "タクシー",
+          "boarding_time": "22:00"
+        }
       }
     ]
   },
@@ -1517,6 +2654,26 @@
     "lines": [
       {
         "line_id": "L1",
+        "date": "2026-10-04",
+        "category": "消耗品費",
+        "description": "ノート PC 用スタンド",
+        "amount": 3300,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false
+      },
+      {
+        "line_id": "L2",
+        "date": "2026-10-19",
+        "category": "消耗品費",
+        "description": "トナーカートリッジ",
+        "amount": 29990,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true
+      },
+      {
+        "line_id": "L3",
         "date": "2026-10-30",
         "category": "交通費",
         "description": "電車 渋谷→本社",
@@ -1529,7 +2686,7 @@
         }
       },
       {
-        "line_id": "L2",
+        "line_id": "L4",
         "date": "2026-11-03",
         "category": "消耗品費",
         "description": "外付け SSD",
@@ -1539,7 +2696,21 @@
         "receipt": false
       },
       {
-        "line_id": "L3",
+        "line_id": "L5",
+        "date": "2026-11-07",
+        "category": "交通費",
+        "description": "タクシー 品川駅→本社",
+        "amount": 3840,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false,
+        "transport": {
+          "mode": "タクシー",
+          "boarding_time": "22:00"
+        }
+      },
+      {
+        "line_id": "L6",
         "date": "2026-11-15",
         "category": "交通費",
         "description": "タクシー 品川駅→本社",
@@ -1574,6 +2745,30 @@
       },
       {
         "line_id": "L2",
+        "date": "2026-11-03",
+        "category": "会議費",
+        "description": "部内勉強会の飲み物",
+        "amount": 13202,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "attendees": {
+          "internal": 4,
+          "external": 0
+        }
+      },
+      {
+        "line_id": "L3",
+        "date": "2026-11-05",
+        "category": "消耗品費",
+        "description": "海外サイトでの電子書籍購入",
+        "amount": 12.45,
+        "currency": "USD",
+        "tax_rate": 0,
+        "receipt": false
+      },
+      {
+        "line_id": "L4",
         "date": "2026-11-09",
         "category": "消耗品費",
         "description": "ノート PC 用スタンド",
@@ -1583,7 +2778,18 @@
         "receipt": true
       },
       {
-        "line_id": "L3",
+        "line_id": "L5",
+        "date": "2026-11-09",
+        "category": "宿泊費",
+        "description": "ホテル（大阪）1 泊",
+        "amount": 11000,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "nights": 1
+      },
+      {
+        "line_id": "L6",
         "date": "2026-11-23",
         "category": "交通費",
         "description": "タクシー 会場→倉庫",
@@ -1597,7 +2803,7 @@
         }
       },
       {
-        "line_id": "L4",
+        "line_id": "L7",
         "date": "2026-11-26",
         "category": "交通費",
         "description": "新幹線 東京→新大阪（往復）",
@@ -1620,6 +2826,16 @@
     "lines": [
       {
         "line_id": "L1",
+        "date": "2026-10-20",
+        "category": "消耗品費",
+        "description": "海外サイトでの電子書籍購入",
+        "amount": 29.28,
+        "currency": "USD",
+        "tax_rate": 0,
+        "receipt": false
+      },
+      {
+        "line_id": "L2",
         "date": "2026-11-06",
         "category": "交通費",
         "description": "電車 本社→新宿",
@@ -1632,7 +2848,7 @@
         }
       },
       {
-        "line_id": "L2",
+        "line_id": "L3",
         "date": "2026-11-09",
         "category": "交通費",
         "description": "新幹線 東京→仙台（往復）",
@@ -1645,11 +2861,22 @@
         }
       },
       {
-        "line_id": "L3",
+        "line_id": "L4",
         "date": "2026-11-15",
         "category": "宿泊費",
         "description": "ホテル（仙台）1 泊",
         "amount": 10395,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "nights": 1
+      },
+      {
+        "line_id": "L5",
+        "date": "2026-11-23",
+        "category": "宿泊費",
+        "description": "ホテル（広島）1 泊",
+        "amount": 11000,
         "currency": "JPY",
         "tax_rate": 10,
         "receipt": true,
@@ -1661,7 +2888,7 @@
     "report_id": "EXP-2026-7200",
     "employee_id": "E1102",
     "submitted_on": "2026-11-26",
-    "title": "交通費の立替",
+    "title": "金沢出張",
     "amount_basis": "JPY の明細は税込金額。外貨建ての明細は現地通貨の支払額。",
     "lines": [
       {
@@ -1679,6 +2906,31 @@
       },
       {
         "line_id": "L2",
+        "date": "2026-10-30",
+        "category": "交際費",
+        "description": "アドベンチャー ワークスとの会食",
+        "amount": 22000,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "attendees": {
+          "internal": 1,
+          "external": 1
+        }
+      },
+      {
+        "line_id": "L3",
+        "date": "2026-10-30",
+        "category": "宿泊費",
+        "description": "ホテル（金沢）1 泊",
+        "amount": 11000,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "nights": 1
+      },
+      {
+        "line_id": "L4",
         "date": "2026-11-18",
         "category": "交通費",
         "description": "タクシー 品川駅→本社",
@@ -1744,11 +2996,31 @@
     "report_id": "EXP-2026-2034",
     "employee_id": "E1001",
     "submitted_on": "2026-11-29",
-    "title": "備品の購入",
+    "title": "会議費の精算",
     "amount_basis": "JPY の明細は税込金額。外貨建ての明細は現地通貨の支払額。",
     "lines": [
       {
         "line_id": "L1",
+        "date": "2026-09-30",
+        "category": "消耗品費",
+        "description": "外付け SSD",
+        "amount": 4280,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false
+      },
+      {
+        "line_id": "L2",
+        "date": "2026-11-04",
+        "category": "消耗品費",
+        "description": "海外サイトでの電子書籍購入",
+        "amount": 24.56,
+        "currency": "USD",
+        "tax_rate": 0,
+        "receipt": false
+      },
+      {
+        "line_id": "L3",
         "date": "2026-11-12",
         "category": "交通費",
         "description": "電車 本社→品川",
@@ -1761,7 +3033,21 @@
         }
       },
       {
-        "line_id": "L2",
+        "line_id": "L4",
+        "date": "2026-11-17",
+        "category": "会議費",
+        "description": "採用面接官打ち合わせの弁当",
+        "amount": 13200,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "attendees": {
+          "internal": 4,
+          "external": 0
+        }
+      },
+      {
+        "line_id": "L5",
         "date": "2026-11-18",
         "category": "消耗品費",
         "description": "ヘッドセット",
@@ -1776,11 +3062,45 @@
     "report_id": "EXP-2026-3640",
     "employee_id": "E1101",
     "submitted_on": "2026-11-24",
-    "title": "交通費の立替",
+    "title": "備品の購入",
     "amount_basis": "JPY の明細は税込金額。外貨建ての明細は現地通貨の支払額。",
     "lines": [
       {
         "line_id": "L1",
+        "date": "2026-09-25",
+        "category": "消耗品費",
+        "description": "トナーカートリッジ",
+        "amount": 2290,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false
+      },
+      {
+        "line_id": "L2",
+        "date": "2026-10-27",
+        "category": "消耗品費",
+        "description": "ヘッドセット",
+        "amount": 29990,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true
+      },
+      {
+        "line_id": "L3",
+        "date": "2026-11-03",
+        "category": "交通費",
+        "description": "タクシー 本社→自宅",
+        "amount": 3130,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false,
+        "transport": {
+          "mode": "タクシー",
+          "boarding_time": "22:00"
+        }
+      },
+      {
+        "line_id": "L4",
         "date": "2026-11-09",
         "category": "交通費",
         "description": "電車 新宿→立川",
@@ -1793,7 +3113,7 @@
         }
       },
       {
-        "line_id": "L2",
+        "line_id": "L5",
         "date": "2026-11-20",
         "category": "交通費",
         "description": "タクシー 取引先→駅",
@@ -1812,11 +3132,31 @@
     "report_id": "EXP-2026-2351",
     "employee_id": "E1401",
     "submitted_on": "2026-12-02",
-    "title": "交通費の立替",
+    "title": "備品の購入",
     "amount_basis": "JPY の明細は税込金額。外貨建ての明細は現地通貨の支払額。",
     "lines": [
       {
         "line_id": "L1",
+        "date": "2026-10-03",
+        "category": "消耗品費",
+        "description": "ノート PC 用スタンド",
+        "amount": 4670,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false
+      },
+      {
+        "line_id": "L2",
+        "date": "2026-11-04",
+        "category": "消耗品費",
+        "description": "海外サイトでの電子書籍購入",
+        "amount": 20.88,
+        "currency": "USD",
+        "tax_rate": 0,
+        "receipt": false
+      },
+      {
+        "line_id": "L3",
         "date": "2026-11-12",
         "category": "交通費",
         "description": "電車 品川→横浜",
@@ -1829,7 +3169,7 @@
         }
       },
       {
-        "line_id": "L2",
+        "line_id": "L4",
         "date": "2026-11-26",
         "category": "交通費",
         "description": "タクシー 取引先→駅",
@@ -1877,6 +3217,34 @@
         "transport": {
           "mode": "電車"
         }
+      },
+      {
+        "line_id": "L3",
+        "date": "2026-10-27",
+        "category": "交際費",
+        "description": "アドベンチャー ワークスとの会食",
+        "amount": 22000,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "attendees": {
+          "internal": 1,
+          "external": 1
+        }
+      },
+      {
+        "line_id": "L4",
+        "date": "2026-11-22",
+        "category": "交通費",
+        "description": "タクシー 取引先→駅",
+        "amount": 4900,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false,
+        "transport": {
+          "mode": "タクシー",
+          "boarding_time": "22:00"
+        }
       }
     ]
   },
@@ -1899,6 +3267,16 @@
       },
       {
         "line_id": "L2",
+        "date": "2026-10-24",
+        "category": "消耗品費",
+        "description": "海外サイトでの電子書籍購入",
+        "amount": 13.63,
+        "currency": "USD",
+        "tax_rate": 0,
+        "receipt": false
+      },
+      {
+        "line_id": "L3",
         "date": "2026-10-27",
         "category": "交通費",
         "description": "電車 本社→新宿",
@@ -1909,6 +3287,16 @@
         "transport": {
           "mode": "電車"
         }
+      },
+      {
+        "line_id": "L4",
+        "date": "2026-11-19",
+        "category": "消耗品費",
+        "description": "ノート PC 用スタンド",
+        "amount": 29900,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true
       }
     ]
   },
@@ -1916,7 +3304,7 @@
     "report_id": "EXP-2026-3949",
     "employee_id": "E1302",
     "submitted_on": "2026-11-29",
-    "title": "大阪出張",
+    "title": "仙台出張",
     "amount_basis": "JPY の明細は税込金額。外貨建ての明細は現地通貨の支払額。",
     "lines": [
       {
@@ -1934,6 +3322,31 @@
       },
       {
         "line_id": "L2",
+        "date": "2026-10-22",
+        "category": "宿泊費",
+        "description": "ホテル（仙台）1 泊",
+        "amount": 14300,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "nights": 1
+      },
+      {
+        "line_id": "L3",
+        "date": "2026-10-27",
+        "category": "交際費",
+        "description": "ワイドワールド インポーターズとの会食",
+        "amount": 22002,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "attendees": {
+          "internal": 1,
+          "external": 1
+        }
+      },
+      {
+        "line_id": "L4",
         "date": "2026-11-03",
         "category": "宿泊費",
         "description": "ホテル（大阪）1 泊",
@@ -1954,6 +3367,20 @@
     "lines": [
       {
         "line_id": "L1",
+        "date": "2026-11-01",
+        "category": "会議費",
+        "description": "採用面接官打ち合わせの弁当",
+        "amount": 6602,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "attendees": {
+          "internal": 2,
+          "external": 0
+        }
+      },
+      {
+        "line_id": "L2",
         "date": "2026-11-08",
         "category": "交通費",
         "description": "電車 本社→大手町",
@@ -1966,7 +3393,17 @@
         }
       },
       {
-        "line_id": "L2",
+        "line_id": "L3",
+        "date": "2026-11-13",
+        "category": "消耗品費",
+        "description": "海外サイトでの電子書籍購入",
+        "amount": 11.73,
+        "currency": "USD",
+        "tax_rate": 0,
+        "receipt": false
+      },
+      {
+        "line_id": "L4",
         "date": "2026-11-16",
         "category": "会議費",
         "description": "定例会議の弁当",
@@ -1990,6 +3427,30 @@
     "lines": [
       {
         "line_id": "L1",
+        "date": "2026-09-30",
+        "category": "消耗品費",
+        "description": "ヘッドセット",
+        "amount": 2590,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false
+      },
+      {
+        "line_id": "L2",
+        "date": "2026-10-24",
+        "category": "交通費",
+        "description": "タクシー 会場→倉庫",
+        "amount": 2300,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false,
+        "transport": {
+          "mode": "タクシー",
+          "boarding_time": "04:59"
+        }
+      },
+      {
+        "line_id": "L3",
         "date": "2026-10-30",
         "category": "交通費",
         "description": "電車 本社→新宿",
@@ -2002,7 +3463,7 @@
         }
       },
       {
-        "line_id": "L2",
+        "line_id": "L4",
         "date": "2026-11-08",
         "category": "宿泊費",
         "description": "ホテル（仙台）1 泊",
@@ -2011,6 +3472,20 @@
         "tax_rate": 10,
         "receipt": true,
         "nights": 1
+      },
+      {
+        "line_id": "L5",
+        "date": "2026-11-20",
+        "category": "会議費",
+        "description": "採用面接官打ち合わせの弁当",
+        "amount": 9902,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "attendees": {
+          "internal": 3,
+          "external": 0
+        }
       }
     ]
   },
@@ -2018,11 +3493,21 @@
     "report_id": "EXP-2026-9055",
     "employee_id": "E1101",
     "submitted_on": "2026-11-25",
-    "title": "交通費の立替",
+    "title": "備品の購入",
     "amount_basis": "JPY の明細は税込金額。外貨建ての明細は現地通貨の支払額。",
     "lines": [
       {
         "line_id": "L1",
+        "date": "2026-09-26",
+        "category": "消耗品費",
+        "description": "ドキュメントスキャナー",
+        "amount": 2800,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false
+      },
+      {
+        "line_id": "L2",
         "date": "2026-10-16",
         "category": "交通費",
         "description": "タクシー 取引先→駅",
@@ -2037,7 +3522,7 @@
         }
       },
       {
-        "line_id": "L2",
+        "line_id": "L3",
         "date": "2026-10-18",
         "category": "交通費",
         "description": "電車 本社→品川",
@@ -2048,6 +3533,16 @@
         "transport": {
           "mode": "電車"
         }
+      },
+      {
+        "line_id": "L4",
+        "date": "2026-11-20",
+        "category": "消耗品費",
+        "description": "ヘッドセット",
+        "amount": 29990,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true
       }
     ]
   },
@@ -2055,7 +3550,7 @@
     "report_id": "EXP-2026-6294",
     "employee_id": "E1003",
     "submitted_on": "2026-11-26",
-    "title": "備品の購入",
+    "title": "金沢出張",
     "amount_basis": "JPY の明細は税込金額。外貨建ての明細は現地通貨の支払額。",
     "lines": [
       {
@@ -2070,6 +3565,16 @@
       },
       {
         "line_id": "L2",
+        "date": "2026-09-27",
+        "category": "消耗品費",
+        "description": "外付け SSD",
+        "amount": 1500,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false
+      },
+      {
+        "line_id": "L3",
         "date": "2026-11-08",
         "category": "交通費",
         "description": "電車 新宿→立川",
@@ -2079,6 +3584,31 @@
         "receipt": false,
         "transport": {
           "mode": "電車"
+        }
+      },
+      {
+        "line_id": "L4",
+        "date": "2026-11-09",
+        "category": "宿泊費",
+        "description": "ホテル（金沢）1 泊",
+        "amount": 11000,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "nights": 1
+      },
+      {
+        "line_id": "L5",
+        "date": "2026-11-09",
+        "category": "交際費",
+        "description": "コーホー ワイナリーとの会食",
+        "amount": 22002,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "attendees": {
+          "internal": 1,
+          "external": 1
         }
       }
     ]
@@ -2105,6 +3635,16 @@
       },
       {
         "line_id": "L2",
+        "date": "2026-10-23",
+        "category": "消耗品費",
+        "description": "海外サイトでの電子書籍購入",
+        "amount": 32.21,
+        "currency": "USD",
+        "tax_rate": 0,
+        "receipt": false
+      },
+      {
+        "line_id": "L3",
         "date": "2026-11-08",
         "category": "会議費",
         "description": "部内勉強会の飲み物",
@@ -2118,7 +3658,21 @@
         }
       },
       {
-        "line_id": "L3",
+        "line_id": "L4",
+        "date": "2026-11-08",
+        "category": "交通費",
+        "description": "タクシー 取引先→駅",
+        "amount": 2260,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false,
+        "transport": {
+          "mode": "タクシー",
+          "boarding_time": "04:59"
+        }
+      },
+      {
+        "line_id": "L5",
         "date": "2026-11-15",
         "category": "交通費",
         "description": "電車 新宿→立川",
@@ -2141,6 +3695,16 @@
     "lines": [
       {
         "line_id": "L1",
+        "date": "2026-09-23",
+        "category": "消耗品費",
+        "description": "外付け SSD",
+        "amount": 4640,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false
+      },
+      {
+        "line_id": "L2",
         "date": "2026-10-09",
         "category": "交通費",
         "description": "新幹線 東京→金沢（往復）",
@@ -2153,11 +3717,22 @@
         }
       },
       {
-        "line_id": "L2",
+        "line_id": "L3",
         "date": "2026-11-05",
         "category": "宿泊費",
         "description": "ホテル（金沢）1 泊",
         "amount": 12705,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "nights": 1
+      },
+      {
+        "line_id": "L4",
+        "date": "2026-11-15",
+        "category": "宿泊費",
+        "description": "ホテル（名古屋）1 泊",
+        "amount": 11000,
         "currency": "JPY",
         "tax_rate": 10,
         "receipt": true,
@@ -2169,7 +3744,7 @@
     "report_id": "EXP-2026-2457",
     "employee_id": "E1002",
     "submitted_on": "2026-12-01",
-    "title": "交際費の精算",
+    "title": "広島出張",
     "amount_basis": "JPY の明細は税込金額。外貨建ての明細は現地通貨の支払額。",
     "lines": [
       {
@@ -2198,6 +3773,41 @@
           "internal": 1,
           "external": 1
         }
+      },
+      {
+        "line_id": "L3",
+        "date": "2026-11-10",
+        "category": "宿泊費",
+        "description": "ホテル（広島）1 泊",
+        "amount": 11000,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "nights": 1
+      },
+      {
+        "line_id": "L4",
+        "date": "2026-11-15",
+        "category": "消耗品費",
+        "description": "海外サイトでの電子書籍購入",
+        "amount": 12.92,
+        "currency": "USD",
+        "tax_rate": 0,
+        "receipt": false
+      },
+      {
+        "line_id": "L5",
+        "date": "2026-11-23",
+        "category": "交際費",
+        "description": "ファブリカムとの会食",
+        "amount": 22002,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "attendees": {
+          "internal": 1,
+          "external": 1
+        }
       }
     ]
   },
@@ -2205,11 +3815,21 @@
     "report_id": "EXP-2026-1940",
     "employee_id": "E1101",
     "submitted_on": "2026-11-24",
-    "title": "備品の購入",
+    "title": "交際費の精算",
     "amount_basis": "JPY の明細は税込金額。外貨建ての明細は現地通貨の支払額。",
     "lines": [
       {
         "line_id": "L1",
+        "date": "2026-10-26",
+        "category": "消耗品費",
+        "description": "モニター用ケーブル",
+        "amount": 29990,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true
+      },
+      {
+        "line_id": "L2",
         "date": "2026-11-03",
         "category": "交通費",
         "description": "電車 渋谷→本社",
@@ -2222,7 +3842,7 @@
         }
       },
       {
-        "line_id": "L2",
+        "line_id": "L3",
         "date": "2026-11-04",
         "category": "消耗品費",
         "description": "ヘッドセット",
@@ -2232,7 +3852,21 @@
         "receipt": false
       },
       {
-        "line_id": "L3",
+        "line_id": "L4",
+        "date": "2026-11-12",
+        "category": "交際費",
+        "description": "コーホー ワイナリーとの会食",
+        "amount": 22002,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "attendees": {
+          "internal": 1,
+          "external": 1
+        }
+      },
+      {
+        "line_id": "L5",
         "date": "2026-11-14",
         "category": "交通費",
         "description": "タクシー 空港→ホテル",
@@ -2244,6 +3878,16 @@
           "mode": "タクシー",
           "boarding_time": "12:00"
         }
+      },
+      {
+        "line_id": "L6",
+        "date": "2026-11-15",
+        "category": "消耗品費",
+        "description": "海外サイトでの電子書籍購入",
+        "amount": 12.2,
+        "currency": "USD",
+        "tax_rate": 0,
+        "receipt": false
       }
     ]
   },
@@ -2256,6 +3900,30 @@
     "lines": [
       {
         "line_id": "L1",
+        "date": "2026-09-19",
+        "category": "消耗品費",
+        "description": "ドキュメントスキャナー",
+        "amount": 3310,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false
+      },
+      {
+        "line_id": "L2",
+        "date": "2026-10-11",
+        "category": "会議費",
+        "description": "部内勉強会の飲み物",
+        "amount": 9902,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "attendees": {
+          "internal": 3,
+          "external": 0
+        }
+      },
+      {
+        "line_id": "L3",
         "date": "2026-10-29",
         "category": "交通費",
         "description": "電車 本社→品川",
@@ -2268,7 +3936,7 @@
         }
       },
       {
-        "line_id": "L2",
+        "line_id": "L4",
         "date": "2026-11-02",
         "category": "会議費",
         "description": "定例会議の弁当",
@@ -2280,6 +3948,20 @@
           "internal": 3,
           "external": 2
         }
+      },
+      {
+        "line_id": "L5",
+        "date": "2026-11-11",
+        "category": "交通費",
+        "description": "タクシー 品川駅→本社",
+        "amount": 3750,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false,
+        "transport": {
+          "mode": "タクシー",
+          "boarding_time": "22:00"
+        }
       }
     ]
   },
@@ -2287,11 +3969,35 @@
     "report_id": "EXP-2026-4969",
     "employee_id": "E1202",
     "submitted_on": "2026-11-26",
-    "title": "備品の購入",
+    "title": "会議費の精算",
     "amount_basis": "JPY の明細は税込金額。外貨建ての明細は現地通貨の支払額。",
     "lines": [
       {
         "line_id": "L1",
+        "date": "2026-09-27",
+        "category": "消耗品費",
+        "description": "ドキュメントスキャナー",
+        "amount": 1020,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false
+      },
+      {
+        "line_id": "L2",
+        "date": "2026-10-16",
+        "category": "会議費",
+        "description": "部内勉強会の飲み物",
+        "amount": 9903,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": true,
+        "attendees": {
+          "internal": 3,
+          "external": 0
+        }
+      },
+      {
+        "line_id": "L3",
         "date": "2026-10-30",
         "category": "交通費",
         "description": "電車 本社→新宿",
@@ -2304,7 +4010,7 @@
         }
       },
       {
-        "line_id": "L2",
+        "line_id": "L4",
         "date": "2026-11-17",
         "category": "交通費",
         "description": "電車 本社→品川",
@@ -2317,7 +4023,7 @@
         }
       },
       {
-        "line_id": "L3",
+        "line_id": "L5",
         "date": "2026-11-17",
         "category": "消耗品費",
         "description": "ヘッドセット",
@@ -2337,6 +4043,20 @@
     "lines": [
       {
         "line_id": "L1",
+        "date": "2026-10-18",
+        "category": "交通費",
+        "description": "タクシー 会場→倉庫",
+        "amount": 2270,
+        "currency": "JPY",
+        "tax_rate": 10,
+        "receipt": false,
+        "transport": {
+          "mode": "タクシー",
+          "boarding_time": "04:59"
+        }
+      },
+      {
+        "line_id": "L2",
         "date": "2026-10-21",
         "category": "交通費",
         "description": "電車 渋谷→本社",
@@ -2349,7 +4069,7 @@
         }
       },
       {
-        "line_id": "L2",
+        "line_id": "L3",
         "date": "2026-11-06",
         "category": "交際費",
         "description": "アドベンチャー ワークスとの会食",
@@ -2361,6 +4081,16 @@
           "internal": 2,
           "external": 3
         }
+      },
+      {
+        "line_id": "L4",
+        "date": "2026-11-19",
+        "category": "消耗品費",
+        "description": "海外サイトでの電子書籍購入",
+        "amount": 19.79,
+        "currency": "USD",
+        "tax_rate": 0,
+        "receipt": false
       }
     ]
   }

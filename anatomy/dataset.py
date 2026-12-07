@@ -71,6 +71,11 @@ class Row:
     receipt_no: str
     query: str
     decision: policy.Decision
+    companions: int = 0
+
+
+COMPANION_COUNT = (2, 3)
+COMPANION_ATTEMPTS = 50
 
 
 def _violation_ids(lines: list[dict]) -> list[str]:
@@ -112,6 +117,40 @@ def ground_truth_text(decision: policy.Decision) -> str:
     return policy.render_answer(decision) + "\n根拠: " + "、".join(decision.articles)
 
 
+def _assemble(scenario: str, lines: list[dict], report_id: str, employee: dict, submitted: date,
+              rates: dict) -> tuple[dict, policy.Decision]:
+    """Number the lines by date, build the public report, and check the designed violations."""
+    lines = sorted((dict(line) for line in lines), key=lambda line: line["date"])
+    for number, line in enumerate(lines, start=1):
+        line["line_id"] = f"L{number}"
+    report = {
+        "report_id": report_id,
+        "employee_id": employee["employee_id"],
+        "submitted_on": submitted.isoformat(),
+        "title": report_title(lines),
+        "amount_basis": "JPY の明細は税込金額。外貨建ての明細は現地通貨の支払額。",
+        "lines": [
+            {"line_id": line["line_id"], **{k: v for k, v in line.items() if k not in ("line_id", "_violate")}}
+            for line in lines
+        ],
+    }
+    decision = policy.evaluate(report, employee, rates)
+    expected_violations = _violation_ids(lines)
+    if decision.violation_lines != expected_violations:
+        raise AssertionError(
+            f"{scenario}: expected violations {expected_violations}, engine says {decision.violation_lines}"
+        )
+    return report, decision
+
+
+def _keeps_outcome(built: scenarios.Built, base: policy.Decision, extended: policy.Decision) -> bool:
+    """Companions may change the total, but not the approval band a scenario was built around."""
+    if built.expect_approver is None:
+        return True
+    return (extended.approver == built.expect_approver
+            and policy.base_approver(extended.reimbursable_jpy) == policy.base_approver(base.reimbursable_jpy))
+
+
 def generate(seed: int = SEED) -> dict:
     rng = random.Random(seed)
     rates = build_fx_rates(random.Random(seed + 1))
@@ -131,41 +170,31 @@ def generate(seed: int = SEED) -> dict:
         for position, scenario in enumerate(order, start=1):
             row_rng = random.Random(rng.randrange(1 << 30))
             submitted = date(2026, 11, 16) + timedelta(days=row_rng.randint(0, 18))
-            built = scenarios.BUILDERS[scenario](scenarios.Ctx(row_rng, submitted, rates))
+            ctx = scenarios.Ctx(row_rng, submitted, rates)
+            built = scenarios.BUILDERS[scenario](ctx)
             employee = row_rng.choice([e for g in built.grades for e in by_grade[g]])
-
-            lines = sorted(built.lines, key=lambda line: line["date"])
-            for number, line in enumerate(lines, start=1):
-                line["line_id"] = f"L{number}"
-            expected_violations = _violation_ids(lines)
-            public_lines = [
-                {"line_id": line["line_id"], **{k: v for k, v in line.items() if k not in ("line_id", "_violate")}}
-                for line in lines
-            ]
-
             report_id = f"EXP-2026-{report_numbers[index]:04d}"
-            report = {
-                "report_id": report_id,
-                "employee_id": employee["employee_id"],
-                "submitted_on": submitted.isoformat(),
-                "title": report_title(lines),
-                "amount_basis": "JPY の明細は税込金額。外貨建ての明細は現地通貨の支払額。",
-                "lines": public_lines,
-            }
-            decision = policy.evaluate(report, employee, rates)
-            if decision.violation_lines != expected_violations:
-                raise AssertionError(
-                    f"{scenario}: expected violations {expected_violations}, engine says {decision.violation_lines}"
-                )
+
+            report, decision = _assemble(scenario, built.lines, report_id, employee, submitted, rates)
             if built.expect_approver and decision.approver != built.expect_approver:
                 raise AssertionError(
                     f"{scenario}: expected approver {built.expect_approver}, engine says {decision.approver}"
                 )
+            companions = 0
+            if built.companions:
+                for _ in range(COMPANION_ATTEMPTS):
+                    makers = row_rng.sample(scenarios.COMPANIONS, row_rng.randint(*COMPANION_COUNT))
+                    extra = [make(ctx, employee["grade"]) for make in makers]
+                    extended = _assemble(scenario, built.lines + extra, report_id, employee, submitted, rates)
+                    if _keeps_outcome(built, decision, extended[1]):
+                        (report, decision), companions = extended, len(extra)
+                        break
 
             receipt_no = f"R-{receipt_numbers[index]}"
             template = QUERY_TEMPLATES[(index + position) % len(QUERY_TEMPLATES)]
             query = template.format(rid=report_id, rq=receipt_no, name=employee["name"].split(" ")[0])
-            rows.append(Row(split, f"{prefix}-{position:02d}", scenario, report, employee, receipt_no, query, decision))
+            rows.append(Row(split, f"{prefix}-{position:02d}", scenario, report, employee, receipt_no, query, decision,
+                            companions))
             reports[report_id] = report
             index += 1
 
@@ -190,6 +219,7 @@ def answer_record(row: Row) -> dict:
         "receipt_no": row.receipt_no,
         "employee_id": row.employee["employee_id"],
         "grade": row.employee["grade"],
+        "companions": row.companions,
         "expected": row.decision.answer(),
         "articles": row.decision.articles,
         "lines": [

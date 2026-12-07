@@ -94,17 +94,22 @@ def _summarize(reqs: list[dict]) -> dict:
 
 
 def blocks(requests: list[dict]) -> list[dict]:
-    """Group consecutive requests that ran the same configuration."""
-    grouped: list[tuple[str | None, list[dict]]] = []
+    """Group consecutive requests that ran the same configuration in the same process.
+
+    Every batch the service sent (a screening minibatch or a full evaluation) arrived
+    in its own session, which the platform serves from a fresh process.
+    """
+    grouped: list[tuple[tuple, list[dict]]] = []
     for request in requests:
-        if grouped and grouped[-1][0] == request.get("config_fp"):
+        key = (request.get("config_fp"), request.get("process_id"))
+        if grouped and grouped[-1][0] == key:
             grouped[-1][1].append(request)
         else:
-            grouped.append((request.get("config_fp"), [request]))
+            grouped.append((key, [request]))
     return [
-        {"config_fp": fp, "start": reqs[0].get("start"), "end": reqs[-1].get("end") or reqs[-1].get("start"),
-         "rows": [r.get("row") for r in reqs], **_summarize(reqs)}
-        for fp, reqs in grouped
+        {"config_fp": key[0], "process_id": key[1], "start": reqs[0].get("start"),
+         "end": reqs[-1].get("end") or reqs[-1].get("start"), "rows": [r.get("row") for r in reqs], **_summarize(reqs)}
+        for key, reqs in grouped
     ]
 
 

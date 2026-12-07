@@ -27,7 +27,8 @@ def test_baseline_loads_skills_from_directory(local_configs):
     assert sorted(bundle.skills) == ["foreign-currency", "per-person-check"]
     assert "## Available Skills" in bundle.composed_instructions
     assert [t["name"] for t in bundle.responses_tools][-1] == "load_skill"
-    assert bundle.model == "gpt-4.1-mini" and bundle.temperature == 0
+    # No temperature: azd rewrites metadata.yaml without it, matching the configs the optimizer serves.
+    assert bundle.model == "gpt-4.1-mini" and bundle.temperature is None
 
 
 def test_inline_candidate_overrides_baseline_and_changes_fingerprint(local_configs, monkeypatch):

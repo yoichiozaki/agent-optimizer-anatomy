@@ -60,6 +60,42 @@ def poll(api: Foundry, job_id: str, out: Path, interval: float) -> None:
             time.sleep(interval)
 
 
+def poll_versions(api: Foundry, job_id: str, agent: str, out: Path, interval: float) -> None:
+    """Record agent versions, drafts included, until the job ends. Each new version is saved in full once."""
+    out.mkdir(parents=True, exist_ok=True)
+    seen: set[str] = set()
+    errors = 0
+    with (out / "agent_versions.poll.jsonl").open("a", encoding="utf-8", newline="\n") as handle:
+        while True:
+            observed = datetime.now(timezone.utc).isoformat(timespec="seconds")
+            try:
+                status = api.get_json(f"/agent_optimization_jobs/{job_id}").get("status")
+                versions = api.list_all(f"/agents/{agent}/versions", limit=100, include_drafts="true")
+                for version in versions:
+                    name = version.get("version")
+                    if name in seen:
+                        continue
+                    detail = api.get_json(f"/agents/{agent}/versions/{name}")
+                    handle.write(json.dumps(redact({"observed_at": observed, "first_seen": name, "detail": detail}),
+                                            ensure_ascii=False) + "\n")
+                    seen.add(name)
+                    print(f"{observed} new version {name} draft={detail.get('draft')}", flush=True)
+                handle.write(json.dumps({"observed_at": observed, "job_status": status,
+                                         "versions": [v.get("version") for v in versions]}) + "\n")
+                handle.flush()
+                errors = 0
+            except Exception as exc:  # a transient failure must not end a long recording
+                errors += 1
+                print(f"{observed} versions poll error {errors}: {exc!r}"[:300], flush=True)
+                if errors >= MAX_POLL_ERRORS:
+                    raise
+                time.sleep(interval)
+                continue
+            if status in TERMINAL:
+                return
+            time.sleep(interval)
+
+
 def _eval_output_items(eval_id: str, run_id: str) -> list:
     from azure.ai.projects import AIProjectClient
     from azure.identity import DefaultAzureCredential
@@ -96,13 +132,14 @@ def final(api: Foundry, job_id: str, out: Path, agent: str | None) -> None:
             except Exception as exc:  # keep collecting the rest
                 print(f"eval items for {candidate_id}: {exc!r}")
     if agent:
-        _dump(out / "agent_versions.json", api.list_all(f"/agents/{agent}/versions", limit=100, order="asc"))
+        versions = api.list_all(f"/agents/{agent}/versions", limit=100, include_drafts="true")
+        _dump(out / "agent_versions.json", [api.get_json(f"/agents/{agent}/versions/{v['version']}") for v in versions])
     print(f"saved {len(listed)} candidates to {out}")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("mode", choices=("poll", "final"))
+    parser.add_argument("mode", choices=("poll", "versions", "final"))
     parser.add_argument("job_id")
     parser.add_argument("--run", required=True, help="folder name under data/raw")
     parser.add_argument("--agent", help="deployed agent name, to save its versions")
@@ -112,6 +149,10 @@ def main() -> None:
     out = ROOT / "data" / "raw" / args.run
     if args.mode == "poll":
         poll(api, args.job_id, out, args.interval)
+    elif args.mode == "versions":
+        if not args.agent:
+            raise SystemExit("--agent is required for versions")
+        poll_versions(api, args.job_id, args.agent, out, args.interval)
     else:
         final(api, args.job_id, out, args.agent)
 

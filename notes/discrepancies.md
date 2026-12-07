@@ -27,7 +27,7 @@
 |---|---|---|---|---|
 | 1 | `azd ai agent eval` | B0602 は `eval init` / `eval run`、B0807 は `eval generate`、実行 は「`azd ai agent eval generate` が eval.yaml を書く」 | QS・データ: 非推奨。移行案内を出すだけ | help: `Command "eval" is deprecated ... only provides migration guidance` |
 | 2 | `eval.yaml` | 実行: 設定の中心。ルートの eval.yaml を自動検出、`--config eval.yaml`。概要: ターゲットは baseline と「eval.yaml の設定」で有効化、モデル選択は eval.yaml の `model_search_space` | QS・データ: legacy の eval.yaml は非対応。トップに `agent` キーを持つ `--config` はエラー | help: `--config` は「最適化リクエストのファイル」。`Legacy agent eval.yaml files are not supported.` モデル探索は `--target-model` と `--goal reduce_cost`。サンプルはまだ eval.yaml を同梱し README も使う前提 |
-| 3 | 候補の設定の届け方 | ready: 最適化中は `OPTIMIZATION_CONFIG` に候補の JSON が入る | pkg: inline は「評価中の一時バージョン用、廃止予定」。サンプル README: 評価中は `OPTIMIZATION_CANDIDATE_ID` | 実測で確かめる |
+| 3 | 候補の設定の届け方 | ready: 最適化中は `OPTIMIZATION_CONFIG` に候補の JSON が入る | pkg: inline は「評価中の一時バージョン用、廃止予定」。サンプル README: 評価中は `OPTIMIZATION_CANDIDATE_ID` | Run A の実測: 一時バージョンの環境変数は `OPTIMIZATION_CANDIDATE_ID` と `OPTIMIZATION_RESOLVE_ENDPOINT`。`OPTIMIZATION_CONFIG` はなく、`load_config()` が `{endpoint}/candidates/{id}/config` を GET した。ベースラインも同じ経路 |
 | 4 | `max_candidates` の既定値 | 実行: 5 | SDK: 省略時 1（「full evaluation する非ベースライン候補の上限」） | help: 「service default when omitted」 |
 | 5 | 候補 2 つの所要時間 | QS: 15〜20 分 | 実行: 5〜10 分（3〜10 タスク） | 実測する |
 | 6 | ツール最適化の範囲 | 概要: 型・既定値・required は変えない。SDK: 名前とパラメーターの JSON Schema は保つ。B0901: スキーマは変えない | 実行: enum や required を足す | 実測で差分を取る |
@@ -37,14 +37,16 @@
 | 10 | `apply_tool_descriptions()` | pkg の README・CHANGELOG: パラメーターの説明も反映する | pkg 1.0.0b1 のコード: 関数の説明だけ書き換える | コードが正 |
 | 11 | `compose_instructions()` とスキル本文 | 実行: スキルは load_config() 経由で指示に追加される | pkg のコード: 名前と説明の一覧を足すだけで本文は入らない。ローカル読み込みでは `config.skills` は空（`skills_dir` だけ）で、サンプルの main.py は `load_skills_from_dir()` を呼ばない | ベースラインのプロンプトにスキルが入らない可能性。実測で確かめる |
 | 12 | 拡張機能の名前と版 | データ・実行: `azure.ai.agents` 1.0.0-beta.22 以上 | QS: `microsoft.foundry` | `microsoft.foundry` 1.3.0 は `azure.ai.agents` 1.3.0 などを束ねるメタパッケージ。`azure.ai.evaluations` は含まない |
-| 13 | 提供状況 | B1202: GA 済み | QS: 許可リストが必要。サンプル README: limited preview、申込フォーム。B0602: public preview | 許可リストの要否は実際に投げて確かめる |
+| 13 | 提供状況 | B1202: GA 済み | QS: 許可リストが必要。サンプル README: limited preview、申込フォーム。B0602: public preview | 作者のサブスクリプションでは見積もりもジョブも通った（許可リストに載っているかどうかは見えない） |
 | 14 | `init` のフラグ | サンプル README・B0807: `-m` | QS: `-t` | help: `--manifest / -m is deprecated` |
 | 15 | judge の採点 | 概要: eval model は二値のスコアを返す | データ: rubric 評価器は重み付きの複数観点。B1202: 合成スコアは合格率ではない | 評価ランの行単位の出力で確かめる |
 | 16 | 反省役が見る範囲 | 概要: データセット全体を見て推論する | B0807: 少数の事例で試す。B0901: Mathbot の plain 版では score・依頼・最終回答だけ | カナリアで間接的に確かめる |
-| 17 | 事前見積もり | 費用: ホスト型はポータルに事前見積もりが出ない | SDK: `agent_optimization_jobs:estimate`（ジョブを作らずに呼び出し回数と費用の幅を返す） | API を直接呼んで確かめる |
+| 17 | 事前見積もり | 費用: ホスト型はポータルに事前見積もりが出ない | SDK: `agent_optimization_jobs:estimate`（ジョブを作らずに呼び出し回数と費用の幅を返す） | ホスト型でも API は応答した。費用は費用ページの式と同じ固定トークン数（エージェント 2,000/400、採点 3,000/120、反省 6,000/2,000）と Global Standard の単価から出ている（DataZone の採点役でも Global の単価） |
 | 18 | サンプルの azure.yaml | QS: azd 1.37.0 以上 | サンプル: `azd >=1.27.1`、`azure.ai.agents >=1.0.0-beta.9`。gpt-5.4 の version が `2025-04-14`（Learn のモデル表では `2026-03-05`） | — |
 | 19 | 最良候補の印 | 概要: ★ | 実行: アスタリスク（*） | 表記ゆれ |
 | 20 | `codeConfiguration.entryPoint` | [ソースからのデプロイ](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/deploy-hosted-agent-code): `- python` / `- main.py` のリスト | [azure.yaml の書き方](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/author-azure-yaml)・[azure.yaml リファレンス](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/azure-yaml-reference)・サンプル: ファイル名 1 つの文字列 | `azure.ai.agents` 1.3.0 ではリストだと `azd provision --preview` がスキーマ検証で失敗する。文字列が正 |
+| 21 | `--config` の `target_configuration` | help: azd プロジェクト内ではデプロイ済みエージェントの名前と版がリクエストの target を置き換える | CLI のコード（`optimize_config.go`）: agent / prompt 最適化では、ファイルに `type: foundry_agent` と `name` がないと `target_configuration must name a foundry_agent` で止まる。未知のキーも拒否 | ファイルにも target が必要（置き換えはその後） |
+| 22 | `temperature` | pkg: metadata.yaml の `temperature` も候補 JSON の `temperature` も読む | CLI: 投入時に `.agent_configs/baseline/metadata.yaml` を 4 項目（model・instruction_file・skill_dir・tool_file）で書き直す（`writeBaselineConfig`）。API のベースライン設定にも `temperature` の欄はない | Run A の実測: ローカルの `temperature: 0` は投入時に消え、配られた設定にも載らず、最適化中のエージェントはモデルの既定値で動いた |
 
 ## コードを読んで分かったこと（記事で「コード上の記述」として扱う）
 

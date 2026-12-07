@@ -2,8 +2,12 @@
 # full-evaluation rows can be told apart from the agent's side.
 # Submit with: azd ai agent optimize --config runs/run-a.yaml --debug
 # Inside the azd project the CLI replaces the target with the deployed agent and
-# the baseline with .agent_configs/baseline (instructions, tools, skills).
+# the baseline with .agent_configs/baseline (instructions, tools, skills), but the
+# file must still name a foundry_agent target or the CLI rejects it.
 display_name: anatomy-run-a
+target_configuration:
+  type: foundry_agent
+  name: expense-review-agent
 optimization_model_configuration:
   model: gpt-5.4
 optimization_configuration:

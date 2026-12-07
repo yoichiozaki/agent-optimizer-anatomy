@@ -10,7 +10,7 @@ services:
     host: azure.ai.project
     deployments:
       # Capacities are rate limits (K TPM), not cost; pay-as-you-go bills per token.
-      # Agent model (non-reasoning, so temperature 0 works; retires 2027-04-14)
+      # Agent model (retires 2027-04-14)
       - name: gpt-4.1-mini
         model:
           format: OpenAI

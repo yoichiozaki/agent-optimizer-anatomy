@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-07",
+  "region": "eastus2",
+  "unit": "per 1M tokens",
+  "models": {
+    "gpt-5.4": {
+      "input_usd": 2.5,
+      "output_usd": 15.0,
+      "cached_input_usd": 0.25,
+      "input_jpy": 397.7375,
+      "output_jpy": 2386.425,
+      "cached_input_jpy": 39.7737
+    },
+    "gpt-5.4-mini": {
+      "input_usd": 0.75,
+      "output_usd": 4.5,
+      "cached_input_usd": 0.075,
+      "input_jpy": 119.3213,
+      "output_jpy": 715.9275,
+      "cached_input_jpy": 11.9321
+    },
+    "gpt-4.1-mini": {
+      "input_usd": 0.4,
+      "output_usd": 1.6,
+      "cached_input_usd": 0.1,
+      "input_jpy": 63.638,
+      "output_jpy": 254.552,
+      "cached_input_jpy": 15.909
+    }
+  }
+}

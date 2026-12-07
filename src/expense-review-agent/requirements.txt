@@ -1,0 +1,9 @@
+azure-ai-agentserver-optimization==1.0.0b1
+azure-ai-agentserver-responses==2.4.0
+azure-ai-agentserver-core==2.3.0
+azure-ai-projects==2.11.0
+azure-identity==1.27.1
+azure-monitor-opentelemetry-exporter==1.0.0b60
+opentelemetry-sdk==1.45.2
+openai==3.60.0
+pyyaml==6.0.4

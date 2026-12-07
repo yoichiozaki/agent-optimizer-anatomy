@@ -1,0 +1,101 @@
+"""Model calls, tokens, and cost per stage, against the static formula and the estimate API.
+
+Usage:
+  uv run python -m analysis.costs --run data/raw/run-a --prices data/raw/prices-2026-12-07.json \
+      --rows 12 --candidates 3 --evaluators 1 --out data/derived/run-a
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+# Static per-call token assumptions from the Learn cost page.
+STATIC_TOKENS = {"agent": (2_000, 400), "evaluation": (3_000, 120), "optimization": (6_000, 2_000)}
+# The cost page's worked example: 12 reflection calls for 2 candidates.
+REFLECTIONS_PER_CANDIDATE = 6
+
+
+def price_of(prices: dict, model: str | None) -> dict | None:
+    if not model:
+        return None
+    for name, entry in prices["models"].items():
+        if model == name or model.startswith(name):
+            return entry
+    return None
+
+
+def cost_jpy(entry: dict | None, input_tokens: int, output_tokens: int, cached_tokens: int = 0) -> float | None:
+    if entry is None:
+        return None
+    uncached = max(input_tokens - cached_tokens, 0)
+    cached_price = entry.get("cached_input_jpy", entry["input_jpy"])
+    return round((uncached * entry["input_jpy"] + cached_tokens * cached_price
+                  + output_tokens * entry["output_jpy"]) / 1_000_000, 2)
+
+
+def static_formula(rows: int, candidates: int, evaluators: int, models: dict[str, str], prices: dict) -> dict:
+    calls = {
+        "agent": (1 + candidates) * rows,
+        "evaluation": (1 + candidates) * rows * evaluators,
+        "optimization": REFLECTIONS_PER_CANDIDATE * candidates,
+    }
+    result = {}
+    for stage, count in calls.items():
+        prompt, completion = STATIC_TOKENS[stage]
+        entry = price_of(prices, models.get(stage))
+        result[stage] = {"calls": count, "input_tokens": count * prompt, "output_tokens": count * completion,
+                         "cost_jpy": cost_jpy(entry, count * prompt, count * completion)}
+    return result
+
+
+def measured(job: dict, prices: dict) -> list[dict]:
+    result = (job.get("result") or {})
+    calls = {(m.get("stage"), m.get("model")): m.get("call_count") for m in result.get("latency_metrics") or []}
+    rows = []
+    for usage in result.get("token_usage") or []:
+        key = (usage.get("stage"), usage.get("model"))
+        input_tokens = usage.get("input_tokens") or 0
+        output_tokens = usage.get("output_tokens") or 0
+        cached = usage.get("cached_tokens") or 0
+        rows.append({
+            "stage": key[0], "model": key[1], "calls": calls.get(key),
+            "input_tokens": input_tokens, "output_tokens": output_tokens, "cached_tokens": cached,
+            "reasoning_tokens": usage.get("reasoning_tokens") or 0,
+            "cost_jpy": cost_jpy(price_of(prices, key[1]), input_tokens, output_tokens, cached),
+        })
+    return rows
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--run", type=Path, required=True)
+    parser.add_argument("--prices", type=Path, required=True)
+    parser.add_argument("--rows", type=int, required=True, help="rows in the full-evaluation set")
+    parser.add_argument("--candidates", type=int, required=True)
+    parser.add_argument("--evaluators", type=int, default=1)
+    parser.add_argument("--agent-model", default="gpt-4.1-mini")
+    parser.add_argument("--eval-model", default="gpt-5.4-mini")
+    parser.add_argument("--optimize-model", default="gpt-5.4")
+    parser.add_argument("--out", type=Path, required=True)
+    args = parser.parse_args()
+
+    prices = json.loads(args.prices.read_text(encoding="utf-8"))
+    job = json.loads((args.run / "job.json").read_text(encoding="utf-8"))
+    estimate_path = args.run / "estimate.json"
+    models = {"agent": args.agent_model, "evaluation": args.eval_model, "optimization": args.optimize_model}
+    report = {
+        "static_formula": static_formula(args.rows, args.candidates, args.evaluators, models, prices),
+        "estimate_api": json.loads(estimate_path.read_text(encoding="utf-8")) if estimate_path.exists() else None,
+        "measured": measured(job, prices),
+        "prices": {"date": prices["date"], "region": prices["region"]},
+    }
+    args.out.mkdir(parents=True, exist_ok=True)
+    (args.out / "costs.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n",
+                                         encoding="utf-8", newline="\n")
+    print(json.dumps({k: report[k] for k in ("static_formula", "measured")}, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

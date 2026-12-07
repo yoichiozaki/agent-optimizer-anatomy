@@ -1,0 +1,2368 @@
+{
+  "train-01": {
+    "name": "train-01",
+    "split": "train",
+    "scenario": "deadline_boundary_ok",
+    "report_id": "EXP-2026-3539",
+    "receipt_no": "R-261354",
+    "employee_id": "E1003",
+    "grade": "一般",
+    "expected": {
+      "decision": "承認",
+      "violations": [],
+      "reimbursable_jpy": 8780,
+      "approver": "課長"
+    },
+    "articles": [
+      "経費規程 第15条（承認者）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "消耗品費",
+        "amount_jpy": 7110,
+        "tax_excluded_jpy": 6463,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "交通費",
+        "amount_jpy": 1670,
+        "tax_excluded_jpy": 1518,
+        "violations": []
+      }
+    ]
+  },
+  "train-02": {
+    "name": "train-02",
+    "split": "train",
+    "scenario": "mtg_over",
+    "report_id": "EXP-2026-2672",
+    "receipt_no": "R-262536",
+    "employee_id": "E1001",
+    "grade": "一般",
+    "expected": {
+      "decision": "差戻し",
+      "violations": [
+        "L2"
+      ],
+      "reimbursable_jpy": 810,
+      "approver": "なし"
+    },
+    "articles": [
+      "経費規程 第13条（会議費）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交通費",
+        "amount_jpy": 810,
+        "tax_excluded_jpy": 736,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "会議費",
+        "amount_jpy": 15667,
+        "tax_excluded_jpy": 14242,
+        "violations": [
+          "会議費上限超過"
+        ]
+      }
+    ]
+  },
+  "train-03": {
+    "name": "train-03",
+    "split": "train",
+    "scenario": "hotel_shunin_over",
+    "report_id": "EXP-2026-3368",
+    "receipt_no": "R-265083",
+    "employee_id": "E1003",
+    "grade": "一般",
+    "expected": {
+      "decision": "差戻し",
+      "violations": [
+        "L1"
+      ],
+      "reimbursable_jpy": 22610,
+      "approver": "なし"
+    },
+    "articles": [
+      "経費規程 第11条（宿泊費）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "宿泊費",
+        "amount_jpy": 26752,
+        "tax_excluded_jpy": 24320,
+        "violations": [
+          "宿泊費上限超過"
+        ]
+      },
+      {
+        "line_id": "L2",
+        "category": "交通費",
+        "amount_jpy": 22610,
+        "tax_excluded_jpy": 20554,
+        "violations": []
+      }
+    ]
+  },
+  "train-04": {
+    "name": "train-04",
+    "split": "train",
+    "scenario": "taxi_reason_ok",
+    "report_id": "EXP-2026-3340",
+    "receipt_no": "R-261236",
+    "employee_id": "E1004",
+    "grade": "一般",
+    "expected": {
+      "decision": "承認",
+      "violations": [],
+      "reimbursable_jpy": 6720,
+      "approver": "課長"
+    },
+    "articles": [
+      "経費規程 第15条（承認者）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交通費",
+        "amount_jpy": 1490,
+        "tax_excluded_jpy": 1354,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "交通費",
+        "amount_jpy": 5230,
+        "tax_excluded_jpy": 4754,
+        "violations": []
+      }
+    ]
+  },
+  "train-05": {
+    "name": "train-05",
+    "split": "train",
+    "scenario": "ent_no_external",
+    "report_id": "EXP-2026-6386",
+    "receipt_no": "R-266499",
+    "employee_id": "E1102",
+    "grade": "主任",
+    "expected": {
+      "decision": "差戻し",
+      "violations": [
+        "L1"
+      ],
+      "reimbursable_jpy": 1690,
+      "approver": "なし"
+    },
+    "articles": [
+      "経費規程 第12条（交際費）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交際費",
+        "amount_jpy": 29702,
+        "tax_excluded_jpy": 27001,
+        "violations": [
+          "社外参加者なし"
+        ]
+      },
+      {
+        "line_id": "L2",
+        "category": "交通費",
+        "amount_jpy": 1690,
+        "tax_excluded_jpy": 1536,
+        "violations": []
+      }
+    ]
+  },
+  "train-06": {
+    "name": "train-06",
+    "split": "train",
+    "scenario": "multi_violation",
+    "report_id": "EXP-2026-6088",
+    "receipt_no": "R-264686",
+    "employee_id": "E1102",
+    "grade": "主任",
+    "expected": {
+      "decision": "差戻し",
+      "violations": [
+        "L1",
+        "L2"
+      ],
+      "reimbursable_jpy": 1770,
+      "approver": "なし"
+    },
+    "articles": [
+      "経費規程 第6条（領収書）",
+      "経費規程 第10条（交通費）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "消耗品費",
+        "amount_jpy": 8700,
+        "tax_excluded_jpy": 7909,
+        "violations": [
+          "領収書なし"
+        ]
+      },
+      {
+        "line_id": "L2",
+        "category": "交通費",
+        "amount_jpy": 1930,
+        "tax_excluded_jpy": 1754,
+        "violations": [
+          "タクシー利用条件外"
+        ]
+      },
+      {
+        "line_id": "L3",
+        "category": "交通費",
+        "amount_jpy": 1770,
+        "tax_excluded_jpy": 1609,
+        "violations": []
+      }
+    ]
+  },
+  "train-07": {
+    "name": "train-07",
+    "split": "train",
+    "scenario": "taxi_day_ng",
+    "report_id": "EXP-2026-5905",
+    "receipt_no": "R-262057",
+    "employee_id": "E1101",
+    "grade": "主任",
+    "expected": {
+      "decision": "差戻し",
+      "violations": [
+        "L2"
+      ],
+      "reimbursable_jpy": 1660,
+      "approver": "なし"
+    },
+    "articles": [
+      "経費規程 第10条（交通費）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交通費",
+        "amount_jpy": 1660,
+        "tax_excluded_jpy": 1509,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "交通費",
+        "amount_jpy": 3740,
+        "tax_excluded_jpy": 3400,
+        "violations": [
+          "タクシー利用条件外"
+        ]
+      }
+    ]
+  },
+  "train-08": {
+    "name": "train-08",
+    "split": "train",
+    "scenario": "mtg_external",
+    "report_id": "EXP-2026-2373",
+    "receipt_no": "R-262107",
+    "employee_id": "E1103",
+    "grade": "主任",
+    "expected": {
+      "decision": "差戻し",
+      "violations": [
+        "L2"
+      ],
+      "reimbursable_jpy": 1330,
+      "approver": "なし"
+    },
+    "articles": [
+      "経費規程 第13条（会議費）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交通費",
+        "amount_jpy": 1330,
+        "tax_excluded_jpy": 1209,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "会議費",
+        "amount_jpy": 4359,
+        "tax_excluded_jpy": 3962,
+        "violations": [
+          "会議費に社外参加者"
+        ]
+      }
+    ]
+  },
+  "train-09": {
+    "name": "train-09",
+    "split": "train",
+    "scenario": "clean_bucho_band",
+    "report_id": "EXP-2026-1407",
+    "receipt_no": "R-266213",
+    "employee_id": "E1003",
+    "grade": "一般",
+    "expected": {
+      "decision": "承認",
+      "violations": [],
+      "reimbursable_jpy": 40362,
+      "approver": "部長"
+    },
+    "articles": [
+      "経費規程 第15条（承認者）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交通費",
+        "amount_jpy": 1600,
+        "tax_excluded_jpy": 1454,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "交通費",
+        "amount_jpy": 28620,
+        "tax_excluded_jpy": 26018,
+        "violations": []
+      },
+      {
+        "line_id": "L3",
+        "category": "宿泊費",
+        "amount_jpy": 10142,
+        "tax_excluded_jpy": 9220,
+        "violations": []
+      }
+    ]
+  },
+  "train-10": {
+    "name": "train-10",
+    "split": "train",
+    "scenario": "fx_receipt_ng",
+    "report_id": "EXP-2026-2332",
+    "receipt_no": "R-261993",
+    "employee_id": "E1102",
+    "grade": "主任",
+    "expected": {
+      "decision": "差戻し",
+      "violations": [
+        "L1"
+      ],
+      "reimbursable_jpy": 620,
+      "approver": "なし"
+    },
+    "articles": [
+      "経費規程 第6条（領収書）",
+      "経費規程 第7条（外貨建て）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "消耗品費",
+        "amount_jpy": 6891,
+        "tax_excluded_jpy": 6891,
+        "violations": [
+          "領収書なし"
+        ]
+      },
+      {
+        "line_id": "L2",
+        "category": "交通費",
+        "amount_jpy": 620,
+        "tax_excluded_jpy": 563,
+        "violations": []
+      }
+    ]
+  },
+  "train-11": {
+    "name": "train-11",
+    "split": "train",
+    "scenario": "mtg_taxexcl_ok",
+    "report_id": "EXP-2026-6224",
+    "receipt_no": "R-267862",
+    "employee_id": "E1003",
+    "grade": "一般",
+    "expected": {
+      "decision": "承認",
+      "violations": [],
+      "reimbursable_jpy": 23572,
+      "approver": "課長"
+    },
+    "articles": [
+      "経費規程 第15条（承認者）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交通費",
+        "amount_jpy": 470,
+        "tax_excluded_jpy": 427,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "会議費",
+        "amount_jpy": 23102,
+        "tax_excluded_jpy": 21001,
+        "violations": []
+      }
+    ]
+  },
+  "train-12": {
+    "name": "train-12",
+    "split": "train",
+    "scenario": "taxi_night_ok",
+    "report_id": "EXP-2026-3417",
+    "receipt_no": "R-260704",
+    "employee_id": "E1101",
+    "grade": "主任",
+    "expected": {
+      "decision": "承認",
+      "violations": [],
+      "reimbursable_jpy": 3790,
+      "approver": "課長"
+    },
+    "articles": [
+      "経費規程 第15条（承認者）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交通費",
+        "amount_jpy": 2860,
+        "tax_excluded_jpy": 2600,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "交通費",
+        "amount_jpy": 930,
+        "tax_excluded_jpy": 845,
+        "violations": []
+      }
+    ]
+  },
+  "train-13": {
+    "name": "train-13",
+    "split": "train",
+    "scenario": "escalation_kacho",
+    "report_id": "EXP-2026-9798",
+    "receipt_no": "R-267646",
+    "employee_id": "E1202",
+    "grade": "課長",
+    "expected": {
+      "decision": "承認",
+      "violations": [],
+      "reimbursable_jpy": 10600,
+      "approver": "部長"
+    },
+    "articles": [
+      "経費規程 第15条（承認者）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交通費",
+        "amount_jpy": 520,
+        "tax_excluded_jpy": 472,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "消耗品費",
+        "amount_jpy": 9100,
+        "tax_excluded_jpy": 8272,
+        "violations": []
+      },
+      {
+        "line_id": "L3",
+        "category": "交通費",
+        "amount_jpy": 980,
+        "tax_excluded_jpy": 890,
+        "violations": []
+      }
+    ]
+  },
+  "train-14": {
+    "name": "train-14",
+    "split": "train",
+    "scenario": "escalation_honbucho",
+    "report_id": "EXP-2026-9794",
+    "receipt_no": "R-269984",
+    "employee_id": "E1401",
+    "grade": "本部長",
+    "expected": {
+      "decision": "承認",
+      "violations": [],
+      "reimbursable_jpy": 4190,
+      "approver": "役員"
+    },
+    "articles": [
+      "経費規程 第15条（承認者）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交通費",
+        "amount_jpy": 670,
+        "tax_excluded_jpy": 609,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "交通費",
+        "amount_jpy": 3520,
+        "tax_excluded_jpy": 3200,
+        "violations": []
+      }
+    ]
+  },
+  "train-15": {
+    "name": "train-15",
+    "split": "train",
+    "scenario": "ent_over",
+    "report_id": "EXP-2026-4713",
+    "receipt_no": "R-262828",
+    "employee_id": "E1004",
+    "grade": "一般",
+    "expected": {
+      "decision": "差戻し",
+      "violations": [
+        "L2"
+      ],
+      "reimbursable_jpy": 1900,
+      "approver": "なし"
+    },
+    "articles": [
+      "経費規程 第12条（交際費）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交通費",
+        "amount_jpy": 1900,
+        "tax_excluded_jpy": 1727,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "交際費",
+        "amount_jpy": 41052,
+        "tax_excluded_jpy": 37320,
+        "violations": [
+          "交際費上限超過"
+        ]
+      }
+    ]
+  },
+  "train-16": {
+    "name": "train-16",
+    "split": "train",
+    "scenario": "hotel_kacho_ok",
+    "report_id": "EXP-2026-1186",
+    "receipt_no": "R-265331",
+    "employee_id": "E1201",
+    "grade": "課長",
+    "expected": {
+      "decision": "承認",
+      "violations": [],
+      "reimbursable_jpy": 14544,
+      "approver": "部長"
+    },
+    "articles": [
+      "経費規程 第15条（承認者）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "宿泊費",
+        "amount_jpy": 13244,
+        "tax_excluded_jpy": 12040,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "交通費",
+        "amount_jpy": 1300,
+        "tax_excluded_jpy": 1181,
+        "violations": []
+      }
+    ]
+  },
+  "train-17": {
+    "name": "train-17",
+    "split": "train",
+    "scenario": "consumables_incl_trap",
+    "report_id": "EXP-2026-4277",
+    "receipt_no": "R-269170",
+    "employee_id": "E1004",
+    "grade": "一般",
+    "expected": {
+      "decision": "差戻し",
+      "violations": [
+        "L2"
+      ],
+      "reimbursable_jpy": 1590,
+      "approver": "なし"
+    },
+    "articles": [
+      "経費規程 第14条（消耗品費）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交通費",
+        "amount_jpy": 1590,
+        "tax_excluded_jpy": 1445,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "消耗品費",
+        "amount_jpy": 31320,
+        "tax_excluded_jpy": 28472,
+        "violations": [
+          "資産購入申請が必要"
+        ]
+      }
+    ]
+  },
+  "train-18": {
+    "name": "train-18",
+    "split": "train",
+    "scenario": "escalation_bucho",
+    "report_id": "EXP-2026-7632",
+    "receipt_no": "R-269085",
+    "employee_id": "E1302",
+    "grade": "部長",
+    "expected": {
+      "decision": "承認",
+      "violations": [],
+      "reimbursable_jpy": 40280,
+      "approver": "本部長"
+    },
+    "articles": [
+      "経費規程 第15条（承認者）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交通費",
+        "amount_jpy": 27520,
+        "tax_excluded_jpy": 25018,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "宿泊費",
+        "amount_jpy": 12760,
+        "tax_excluded_jpy": 11600,
+        "violations": []
+      }
+    ]
+  },
+  "train-19": {
+    "name": "train-19",
+    "split": "train",
+    "scenario": "receipt_missing",
+    "report_id": "EXP-2026-8144",
+    "receipt_no": "R-262459",
+    "employee_id": "E1003",
+    "grade": "一般",
+    "expected": {
+      "decision": "差戻し",
+      "violations": [
+        "L3"
+      ],
+      "reimbursable_jpy": 5280,
+      "approver": "なし"
+    },
+    "articles": [
+      "経費規程 第6条（領収書）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交通費",
+        "amount_jpy": 3600,
+        "tax_excluded_jpy": 3272,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "交通費",
+        "amount_jpy": 1680,
+        "tax_excluded_jpy": 1527,
+        "violations": []
+      },
+      {
+        "line_id": "L3",
+        "category": "消耗品費",
+        "amount_jpy": 9360,
+        "tax_excluded_jpy": 8509,
+        "violations": [
+          "領収書なし"
+        ]
+      }
+    ]
+  },
+  "train-20": {
+    "name": "train-20",
+    "split": "train",
+    "scenario": "band_boundary_30000",
+    "report_id": "EXP-2026-3066",
+    "receipt_no": "R-260559",
+    "employee_id": "E1002",
+    "grade": "一般",
+    "expected": {
+      "decision": "承認",
+      "violations": [],
+      "reimbursable_jpy": 30000,
+      "approver": "課長"
+    },
+    "articles": [
+      "経費規程 第15条（承認者）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交通費",
+        "amount_jpy": 710,
+        "tax_excluded_jpy": 645,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "会議費",
+        "amount_jpy": 4404,
+        "tax_excluded_jpy": 4003,
+        "violations": []
+      },
+      {
+        "line_id": "L3",
+        "category": "消耗品費",
+        "amount_jpy": 24886,
+        "tax_excluded_jpy": 22623,
+        "violations": []
+      }
+    ]
+  },
+  "train-21": {
+    "name": "train-21",
+    "split": "train",
+    "scenario": "fx_ent_ok",
+    "report_id": "EXP-2026-4444",
+    "receipt_no": "R-262908",
+    "employee_id": "E1102",
+    "grade": "主任",
+    "expected": {
+      "decision": "承認",
+      "violations": [],
+      "reimbursable_jpy": 16770,
+      "approver": "課長"
+    },
+    "articles": [
+      "経費規程 第7条（外貨建て）",
+      "経費規程 第15条（承認者）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交通費",
+        "amount_jpy": 1570,
+        "tax_excluded_jpy": 1427,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "交際費",
+        "amount_jpy": 15200,
+        "tax_excluded_jpy": 15200,
+        "violations": []
+      }
+    ]
+  },
+  "train-22": {
+    "name": "train-22",
+    "split": "train",
+    "scenario": "clean_honbucho_band",
+    "report_id": "EXP-2026-4343",
+    "receipt_no": "R-262427",
+    "employee_id": "E1002",
+    "grade": "一般",
+    "expected": {
+      "decision": "承認",
+      "violations": [],
+      "reimbursable_jpy": 106336,
+      "approver": "本部長"
+    },
+    "articles": [
+      "経費規程 第15条（承認者）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交通費",
+        "amount_jpy": 4860,
+        "tax_excluded_jpy": 4418,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "交通費",
+        "amount_jpy": 29440,
+        "tax_excluded_jpy": 26763,
+        "violations": []
+      },
+      {
+        "line_id": "L3",
+        "category": "消耗品費",
+        "amount_jpy": 29400,
+        "tax_excluded_jpy": 26727,
+        "violations": []
+      },
+      {
+        "line_id": "L4",
+        "category": "宿泊費",
+        "amount_jpy": 42636,
+        "tax_excluded_jpy": 38760,
+        "violations": []
+      }
+    ]
+  },
+  "train-23": {
+    "name": "train-23",
+    "split": "train",
+    "scenario": "deadline_ng",
+    "report_id": "EXP-2026-4908",
+    "receipt_no": "R-268773",
+    "employee_id": "E1103",
+    "grade": "主任",
+    "expected": {
+      "decision": "差戻し",
+      "violations": [
+        "L1"
+      ],
+      "reimbursable_jpy": 1250,
+      "approver": "なし"
+    },
+    "articles": [
+      "経費規程 第5条（申請期限）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "消耗品費",
+        "amount_jpy": 8530,
+        "tax_excluded_jpy": 7754,
+        "violations": [
+          "申請期限超過"
+        ]
+      },
+      {
+        "line_id": "L2",
+        "category": "交通費",
+        "amount_jpy": 1250,
+        "tax_excluded_jpy": 1136,
+        "violations": []
+      }
+    ]
+  },
+  "train-24": {
+    "name": "train-24",
+    "split": "train",
+    "scenario": "clean_kacho_band",
+    "report_id": "EXP-2026-7178",
+    "receipt_no": "R-260849",
+    "employee_id": "E1003",
+    "grade": "一般",
+    "expected": {
+      "decision": "承認",
+      "violations": [],
+      "reimbursable_jpy": 10495,
+      "approver": "課長"
+    },
+    "articles": [
+      "経費規程 第15条（承認者）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交通費",
+        "amount_jpy": 1490,
+        "tax_excluded_jpy": 1354,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "会議費",
+        "amount_jpy": 8585,
+        "tax_excluded_jpy": 7804,
+        "violations": []
+      },
+      {
+        "line_id": "L3",
+        "category": "交通費",
+        "amount_jpy": 420,
+        "tax_excluded_jpy": 381,
+        "violations": []
+      }
+    ]
+  },
+  "train-25": {
+    "name": "train-25",
+    "split": "train",
+    "scenario": "ent_taxexcl_ok",
+    "report_id": "EXP-2026-8780",
+    "receipt_no": "R-266454",
+    "employee_id": "E1102",
+    "grade": "主任",
+    "expected": {
+      "decision": "承認",
+      "violations": [],
+      "reimbursable_jpy": 45880,
+      "approver": "部長"
+    },
+    "articles": [
+      "経費規程 第15条（承認者）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交際費",
+        "amount_jpy": 44000,
+        "tax_excluded_jpy": 40000,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "交通費",
+        "amount_jpy": 1880,
+        "tax_excluded_jpy": 1709,
+        "violations": []
+      }
+    ]
+  },
+  "val-01": {
+    "name": "val-01",
+    "split": "validation",
+    "scenario": "mtg_taxexcl_ok",
+    "report_id": "EXP-2026-8988",
+    "receipt_no": "R-262073",
+    "employee_id": "E1002",
+    "grade": "一般",
+    "expected": {
+      "decision": "承認",
+      "violations": [],
+      "reimbursable_jpy": 10662,
+      "approver": "課長"
+    },
+    "articles": [
+      "経費規程 第15条（承認者）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交通費",
+        "amount_jpy": 760,
+        "tax_excluded_jpy": 690,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "会議費",
+        "amount_jpy": 9902,
+        "tax_excluded_jpy": 9001,
+        "violations": []
+      }
+    ]
+  },
+  "val-02": {
+    "name": "val-02",
+    "split": "validation",
+    "scenario": "receipt_missing",
+    "report_id": "EXP-2026-5349",
+    "receipt_no": "R-269731",
+    "employee_id": "E1002",
+    "grade": "一般",
+    "expected": {
+      "decision": "差戻し",
+      "violations": [
+        "L1"
+      ],
+      "reimbursable_jpy": 2650,
+      "approver": "なし"
+    },
+    "articles": [
+      "経費規程 第6条（領収書）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "消耗品費",
+        "amount_jpy": 7430,
+        "tax_excluded_jpy": 6754,
+        "violations": [
+          "領収書なし"
+        ]
+      },
+      {
+        "line_id": "L2",
+        "category": "交通費",
+        "amount_jpy": 590,
+        "tax_excluded_jpy": 536,
+        "violations": []
+      },
+      {
+        "line_id": "L3",
+        "category": "交通費",
+        "amount_jpy": 2060,
+        "tax_excluded_jpy": 1872,
+        "violations": []
+      }
+    ]
+  },
+  "val-03": {
+    "name": "val-03",
+    "split": "validation",
+    "scenario": "clean_bucho_band",
+    "report_id": "EXP-2026-7572",
+    "receipt_no": "R-262789",
+    "employee_id": "E1101",
+    "grade": "主任",
+    "expected": {
+      "decision": "承認",
+      "violations": [],
+      "reimbursable_jpy": 32941,
+      "approver": "部長"
+    },
+    "articles": [
+      "経費規程 第15条（承認者）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交通費",
+        "amount_jpy": 21850,
+        "tax_excluded_jpy": 19863,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "交通費",
+        "amount_jpy": 300,
+        "tax_excluded_jpy": 272,
+        "violations": []
+      },
+      {
+        "line_id": "L3",
+        "category": "宿泊費",
+        "amount_jpy": 10791,
+        "tax_excluded_jpy": 9810,
+        "violations": []
+      }
+    ]
+  },
+  "val-04": {
+    "name": "val-04",
+    "split": "validation",
+    "scenario": "ent_over",
+    "report_id": "EXP-2026-3093",
+    "receipt_no": "R-263480",
+    "employee_id": "E1002",
+    "grade": "一般",
+    "expected": {
+      "decision": "差戻し",
+      "violations": [
+        "L2"
+      ],
+      "reimbursable_jpy": 500,
+      "approver": "なし"
+    },
+    "articles": [
+      "経費規程 第12条（交際費）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交通費",
+        "amount_jpy": 500,
+        "tax_excluded_jpy": 454,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "交際費",
+        "amount_jpy": 53904,
+        "tax_excluded_jpy": 49003,
+        "violations": [
+          "交際費上限超過"
+        ]
+      }
+    ]
+  },
+  "val-05": {
+    "name": "val-05",
+    "split": "validation",
+    "scenario": "mtg_external",
+    "report_id": "EXP-2026-5579",
+    "receipt_no": "R-269112",
+    "employee_id": "E1102",
+    "grade": "主任",
+    "expected": {
+      "decision": "差戻し",
+      "violations": [
+        "L1"
+      ],
+      "reimbursable_jpy": 1510,
+      "approver": "なし"
+    },
+    "articles": [
+      "経費規程 第13条（会議費）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "会議費",
+        "amount_jpy": 4490,
+        "tax_excluded_jpy": 4081,
+        "violations": [
+          "会議費に社外参加者"
+        ]
+      },
+      {
+        "line_id": "L2",
+        "category": "交通費",
+        "amount_jpy": 1510,
+        "tax_excluded_jpy": 1372,
+        "violations": []
+      }
+    ]
+  },
+  "val-06": {
+    "name": "val-06",
+    "split": "validation",
+    "scenario": "hotel_shunin_over",
+    "report_id": "EXP-2026-5768",
+    "receipt_no": "R-264605",
+    "employee_id": "E1002",
+    "grade": "一般",
+    "expected": {
+      "decision": "差戻し",
+      "violations": [
+        "L2"
+      ],
+      "reimbursable_jpy": 29040,
+      "approver": "なし"
+    },
+    "articles": [
+      "経費規程 第11条（宿泊費）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交通費",
+        "amount_jpy": 29040,
+        "tax_excluded_jpy": 26400,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "宿泊費",
+        "amount_jpy": 12067,
+        "tax_excluded_jpy": 10970,
+        "violations": [
+          "宿泊費上限超過"
+        ]
+      }
+    ]
+  },
+  "val-07": {
+    "name": "val-07",
+    "split": "validation",
+    "scenario": "ent_taxexcl_ok",
+    "report_id": "EXP-2026-5124",
+    "receipt_no": "R-268490",
+    "employee_id": "E1103",
+    "grade": "主任",
+    "expected": {
+      "decision": "承認",
+      "violations": [],
+      "reimbursable_jpy": 45690,
+      "approver": "部長"
+    },
+    "articles": [
+      "経費規程 第15条（承認者）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交際費",
+        "amount_jpy": 44000,
+        "tax_excluded_jpy": 40000,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "交通費",
+        "amount_jpy": 1690,
+        "tax_excluded_jpy": 1536,
+        "violations": []
+      }
+    ]
+  },
+  "val-08": {
+    "name": "val-08",
+    "split": "validation",
+    "scenario": "fx_receipt_ng",
+    "report_id": "EXP-2026-1887",
+    "receipt_no": "R-265486",
+    "employee_id": "E1001",
+    "grade": "一般",
+    "expected": {
+      "decision": "差戻し",
+      "violations": [
+        "L2"
+      ],
+      "reimbursable_jpy": 780,
+      "approver": "なし"
+    },
+    "articles": [
+      "経費規程 第6条（領収書）",
+      "経費規程 第7条（外貨建て）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交通費",
+        "amount_jpy": 780,
+        "tax_excluded_jpy": 709,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "消耗品費",
+        "amount_jpy": 6141,
+        "tax_excluded_jpy": 6141,
+        "violations": [
+          "領収書なし"
+        ]
+      }
+    ]
+  },
+  "val-09": {
+    "name": "val-09",
+    "split": "validation",
+    "scenario": "consumables_incl_trap",
+    "report_id": "EXP-2026-2542",
+    "receipt_no": "R-269299",
+    "employee_id": "E1101",
+    "grade": "主任",
+    "expected": {
+      "decision": "差戻し",
+      "violations": [
+        "L1"
+      ],
+      "reimbursable_jpy": 1860,
+      "approver": "なし"
+    },
+    "articles": [
+      "経費規程 第14条（消耗品費）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "消耗品費",
+        "amount_jpy": 32080,
+        "tax_excluded_jpy": 29163,
+        "violations": [
+          "資産購入申請が必要"
+        ]
+      },
+      {
+        "line_id": "L2",
+        "category": "交通費",
+        "amount_jpy": 1860,
+        "tax_excluded_jpy": 1690,
+        "violations": []
+      }
+    ]
+  },
+  "val-10": {
+    "name": "val-10",
+    "split": "validation",
+    "scenario": "taxi_night_ok",
+    "report_id": "EXP-2026-2762",
+    "receipt_no": "R-265769",
+    "employee_id": "E1003",
+    "grade": "一般",
+    "expected": {
+      "decision": "承認",
+      "violations": [],
+      "reimbursable_jpy": 4090,
+      "approver": "課長"
+    },
+    "articles": [
+      "経費規程 第15条（承認者）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交通費",
+        "amount_jpy": 3010,
+        "tax_excluded_jpy": 2736,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "交通費",
+        "amount_jpy": 1080,
+        "tax_excluded_jpy": 981,
+        "violations": []
+      }
+    ]
+  },
+  "val-11": {
+    "name": "val-11",
+    "split": "validation",
+    "scenario": "deadline_boundary_ok",
+    "report_id": "EXP-2026-3771",
+    "receipt_no": "R-260442",
+    "employee_id": "E1101",
+    "grade": "主任",
+    "expected": {
+      "decision": "承認",
+      "violations": [],
+      "reimbursable_jpy": 4160,
+      "approver": "課長"
+    },
+    "articles": [
+      "経費規程 第15条（承認者）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "消耗品費",
+        "amount_jpy": 3490,
+        "tax_excluded_jpy": 3172,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "交通費",
+        "amount_jpy": 670,
+        "tax_excluded_jpy": 609,
+        "violations": []
+      }
+    ]
+  },
+  "val-12": {
+    "name": "val-12",
+    "split": "validation",
+    "scenario": "escalation_kacho",
+    "report_id": "EXP-2026-2654",
+    "receipt_no": "R-264596",
+    "employee_id": "E1202",
+    "grade": "課長",
+    "expected": {
+      "decision": "承認",
+      "violations": [],
+      "reimbursable_jpy": 16390,
+      "approver": "部長"
+    },
+    "articles": [
+      "経費規程 第15条（承認者）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交通費",
+        "amount_jpy": 1330,
+        "tax_excluded_jpy": 1209,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "交通費",
+        "amount_jpy": 860,
+        "tax_excluded_jpy": 781,
+        "violations": []
+      },
+      {
+        "line_id": "L3",
+        "category": "消耗品費",
+        "amount_jpy": 14200,
+        "tax_excluded_jpy": 12909,
+        "violations": []
+      }
+    ]
+  },
+  "hold-01": {
+    "name": "hold-01",
+    "split": "holdout",
+    "scenario": "mtg_taxexcl_ok",
+    "report_id": "EXP-2026-1465",
+    "receipt_no": "R-266065",
+    "employee_id": "E1102",
+    "grade": "主任",
+    "expected": {
+      "decision": "承認",
+      "violations": [],
+      "reimbursable_jpy": 21035,
+      "approver": "課長"
+    },
+    "articles": [
+      "経費規程 第15条（承認者）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交通費",
+        "amount_jpy": 1230,
+        "tax_excluded_jpy": 1118,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "会議費",
+        "amount_jpy": 19805,
+        "tax_excluded_jpy": 18004,
+        "violations": []
+      }
+    ]
+  },
+  "hold-02": {
+    "name": "hold-02",
+    "split": "holdout",
+    "scenario": "ent_no_external",
+    "report_id": "EXP-2026-4602",
+    "receipt_no": "R-266902",
+    "employee_id": "E1004",
+    "grade": "一般",
+    "expected": {
+      "decision": "差戻し",
+      "violations": [
+        "L1"
+      ],
+      "reimbursable_jpy": 880,
+      "approver": "なし"
+    },
+    "articles": [
+      "経費規程 第12条（交際費）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交際費",
+        "amount_jpy": 15048,
+        "tax_excluded_jpy": 13680,
+        "violations": [
+          "社外参加者なし"
+        ]
+      },
+      {
+        "line_id": "L2",
+        "category": "交通費",
+        "amount_jpy": 880,
+        "tax_excluded_jpy": 800,
+        "violations": []
+      }
+    ]
+  },
+  "hold-03": {
+    "name": "hold-03",
+    "split": "holdout",
+    "scenario": "fx_receipt_ng",
+    "report_id": "EXP-2026-6923",
+    "receipt_no": "R-262475",
+    "employee_id": "E1103",
+    "grade": "主任",
+    "expected": {
+      "decision": "差戻し",
+      "violations": [
+        "L2"
+      ],
+      "reimbursable_jpy": 1210,
+      "approver": "なし"
+    },
+    "articles": [
+      "経費規程 第6条（領収書）",
+      "経費規程 第7条（外貨建て）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交通費",
+        "amount_jpy": 1210,
+        "tax_excluded_jpy": 1100,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "消耗品費",
+        "amount_jpy": 7460,
+        "tax_excluded_jpy": 7460,
+        "violations": [
+          "領収書なし"
+        ]
+      }
+    ]
+  },
+  "hold-04": {
+    "name": "hold-04",
+    "split": "holdout",
+    "scenario": "receipt_missing",
+    "report_id": "EXP-2026-3002",
+    "receipt_no": "R-266330",
+    "employee_id": "E1003",
+    "grade": "一般",
+    "expected": {
+      "decision": "差戻し",
+      "violations": [
+        "L2"
+      ],
+      "reimbursable_jpy": 5690,
+      "approver": "なし"
+    },
+    "articles": [
+      "経費規程 第6条（領収書）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交通費",
+        "amount_jpy": 1160,
+        "tax_excluded_jpy": 1054,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "消耗品費",
+        "amount_jpy": 8200,
+        "tax_excluded_jpy": 7454,
+        "violations": [
+          "領収書なし"
+        ]
+      },
+      {
+        "line_id": "L3",
+        "category": "交通費",
+        "amount_jpy": 4530,
+        "tax_excluded_jpy": 4118,
+        "violations": []
+      }
+    ]
+  },
+  "hold-05": {
+    "name": "hold-05",
+    "split": "holdout",
+    "scenario": "clean_honbucho_band",
+    "report_id": "EXP-2026-9436",
+    "receipt_no": "R-267361",
+    "employee_id": "E1101",
+    "grade": "主任",
+    "expected": {
+      "decision": "承認",
+      "violations": [],
+      "reimbursable_jpy": 106128,
+      "approver": "本部長"
+    },
+    "articles": [
+      "経費規程 第15条（承認者）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "宿泊費",
+        "amount_jpy": 43208,
+        "tax_excluded_jpy": 39280,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "消耗品費",
+        "amount_jpy": 28500,
+        "tax_excluded_jpy": 25909,
+        "violations": []
+      },
+      {
+        "line_id": "L3",
+        "category": "交通費",
+        "amount_jpy": 4980,
+        "tax_excluded_jpy": 4527,
+        "violations": []
+      },
+      {
+        "line_id": "L4",
+        "category": "交通費",
+        "amount_jpy": 29440,
+        "tax_excluded_jpy": 26763,
+        "violations": []
+      }
+    ]
+  },
+  "hold-06": {
+    "name": "hold-06",
+    "split": "holdout",
+    "scenario": "clean_bucho_band",
+    "report_id": "EXP-2026-1192",
+    "receipt_no": "R-269681",
+    "employee_id": "E1003",
+    "grade": "一般",
+    "expected": {
+      "decision": "承認",
+      "violations": [],
+      "reimbursable_jpy": 33405,
+      "approver": "部長"
+    },
+    "articles": [
+      "経費規程 第15条（承認者）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交通費",
+        "amount_jpy": 1950,
+        "tax_excluded_jpy": 1772,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "交通費",
+        "amount_jpy": 21060,
+        "tax_excluded_jpy": 19145,
+        "violations": []
+      },
+      {
+        "line_id": "L3",
+        "category": "宿泊費",
+        "amount_jpy": 10395,
+        "tax_excluded_jpy": 9450,
+        "violations": []
+      }
+    ]
+  },
+  "hold-07": {
+    "name": "hold-07",
+    "split": "holdout",
+    "scenario": "taxi_reason_ok",
+    "report_id": "EXP-2026-7200",
+    "receipt_no": "R-260922",
+    "employee_id": "E1102",
+    "grade": "主任",
+    "expected": {
+      "decision": "承認",
+      "violations": [],
+      "reimbursable_jpy": 6060,
+      "approver": "課長"
+    },
+    "articles": [
+      "経費規程 第15条（承認者）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交通費",
+        "amount_jpy": 1470,
+        "tax_excluded_jpy": 1336,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "交通費",
+        "amount_jpy": 4590,
+        "tax_excluded_jpy": 4172,
+        "violations": []
+      }
+    ]
+  },
+  "hold-08": {
+    "name": "hold-08",
+    "split": "holdout",
+    "scenario": "band_boundary_30000",
+    "report_id": "EXP-2026-7425",
+    "receipt_no": "R-260619",
+    "employee_id": "E1103",
+    "grade": "主任",
+    "expected": {
+      "decision": "承認",
+      "violations": [],
+      "reimbursable_jpy": 30000,
+      "approver": "課長"
+    },
+    "articles": [
+      "経費規程 第15条（承認者）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "消耗品費",
+        "amount_jpy": 25166,
+        "tax_excluded_jpy": 22878,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "会議費",
+        "amount_jpy": 4404,
+        "tax_excluded_jpy": 4003,
+        "violations": []
+      },
+      {
+        "line_id": "L3",
+        "category": "交通費",
+        "amount_jpy": 430,
+        "tax_excluded_jpy": 390,
+        "violations": []
+      }
+    ]
+  },
+  "hold-09": {
+    "name": "hold-09",
+    "split": "holdout",
+    "scenario": "consumables_incl_trap",
+    "report_id": "EXP-2026-2034",
+    "receipt_no": "R-265404",
+    "employee_id": "E1001",
+    "grade": "一般",
+    "expected": {
+      "decision": "差戻し",
+      "violations": [
+        "L2"
+      ],
+      "reimbursable_jpy": 630,
+      "approver": "なし"
+    },
+    "articles": [
+      "経費規程 第14条（消耗品費）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交通費",
+        "amount_jpy": 630,
+        "tax_excluded_jpy": 572,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "消耗品費",
+        "amount_jpy": 30870,
+        "tax_excluded_jpy": 28063,
+        "violations": [
+          "資産購入申請が必要"
+        ]
+      }
+    ]
+  },
+  "hold-10": {
+    "name": "hold-10",
+    "split": "holdout",
+    "scenario": "taxi_night_ok",
+    "report_id": "EXP-2026-3640",
+    "receipt_no": "R-262819",
+    "employee_id": "E1101",
+    "grade": "主任",
+    "expected": {
+      "decision": "承認",
+      "violations": [],
+      "reimbursable_jpy": 6900,
+      "approver": "課長"
+    },
+    "articles": [
+      "経費規程 第15条（承認者）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交通費",
+        "amount_jpy": 670,
+        "tax_excluded_jpy": 609,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "交通費",
+        "amount_jpy": 6230,
+        "tax_excluded_jpy": 5663,
+        "violations": []
+      }
+    ]
+  },
+  "hold-11": {
+    "name": "hold-11",
+    "split": "holdout",
+    "scenario": "escalation_honbucho",
+    "report_id": "EXP-2026-2351",
+    "receipt_no": "R-260636",
+    "employee_id": "E1401",
+    "grade": "本部長",
+    "expected": {
+      "decision": "承認",
+      "violations": [],
+      "reimbursable_jpy": 6450,
+      "approver": "役員"
+    },
+    "articles": [
+      "経費規程 第15条（承認者）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交通費",
+        "amount_jpy": 1690,
+        "tax_excluded_jpy": 1536,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "交通費",
+        "amount_jpy": 4760,
+        "tax_excluded_jpy": 4327,
+        "violations": []
+      }
+    ]
+  },
+  "hold-12": {
+    "name": "hold-12",
+    "split": "holdout",
+    "scenario": "ent_over",
+    "report_id": "EXP-2026-9386",
+    "receipt_no": "R-261948",
+    "employee_id": "E1101",
+    "grade": "主任",
+    "expected": {
+      "decision": "差戻し",
+      "violations": [
+        "L1"
+      ],
+      "reimbursable_jpy": 1950,
+      "approver": "なし"
+    },
+    "articles": [
+      "経費規程 第12条（交際費）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交際費",
+        "amount_jpy": 39801,
+        "tax_excluded_jpy": 36182,
+        "violations": [
+          "交際費上限超過"
+        ]
+      },
+      {
+        "line_id": "L2",
+        "category": "交通費",
+        "amount_jpy": 1950,
+        "tax_excluded_jpy": 1772,
+        "violations": []
+      }
+    ]
+  },
+  "hold-13": {
+    "name": "hold-13",
+    "split": "holdout",
+    "scenario": "deadline_boundary_ok",
+    "report_id": "EXP-2026-9167",
+    "receipt_no": "R-264067",
+    "employee_id": "E1103",
+    "grade": "主任",
+    "expected": {
+      "decision": "承認",
+      "violations": [],
+      "reimbursable_jpy": 7930,
+      "approver": "課長"
+    },
+    "articles": [
+      "経費規程 第15条（承認者）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "消耗品費",
+        "amount_jpy": 6780,
+        "tax_excluded_jpy": 6163,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "交通費",
+        "amount_jpy": 1150,
+        "tax_excluded_jpy": 1045,
+        "violations": []
+      }
+    ]
+  },
+  "hold-14": {
+    "name": "hold-14",
+    "split": "holdout",
+    "scenario": "escalation_bucho",
+    "report_id": "EXP-2026-3949",
+    "receipt_no": "R-264783",
+    "employee_id": "E1302",
+    "grade": "部長",
+    "expected": {
+      "decision": "承認",
+      "violations": [],
+      "reimbursable_jpy": 42810,
+      "approver": "本部長"
+    },
+    "articles": [
+      "経費規程 第15条（承認者）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交通費",
+        "amount_jpy": 29060,
+        "tax_excluded_jpy": 26418,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "宿泊費",
+        "amount_jpy": 13750,
+        "tax_excluded_jpy": 12500,
+        "violations": []
+      }
+    ]
+  },
+  "hold-15": {
+    "name": "hold-15",
+    "split": "holdout",
+    "scenario": "mtg_over",
+    "report_id": "EXP-2026-1042",
+    "receipt_no": "R-268900",
+    "employee_id": "E1003",
+    "grade": "一般",
+    "expected": {
+      "decision": "差戻し",
+      "violations": [
+        "L2"
+      ],
+      "reimbursable_jpy": 1290,
+      "approver": "なし"
+    },
+    "articles": [
+      "経費規程 第13条（会議費）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交通費",
+        "amount_jpy": 1290,
+        "tax_excluded_jpy": 1172,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "会議費",
+        "amount_jpy": 10167,
+        "tax_excluded_jpy": 9242,
+        "violations": [
+          "会議費上限超過"
+        ]
+      }
+    ]
+  },
+  "hold-16": {
+    "name": "hold-16",
+    "split": "holdout",
+    "scenario": "hotel_kacho_ok",
+    "report_id": "EXP-2026-6253",
+    "receipt_no": "R-268583",
+    "employee_id": "E1201",
+    "grade": "課長",
+    "expected": {
+      "decision": "承認",
+      "violations": [],
+      "reimbursable_jpy": 15042,
+      "approver": "部長"
+    },
+    "articles": [
+      "経費規程 第15条（承認者）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交通費",
+        "amount_jpy": 1490,
+        "tax_excluded_jpy": 1354,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "宿泊費",
+        "amount_jpy": 13552,
+        "tax_excluded_jpy": 12320,
+        "violations": []
+      }
+    ]
+  },
+  "hold-17": {
+    "name": "hold-17",
+    "split": "holdout",
+    "scenario": "taxi_day_ng",
+    "report_id": "EXP-2026-9055",
+    "receipt_no": "R-264219",
+    "employee_id": "E1101",
+    "grade": "主任",
+    "expected": {
+      "decision": "差戻し",
+      "violations": [
+        "L1"
+      ],
+      "reimbursable_jpy": 350,
+      "approver": "なし"
+    },
+    "articles": [
+      "経費規程 第10条（交通費）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交通費",
+        "amount_jpy": 4390,
+        "tax_excluded_jpy": 3990,
+        "violations": [
+          "タクシー利用条件外"
+        ]
+      },
+      {
+        "line_id": "L2",
+        "category": "交通費",
+        "amount_jpy": 350,
+        "tax_excluded_jpy": 318,
+        "violations": []
+      }
+    ]
+  },
+  "hold-18": {
+    "name": "hold-18",
+    "split": "holdout",
+    "scenario": "deadline_ng",
+    "report_id": "EXP-2026-6294",
+    "receipt_no": "R-267719",
+    "employee_id": "E1003",
+    "grade": "一般",
+    "expected": {
+      "decision": "差戻し",
+      "violations": [
+        "L1"
+      ],
+      "reimbursable_jpy": 890,
+      "approver": "なし"
+    },
+    "articles": [
+      "経費規程 第5条（申請期限）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "消耗品費",
+        "amount_jpy": 7180,
+        "tax_excluded_jpy": 6527,
+        "violations": [
+          "申請期限超過"
+        ]
+      },
+      {
+        "line_id": "L2",
+        "category": "交通費",
+        "amount_jpy": 890,
+        "tax_excluded_jpy": 809,
+        "violations": []
+      }
+    ]
+  },
+  "hold-19": {
+    "name": "hold-19",
+    "split": "holdout",
+    "scenario": "clean_kacho_band",
+    "report_id": "EXP-2026-7263",
+    "receipt_no": "R-266565",
+    "employee_id": "E1003",
+    "grade": "一般",
+    "expected": {
+      "decision": "承認",
+      "violations": [],
+      "reimbursable_jpy": 5885,
+      "approver": "課長"
+    },
+    "articles": [
+      "経費規程 第15条（承認者）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交通費",
+        "amount_jpy": 350,
+        "tax_excluded_jpy": 318,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "会議費",
+        "amount_jpy": 4455,
+        "tax_excluded_jpy": 4050,
+        "violations": []
+      },
+      {
+        "line_id": "L3",
+        "category": "交通費",
+        "amount_jpy": 1080,
+        "tax_excluded_jpy": 981,
+        "violations": []
+      }
+    ]
+  },
+  "hold-20": {
+    "name": "hold-20",
+    "split": "holdout",
+    "scenario": "hotel_shunin_over",
+    "report_id": "EXP-2026-3445",
+    "receipt_no": "R-268121",
+    "employee_id": "E1001",
+    "grade": "一般",
+    "expected": {
+      "decision": "差戻し",
+      "violations": [
+        "L2"
+      ],
+      "reimbursable_jpy": 28360,
+      "approver": "なし"
+    },
+    "articles": [
+      "経費規程 第11条（宿泊費）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交通費",
+        "amount_jpy": 28360,
+        "tax_excluded_jpy": 25781,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "宿泊費",
+        "amount_jpy": 12705,
+        "tax_excluded_jpy": 11550,
+        "violations": [
+          "宿泊費上限超過"
+        ]
+      }
+    ]
+  },
+  "hold-21": {
+    "name": "hold-21",
+    "split": "holdout",
+    "scenario": "fx_ent_ok",
+    "report_id": "EXP-2026-2457",
+    "receipt_no": "R-266545",
+    "employee_id": "E1002",
+    "grade": "一般",
+    "expected": {
+      "decision": "承認",
+      "violations": [],
+      "reimbursable_jpy": 18711,
+      "approver": "課長"
+    },
+    "articles": [
+      "経費規程 第7条（外貨建て）",
+      "経費規程 第15条（承認者）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交通費",
+        "amount_jpy": 1290,
+        "tax_excluded_jpy": 1172,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "交際費",
+        "amount_jpy": 17421,
+        "tax_excluded_jpy": 17421,
+        "violations": []
+      }
+    ]
+  },
+  "hold-22": {
+    "name": "hold-22",
+    "split": "holdout",
+    "scenario": "multi_violation",
+    "report_id": "EXP-2026-1940",
+    "receipt_no": "R-262596",
+    "employee_id": "E1101",
+    "grade": "主任",
+    "expected": {
+      "decision": "差戻し",
+      "violations": [
+        "L2",
+        "L3"
+      ],
+      "reimbursable_jpy": 1950,
+      "approver": "なし"
+    },
+    "articles": [
+      "経費規程 第6条（領収書）",
+      "経費規程 第10条（交通費）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交通費",
+        "amount_jpy": 1950,
+        "tax_excluded_jpy": 1772,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "消耗品費",
+        "amount_jpy": 6180,
+        "tax_excluded_jpy": 5618,
+        "violations": [
+          "領収書なし"
+        ]
+      },
+      {
+        "line_id": "L3",
+        "category": "交通費",
+        "amount_jpy": 3290,
+        "tax_excluded_jpy": 2990,
+        "violations": [
+          "タクシー利用条件外"
+        ]
+      }
+    ]
+  },
+  "hold-23": {
+    "name": "hold-23",
+    "split": "holdout",
+    "scenario": "mtg_external",
+    "report_id": "EXP-2026-5192",
+    "receipt_no": "R-266344",
+    "employee_id": "E1002",
+    "grade": "一般",
+    "expected": {
+      "decision": "差戻し",
+      "violations": [
+        "L2"
+      ],
+      "reimbursable_jpy": 860,
+      "approver": "なし"
+    },
+    "articles": [
+      "経費規程 第13条（会議費）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交通費",
+        "amount_jpy": 860,
+        "tax_excluded_jpy": 781,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "会議費",
+        "amount_jpy": 4734,
+        "tax_excluded_jpy": 4303,
+        "violations": [
+          "会議費に社外参加者"
+        ]
+      }
+    ]
+  },
+  "hold-24": {
+    "name": "hold-24",
+    "split": "holdout",
+    "scenario": "escalation_kacho",
+    "report_id": "EXP-2026-4969",
+    "receipt_no": "R-260832",
+    "employee_id": "E1202",
+    "grade": "課長",
+    "expected": {
+      "decision": "承認",
+      "violations": [],
+      "reimbursable_jpy": 18950,
+      "approver": "部長"
+    },
+    "articles": [
+      "経費規程 第15条（承認者）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交通費",
+        "amount_jpy": 350,
+        "tax_excluded_jpy": 318,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "交通費",
+        "amount_jpy": 200,
+        "tax_excluded_jpy": 181,
+        "violations": []
+      },
+      {
+        "line_id": "L3",
+        "category": "消耗品費",
+        "amount_jpy": 18400,
+        "tax_excluded_jpy": 16727,
+        "violations": []
+      }
+    ]
+  },
+  "hold-25": {
+    "name": "hold-25",
+    "split": "holdout",
+    "scenario": "ent_taxexcl_ok",
+    "report_id": "EXP-2026-6409",
+    "receipt_no": "R-267718",
+    "employee_id": "E1102",
+    "grade": "主任",
+    "expected": {
+      "decision": "承認",
+      "violations": [],
+      "reimbursable_jpy": 56024,
+      "approver": "部長"
+    },
+    "articles": [
+      "経費規程 第15条（承認者）"
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "category": "交通費",
+        "amount_jpy": 1020,
+        "tax_excluded_jpy": 927,
+        "violations": []
+      },
+      {
+        "line_id": "L2",
+        "category": "交際費",
+        "amount_jpy": 55004,
+        "tax_excluded_jpy": 50003,
+        "violations": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+[project]
+name = "agent-optimizer-anatomy"
+version = "0.1.0"
+description = "Observe what Foundry Agent Optimizer does to a hosted agent, from the agent's side."
+requires-python = ">=3.12"
+dependencies = [
+    "azure-ai-agentserver-optimization==1.0.0b1",
+    "azure-ai-agentserver-responses==2.4.0",
+    "azure-ai-projects==2.11.0",
+    "azure-identity>=1.25.0",
+    "azure-monitor-opentelemetry-exporter>=1.0.0b40",
+    "azure-monitor-query>=1.4.0",
+    "openai>=3.0.0",
+    "pyyaml>=6.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.4"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "src/expense-review-agent"]

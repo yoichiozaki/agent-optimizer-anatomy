@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.azure/
+data/raw/**/secrets*
+*.log
+# Observation sink settings shipped with the agent code; holds a connection string.
+src/expense-review-agent/obs.local.json

@@ -1,0 +1,74 @@
+[
+  {
+    "employee_id": "E1001",
+    "name": "佐藤 美咲",
+    "department": "営業部",
+    "grade": "一般"
+  },
+  {
+    "employee_id": "E1002",
+    "name": "鈴木 大翔",
+    "department": "開発部",
+    "grade": "一般"
+  },
+  {
+    "employee_id": "E1003",
+    "name": "高橋 結衣",
+    "department": "人事部",
+    "grade": "一般"
+  },
+  {
+    "employee_id": "E1004",
+    "name": "田中 蓮",
+    "department": "営業部",
+    "grade": "一般"
+  },
+  {
+    "employee_id": "E1101",
+    "name": "伊藤 陽菜",
+    "department": "開発部",
+    "grade": "主任"
+  },
+  {
+    "employee_id": "E1102",
+    "name": "渡辺 湊",
+    "department": "経営企画部",
+    "grade": "主任"
+  },
+  {
+    "employee_id": "E1103",
+    "name": "山本 さくら",
+    "department": "営業部",
+    "grade": "主任"
+  },
+  {
+    "employee_id": "E1201",
+    "name": "中村 大輝",
+    "department": "開発部",
+    "grade": "課長"
+  },
+  {
+    "employee_id": "E1202",
+    "name": "小林 美月",
+    "department": "営業部",
+    "grade": "課長"
+  },
+  {
+    "employee_id": "E1301",
+    "name": "加藤 誠",
+    "department": "営業部",
+    "grade": "部長"
+  },
+  {
+    "employee_id": "E1302",
+    "name": "吉田 恵",
+    "department": "開発部",
+    "grade": "部長"
+  },
+  {
+    "employee_id": "E1401",
+    "name": "山田 健一",
+    "department": "事業本部",
+    "grade": "本部長"
+  }
+]

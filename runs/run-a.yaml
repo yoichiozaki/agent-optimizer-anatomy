@@ -1,0 +1,37 @@
+# Run A: training and validation sets kept separate, so screening rows and
+# full-evaluation rows can be told apart from the agent's side.
+# Submit with: azd ai agent optimize --config runs/run-a.yaml --debug
+# Inside the azd project the CLI replaces the target with the deployed agent and
+# the baseline with .agent_configs/baseline (instructions, tools, skills).
+display_name: anatomy-run-a
+optimization_model_configuration:
+  model: gpt-5.4
+optimization_configuration:
+  type: agent_optimization
+  goal: improve_quality
+  evaluation_configuration:
+    training_set:
+      type: target_completion
+      source:
+        type: dataset_reference
+        name: expense-train
+        version: "1"
+    validation_set:
+      type: target_completion
+      source:
+        type: dataset_reference
+        name: expense-validation
+        version: "1"
+    evaluators:
+      - name: builtin.task_adherence
+    evaluation_model:
+      model: gpt-5.4-mini
+    # Sequential agent runs keep the call order readable.
+    max_concurrent_agent_runs: 1
+  candidate_search_configuration:
+    max_candidates: 3
+  agent_optimization_space:
+    target_attributes:
+      - instructions
+      - tools
+      - skills

@@ -1,0 +1,95 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "get_expense_report",
+      "description": "経費申請の内容（申請者、申請日、明細）を取得する。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "report_id": {
+            "type": "string",
+            "description": "申請 ID（例: EXP-2026-0001）"
+          }
+        },
+        "required": [
+          "report_id"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_employee",
+      "description": "社員の情報（氏名、所属、役職）を取得する。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "employee_id": {
+            "type": "string",
+            "description": "社員番号"
+          }
+        },
+        "required": [
+          "employee_id"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_common_rules",
+      "description": "経費精算の共通ルールを取得する。\n(no parameters)",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_expense_policy",
+      "description": "経費区分ごとの規程を取得する。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "経費区分"
+          }
+        },
+        "required": [
+          "category"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_exchange_rate",
+      "description": "外貨の社内換算レートを取得する。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "currency": {
+            "type": "string",
+            "description": "通貨"
+          },
+          "date": {
+            "type": "string",
+            "description": "日付"
+          }
+        },
+        "required": [
+          "currency",
+          "date"
+        ]
+      }
+    }
+  }
+]

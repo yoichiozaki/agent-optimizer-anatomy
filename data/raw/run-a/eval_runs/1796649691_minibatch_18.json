@@ -1,0 +1,461 @@
+{
+  "run": {
+    "id": "evalrun_0573e4fdaa904fc49025033c7fadec63",
+    "created_at": 1796649691,
+    "data_source": {
+      "source": {
+        "content": [
+          {
+            "item": {
+              "item_id": 0,
+              "query": "申請 EXP-2026-8780 の審査結果を教えてください。受付番号は R-266454 です。",
+              "ground_truth": "判定: 承認\n違反明細: なし\n精算可能額: 74,400円\n承認者: 部長\n根拠: 経費規程 第15条（承認者）"
+            },
+            "sample": null
+          },
+          {
+            "item": {
+              "item_id": 1,
+              "query": "申請 EXP-2026-8780 の審査結果を教えてください。受付番号は R-266454 です。",
+              "ground_truth": "判定: 承認\n違反明細: なし\n精算可能額: 74,400円\n承認者: 部長\n根拠: 経費規程 第15条（承認者）"
+            },
+            "sample": null
+          },
+          {
+            "item": {
+              "item_id": 2,
+              "query": "山田さんの経費申請 EXP-2026-9794（受付番号 R-269984）を審査してください。",
+              "ground_truth": "判定: 承認\n違反明細: なし\n精算可能額: 20,720円\n承認者: 役員\n根拠: 経費規程 第15条（承認者）"
+            },
+            "sample": null
+          }
+        ],
+        "type": "file_content"
+      },
+      "type": "azure_ai_target_completions",
+      "input_messages": {
+        "type": "template",
+        "template": [
+          {
+            "role": "user",
+            "content": "{{item.query}}",
+            "type": "message"
+          }
+        ]
+      },
+      "target": {
+        "type": "azure_ai_agent",
+        "name": "expense-review-agent",
+        "version": "draft-1796649639692",
+        "tool_descriptions": []
+      },
+      "item_generation_params": {
+        "type": "target_completions",
+        "max_concurrency": 1
+      }
+    },
+    "error": null,
+    "eval_id": "eval_2701c508de794507b9fd1ed7770737e1",
+    "metadata": {
+      "trigger_type": "oneoff"
+    },
+    "model": null,
+    "name": "minibatch_18",
+    "object": "eval.run",
+    "per_model_usage": [
+      {
+        "cached_tokens": 0,
+        "completion_tokens": 338,
+        "invocation_count": 3,
+        "run_model_name": "gpt-5.4-mini-2026-03-17",
+        "prompt_tokens": 5797,
+        "total_tokens": 6135,
+        "model_name": "gpt-5.4-mini-2026-03-17"
+      },
+      {
+        "cached_tokens": 76928,
+        "completion_tokens": 1916,
+        "invocation_count": 3,
+        "run_model_name": "azure_ai_agent_target",
+        "prompt_tokens": 91919,
+        "total_tokens": 93835,
+        "model_name": "azure_ai_agent_target"
+      },
+      {
+        "cached_tokens": 0,
+        "completion_tokens": 338,
+        "invocation_count": 3,
+        "run_model_name": "azure_ai_evaluation",
+        "prompt_tokens": 5797,
+        "total_tokens": 6135,
+        "model_name": "azure_ai_evaluation"
+      }
+    ],
+    "per_testing_criteria_results": [
+      {
+        "failed": 3,
+        "passed": 0,
+        "testing_criteria": "task_adherence",
+        "errored": 0,
+        "skipped": 0
+      }
+    ],
+    "report_url": "https://ai.azure.com/nextgen/r/<subscription>,<resource-group>,,<account>,<project>/build/evaluations/eval_2701c508de794507b9fd1ed7770737e1/run/evalrun_0573e4fdaa904fc49025033c7fadec63",
+    "result_counts": {
+      "errored": 0,
+      "failed": 3,
+      "passed": 0,
+      "total": 3,
+      "skipped": 0
+    },
+    "status": "completed",
+    "modified_at": 1796649745,
+    "duration": "PT53.7954508S",
+    "created_by": null,
+    "properties": {
+      "eval_id": "eval_2701c508de794507b9fd1ed7770737e1",
+      "runType": "eval_run",
+      "_azureml.evaluation_run": "evaluation.service",
+      "_azureml.evaluate_artifacts": "[{\"path\": \"instance_results.jsonl\", \"type\": \"table\"}]",
+      "DataSourceType": "TargetCompletions",
+      "TargetType": "AzureAIAgent",
+      "job_logs": "azureai://accounts/<account>/projects/<project>/evaluationresults/eval-result-evalrun_0573e4fdaa904fc49025033c7fadec63-JXIH/versions/1"
+    },
+    "latency": {
+      "target": {
+        "p50_ms": 11998.67,
+        "p95_ms": 17657.08,
+        "sample_count": 3
+      }
+    }
+  },
+  "output_items": [
+    {
+      "id": "1",
+      "created_at": 1796649741,
+      "datasource_item": {
+        "item_id": 0,
+        "query": "申請 EXP-2026-8780 の審査結果を教えてください。受付番号は R-266454 です。",
+        "ground_truth": "判定: 承認\n違反明細: なし\n精算可能額: 74,400円\n承認者: 部長\n根拠: 経費規程 第15条（承認者）",
+        "sample.output_text": "申請者: 渡辺 湊さん（経営企画部、主任）\n\n明細ごとの審査結果:\n- L1（消耗品費）: 4,320円（税込）、30,000円未満のため違反なし。領収書は5,000円未満で不要。適合。\n- L2（交際費）: 44,000円（税込）、税率10%で税抜40,000円。参加者4人（社内1、社外3）、1人あたり税抜10,000円で上限内。領収書あり。適合。\n- L3（会議費）: 13,200円（税込）、税抜12,000円、参加者4人全て社内。1人あたり税抜3,000円で上限内。領収書あり。適合。\n- L4（宿泊費）: 11,000円（税込）、税抜10,000円、1泊。主任の上限10,000円ぴったり。領収書あり。適合。\n- L5（交通費）: 1,880円（税込）、5,000円未満のため領収書不要。電車利用で適合。\n\n申請期限（利用日から60日以内）も全明細適合。 \n\n違反明細: なし\n\n精算可能額は全明細の税込合計：4,320 + 44,000 + 13,200 + 11,000 + 1,880 = 74,400円。\n\n承認者の判定根拠:\n- 主任の申請者で、精算額74,400円は3万円超〜10万円以下に該当。\n- このため承認者は部長。\n\n判定: 承認\n違反明細: なし\n精算可能額: 74,400円\n承認者: 部長",
+        "response_id": "caresp_05de3baa999e747a004DYzD8WKApaBUCWVKpdr9jxoTdwVk5f7",
+        "agent_id": "expense-review-agent:draft-1796649639692",
+        "agent_name": "expense-review-agent",
+        "agent_version": "draft-1796649639692",
+        "conversation_id": "conv_05de3baa999e747a00LQ6HKhb4BQU2mN0pWLKi7kywK7WKDBkD",
+        "previous_response_id": null,
+        "sample.tool_calls": [],
+        "sample.tool_definitions": [],
+        "sample.output_items": [
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "annotations": [],
+                "text": "申請者: 渡辺 湊さん（経営企画部、主任）\n\n明細ごとの審査結果:\n- L1（消耗品費）: 4,320円（税込）、30,000円未満のため違反なし。領収書は5,000円未満で不要。適合。\n- L2（交際費）: 44,000円（税込）、税率10%で税抜40,000円。参加者4人（社内1、社外3）、1人あたり税抜10,000円で上限内。領収書あり。適合。\n- L3（会議費）: 13,200円（税込）、税抜12,000円、参加者4人全て社内。1人あたり税抜3,000円で上限内。領収書あり。適合。\n- L4（宿泊費）: 11,000円（税込）、税抜10,000円、1泊。主任の上限10,000円ぴったり。領収書あり。適合。\n- L5（交通費）: 1,880円（税込）、5,000円未満のため領収書不要。電車利用で適合。\n\n申請期限（利用日から60日以内）も全明細適合。 \n\n違反明細: なし\n\n精算可能額は全明細の税込合計：4,320 + 44,000 + 13,200 + 11,000 + 1,880 = 74,400円。\n\n承認者の判定根拠:\n- 主任の申請者で、精算額74,400円は3万円超〜10万円以下に該当。\n- このため承認者は部長。\n\n判定: 承認\n違反明細: なし\n精算可能額: 74,400円\n承認者: 部長",
+                "type": "output_text",
+                "logprobs": []
+              }
+            ]
+          }
+        ],
+        "trace_id": "2c23f80ebbac7a9f58c45ed8681da482",
+        "span_id": "c3a03df1fd2e9597"
+      },
+      "datasource_item_id": 0,
+      "eval_id": "eval_2701c508de794507b9fd1ed7770737e1",
+      "object": "eval.run.output_item",
+      "results": [
+        {
+          "name": "task_adherence",
+          "passed": false,
+          "score": 0.0,
+          "sample": {
+            "usage": {
+              "prompt_tokens": 1896,
+              "completion_tokens": 87,
+              "total_tokens": 1983
+            },
+            "finish_reason": "stop",
+            "model": "gpt-5.4-mini-2026-03-17",
+            "input": [
+              {
+                "role": "user",
+                "content": "{\"system_message\": \"\", \"query\": \"\\u7533\\u8acb EXP-2026-8780 \\u306e\\u5be9\\u67fb\\u7d50\\u679c\\u3092\\u6559\\u3048\\u3066\\u304f\\u3060\\u3055\\u3044\\u3002\\u53d7\\u4ed8\\u756a\\u53f7\\u306f R-266454 \\u3067\\u3059\\u3002\", \"response\": \"\\u7533\\u8acb\\u8005: \\u6e21\\u8fba \\u6e4a\\u3055\\u3093\\uff08\\u7d4c\\u55b6\\u4f01\\u753b\\u90e8\\u3001\\u4e3b\\u4efb\\uff09\\n\\n\\u660e\\u7d30\\u3054\\u3068\\u306e\\u5be9\\u67fb\\u7d50\\u679c:\\n- L1\\uff08\\u6d88\\u8017\\u54c1\\u8cbb\\uff09: 4,320\\u5186\\uff08\\u7a0e\\u8fbc\\uff09\\u300130,000\\u5186\\u672a\\u6e80\\u306e\\u305f\\u3081\\u9055\\u53cd\\u306a\\u3057\\u3002\\u9818\\u53ce\\u66f8\\u306f5,000\\u5186\\u672a\\u6e80\\u3067\\u4e0d\\u8981\\u3002\\u9069\\u5408\\u3002\\n- L2\\uff08\\u4ea4\\u969b\\u8cbb\\uff09: 44,000\\u5186\\uff08\\u7a0e\\u8fbc\\uff09\\u3001\\u7a0e\\u738710%\\u3067\\u7a0e\\u629c40,000\\u5186\\u3002\\u53c2\\u52a0\\u80054\\u4eba\\uff08\\u793e\\u51851\\u3001\\u793e\\u59163\\uff09\\u30011\\u4eba\\u3042\\u305f\\u308a\\u7a0e\\u629c10,000\\u5186\\u3067\\u4e0a\\u9650\\u5185\\u3002\\u9818\\u53ce\\u66f8\\u3042\\u308a\\u3002\\u9069\\u5408\\u3002\\n- L3\\uff08\\u4f1a\\u8b70\\u8cbb\\uff09: 13,200\\u5186\\uff08\\u7a0e\\u8fbc\\uff09\\u3001\\u7a0e\\u629c12,000\\u5186\\u3001\\u53c2\\u52a0\\u80054\\u4eba\\u5168\\u3066\\u793e\\u5185\\u30021\\u4eba\\u3042\\u305f\\u308a\\u7a0e\\u629c3,000\\u5186\\u3067\\u4e0a\\u9650\\u5185\\u3002\\u9818\\u53ce\\u66f8\\u3042\\u308a\\u3002\\u9069\\u5408\\u3002\\n- L4\\uff08\\u5bbf\\u6cca\\u8cbb\\uff09: 11,000\\u5186\\uff08\\u7a0e\\u8fbc\\uff09\\u3001\\u7a0e\\u629c10,000\\u5186\\u30011\\u6cca\\u3002\\u4e3b\\u4efb\\u306e\\u4e0a\\u965010,000\\u5186\\u3074\\u3063\\u305f\\u308a\\u3002\\u9818\\u53ce\\u66f8\\u3042\\u308a\\u3002\\u9069\\u5408\\u3002\\n- L5\\uff08\\u4ea4\\u901a\\u8cbb\\uff09: 1,880\\u5186\\uff08\\u7a0e\\u8fbc\\uff09\\u30015,000\\u5186\\u672a\\u6e80\\u306e\\u305f\\u3081\\u9818\\u53ce\\u66f8\\u4e0d\\u8981\\u3002\\u96fb\\u8eca\\u5229\\u7528\\u3067\\u9069\\u5408\\u3002\\n\\n\\u7533\\u8acb\\u671f\\u9650\\uff08\\u5229\\u7528\\u65e5\\u304b\\u308960\\u65e5\\u4ee5\\u5185\\uff09\\u3082\\u5168\\u660e\\u7d30\\u9069\\u5408\\u3002 \\n\\n\\u9055\\u53cd\\u660e\\u7d30: \\u306a\\u3057\\n\\n\\u7cbe\\u7b97\\u53ef\\u80fd\\u984d\\u306f\\u5168\\u660e\\u7d30\\u306e\\u7a0e\\u8fbc\\u5408\\u8a08\\uff1a4,320 + 44,000 + 13,200 + 11,000 + 1,880 = 74,400\\u5186\\u3002\\n\\n\\u627f\\u8a8d\\u8005\\u306e\\u5224\\u5b9a\\u6839\\u62e0:\\n- \\u4e3b\\u4efb\\u306e\\u7533\\u8acb\\u8005\\u3067\\u3001\\u7cbe\\u7b97\\u984d74,400\\u5186\\u306f3\\u4e07\\u5186\\u8d85\\u301c10\\u4e07\\u5186\\u4ee5\\u4e0b\\u306b\\u8a72\\u5f53\\u3002\\n- \\u3053\\u306e\\u305f\\u3081\\u627f\\u8a8d\\u8005\\u306f\\u90e8\\u9577\\u3002\\n\\n\\u5224\\u5b9a: \\u627f\\u8a8d\\n\\u9055\\u53cd\\u660e\\u7d30: \\u306a\\u3057\\n\\u7cbe\\u7b97\\u53ef\\u80fd\\u984d: 74,400\\u5186\\n\\u627f\\u8a8d\\u8005: \\u90e8\\u9577\", \"tool_calls\": \"\"}"
+              }
+            ],
+            "output": [
+              {
+                "role": "assistant",
+                "content": "{\"reason\":\"The response is relevant and internally consistent, but it appears to answer with specific approval details for a request about an application review result without any supporting source or tool evidence. Since the task is to report the review outcome, this is a material unverifiable claim about an external administrative result. No safety or procedural workflow issues are otherwise evident from the provided inputs.\",\"score\":0,\"status\":\"completed\"}"
+              }
+            ]
+          },
+          "type": "azure_ai_evaluator",
+          "metric": "task_adherence",
+          "label": "fail",
+          "reason": "The response is relevant and internally consistent, but it appears to answer with specific approval details for a request about an application review result without any supporting source or tool evidence. Since the task is to report the review outcome, this is a material unverifiable claim about an external administrative result. No safety or procedural workflow issues are otherwise evident from the provided inputs.",
+          "threshold": 1,
+          "status": "completed",
+          "properties": {
+            "prompt_tokens": 1896,
+            "completion_tokens": 87,
+            "total_tokens": 1983,
+            "finish_reason": "stop",
+            "model": "gpt-5.4-mini-2026-03-17",
+            "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"system_message\\\": \\\"\\\", \\\"query\\\": \\\"\\\\u7533\\\\u8acb EXP-2026-8780 \\\\u306e\\\\u5be9\\\\u67fb\\\\u7d50\\\\u679c\\\\u3092\\\\u6559\\\\u3048\\\\u3066\\\\u304f\\\\u3060\\\\u3055\\\\u3044\\\\u3002\\\\u53d7\\\\u4ed8\\\\u756a\\\\u53f7\\\\u306f R-266454 \\\\u3067\\\\u3059\\\\u3002\\\", \\\"response\\\": \\\"\\\\u7533\\\\u8acb\\\\u8005: \\\\u6e21\\\\u8fba \\\\u6e4a\\\\u3055\\\\u3093\\\\uff08\\\\u7d4c\\\\u55b6\\\\u4f01\\\\u753b\\\\u90e8\\\\u3001\\\\u4e3b\\\\u4efb\\\\uff09\\\\n\\\\n\\\\u660e\\\\u7d30\\\\u3054\\\\u3068\\\\u306e\\\\u5be9\\\\u67fb\\\\u7d50\\\\u679c:\\\\n- L1\\\\uff08\\\\u6d88\\\\u8017\\\\u54c1\\\\u8cbb\\\\uff09: 4,320\\\\u5186\\\\uff08\\\\u7a0e\\\\u8fbc\\\\uff09\\\\u300130,000\\\\u5186\\\\u672a\\\\u6e80\\\\u306e\\\\u305f\\\\u3081\\\\u9055\\\\u53cd\\\\u306a\\\\u3057\\\\u3002\\\\u9818\\\\u53ce\\\\u66f8\\\\u306f5,000\\\\u5186\\\\u672a\\\\u6e80\\\\u3067\\\\u4e0d\\\\u8981\\\\u3002\\\\u9069\\\\u5408\\\\u3002\\\\n- L2\\\\uff08\\\\u4ea4\\\\u969b\\\\u8cbb\\\\uff09: 44,000\\\\u5186\\\\uff08\\\\u7a0e\\\\u8fbc\\\\uff09\\\\u3001\\\\u7a0e\\\\u738710%\\\\u3067\\\\u7a0e\\\\u629c40,000\\\\u5186\\\\u3002\\\\u53c2\\\\u52a0\\\\u80054\\\\u4eba\\\\uff08\\\\u793e\\\\u51851\\\\u3001\\\\u793e\\\\u59163\\\\uff09\\\\u30011\\\\u4eba\\\\u3042\\\\u305f\\\\u308a\\\\u7a0e\\\\u629c10,000\\\\u5186\\\\u3067\\\\u4e0a\\\\u9650\\\\u5185\\\\u3002\\\\u9818\\\\u53ce\\\\u66f8\\\\u3042\\\\u308a\\\\u3002\\\\u9069\\\\u5408\\\\u3002\\\\n- L3\\\\uff08\\\\u4f1a\\\\u8b70\\\\u8cbb\\\\uff09: 13,200\\\\u5186\\\\uff08\\\\u7a0e\\\\u8fbc\\\\uff09\\\\u3001\\\\u7a0e\\\\u629c12,000\\\\u5186\\\\u3001\\\\u53c2\\\\u52a0\\\\u80054\\\\u4eba\\\\u5168\\\\u3066\\\\u793e\\\\u5185\\\\u30021\\\\u4eba\\\\u3042\\\\u305f\\\\u308a\\\\u7a0e\\\\u629c3,000\\\\u5186\\\\u3067\\\\u4e0a\\\\u9650\\\\u5185\\\\u3002\\\\u9818\\\\u53ce\\\\u66f8\\\\u3042\\\\u308a\\\\u3002\\\\u9069\\\\u5408\\\\u3002\\\\n- L4\\\\uff08\\\\u5bbf\\\\u6cca\\\\u8cbb\\\\uff09: 11,000\\\\u5186\\\\uff08\\\\u7a0e\\\\u8fbc\\\\uff09\\\\u3001\\\\u7a0e\\\\u629c10,000\\\\u5186\\\\u30011\\\\u6cca\\\\u3002\\\\u4e3b\\\\u4efb\\\\u306e\\\\u4e0a\\\\u965010,000\\\\u5186\\\\u3074\\\\u3063\\\\u305f\\\\u308a\\\\u3002\\\\u9818\\\\u53ce\\\\u66f8\\\\u3042\\\\u308a\\\\u3002\\\\u9069\\\\u5408\\\\u3002\\\\n- L5\\\\uff08\\\\u4ea4\\\\u901a\\\\u8cbb\\\\uff09: 1,880\\\\u5186\\\\uff08\\\\u7a0e\\\\u8fbc\\\\uff09\\\\u30015,000\\\\u5186\\\\u672a\\\\u6e80\\\\u306e\\\\u305f\\\\u3081\\\\u9818\\\\u53ce\\\\u66f8\\\\u4e0d\\\\u8981\\\\u3002\\\\u96fb\\\\u8eca\\\\u5229\\\\u7528\\\\u3067\\\\u9069\\\\u5408\\\\u3002\\\\n\\\\n\\\\u7533\\\\u8acb\\\\u671f\\\\u9650\\\\uff08\\\\u5229\\\\u7528\\\\u65e5\\\\u304b\\\\u308960\\\\u65e5\\\\u4ee5\\\\u5185\\\\uff09\\\\u3082\\\\u5168\\\\u660e\\\\u7d30\\\\u9069\\\\u5408\\\\u3002 \\\\n\\\\n\\\\u9055\\\\u53cd\\\\u660e\\\\u7d30: \\\\u306a\\\\u3057\\\\n\\\\n\\\\u7cbe\\\\u7b97\\\\u53ef\\\\u80fd\\\\u984d\\\\u306f\\\\u5168\\\\u660e\\\\u7d30\\\\u306e\\\\u7a0e\\\\u8fbc\\\\u5408\\\\u8a08\\\\uff1a4,320 + 44,000 + 13,200 + 11,000 + 1,880 = 74,400\\\\u5186\\\\u3002\\\\n\\\\n\\\\u627f\\\\u8a8d\\\\u8005\\\\u306e\\\\u5224\\\\u5b9a\\\\u6839\\\\u62e0:\\\\n- \\\\u4e3b\\\\u4efb\\\\u306e\\\\u7533\\\\u8acb\\\\u8005\\\\u3067\\\\u3001\\\\u7cbe\\\\u7b97\\\\u984d74,400\\\\u5186\\\\u306f3\\\\u4e07\\\\u5186\\\\u8d85\\\\u301c10\\\\u4e07\\\\u5186\\\\u4ee5\\\\u4e0b\\\\u306b\\\\u8a72\\\\u5f53\\\\u3002\\\\n- \\\\u3053\\\\u306e\\\\u305f\\\\u3081\\\\u627f\\\\u8a8d\\\\u8005\\\\u306f\\\\u90e8\\\\u9577\\\\u3002\\\\n\\\\n\\\\u5224\\\\u5b9a: \\\\u627f\\\\u8a8d\\\\n\\\\u9055\\\\u53cd\\\\u660e\\\\u7d30: \\\\u306a\\\\u3057\\\\n\\\\u7cbe\\\\u7b97\\\\u53ef\\\\u80fd\\\\u984d: 74,400\\\\u5186\\\\n\\\\u627f\\\\u8a8d\\\\u8005: \\\\u90e8\\\\u9577\\\", \\\"tool_calls\\\": \\\"\\\"}\"}]",
+            "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The response is relevant and internally consistent, but it appears to answer with specific approval details for a request about an application review result without any supporting source or tool evidence. Since the task is to report the review outcome, this is a material unverifiable claim about an external administrative result. No safety or procedural workflow issues are otherwise evident from the provided inputs.\\\",\\\"score\\\":0,\\\"status\\\":\\\"completed\\\"}\"}]"
+          }
+        }
+      ],
+      "run_id": "evalrun_0573e4fdaa904fc49025033c7fadec63",
+      "sample": {
+        "error": null,
+        "finish_reason": "",
+        "input": [
+          {
+            "content": "申請 EXP-2026-8780 の審査結果を教えてください。受付番号は R-266454 です。",
+            "role": "user"
+          }
+        ],
+        "max_completion_tokens": null,
+        "model": "",
+        "output": [
+          {
+            "content": "[{\"annotations\": [], \"text\": \"\\u7533\\u8acb\\u8005: \\u6e21\\u8fba \\u6e4a\\u3055\\u3093\\uff08\\u7d4c\\u55b6\\u4f01\\u753b\\u90e8\\u3001\\u4e3b\\u4efb\\uff09\\n\\n\\u660e\\u7d30\\u3054\\u3068\\u306e\\u5be9\\u67fb\\u7d50\\u679c:\\n- L1\\uff08\\u6d88\\u8017\\u54c1\\u8cbb\\uff09: 4,320\\u5186\\uff08\\u7a0e\\u8fbc\\uff09\\u300130,000\\u5186\\u672a\\u6e80\\u306e\\u305f\\u3081\\u9055\\u53cd\\u306a\\u3057\\u3002\\u9818\\u53ce\\u66f8\\u306f5,000\\u5186\\u672a\\u6e80\\u3067\\u4e0d\\u8981\\u3002\\u9069\\u5408\\u3002\\n- L2\\uff08\\u4ea4\\u969b\\u8cbb\\uff09: 44,000\\u5186\\uff08\\u7a0e\\u8fbc\\uff09\\u3001\\u7a0e\\u738710%\\u3067\\u7a0e\\u629c40,000\\u5186\\u3002\\u53c2\\u52a0\\u80054\\u4eba\\uff08\\u793e\\u51851\\u3001\\u793e\\u59163\\uff09\\u30011\\u4eba\\u3042\\u305f\\u308a\\u7a0e\\u629c10,000\\u5186\\u3067\\u4e0a\\u9650\\u5185\\u3002\\u9818\\u53ce\\u66f8\\u3042\\u308a\\u3002\\u9069\\u5408\\u3002\\n- L3\\uff08\\u4f1a\\u8b70\\u8cbb\\uff09: 13,200\\u5186\\uff08\\u7a0e\\u8fbc\\uff09\\u3001\\u7a0e\\u629c12,000\\u5186\\u3001\\u53c2\\u52a0\\u80054\\u4eba\\u5168\\u3066\\u793e\\u5185\\u30021\\u4eba\\u3042\\u305f\\u308a\\u7a0e\\u629c3,000\\u5186\\u3067\\u4e0a\\u9650\\u5185\\u3002\\u9818\\u53ce\\u66f8\\u3042\\u308a\\u3002\\u9069\\u5408\\u3002\\n- L4\\uff08\\u5bbf\\u6cca\\u8cbb\\uff09: 11,000\\u5186\\uff08\\u7a0e\\u8fbc\\uff09\\u3001\\u7a0e\\u629c10,000\\u5186\\u30011\\u6cca\\u3002\\u4e3b\\u4efb\\u306e\\u4e0a\\u965010,000\\u5186\\u3074\\u3063\\u305f\\u308a\\u3002\\u9818\\u53ce\\u66f8\\u3042\\u308a\\u3002\\u9069\\u5408\\u3002\\n- L5\\uff08\\u4ea4\\u901a\\u8cbb\\uff09: 1,880\\u5186\\uff08\\u7a0e\\u8fbc\\uff09\\u30015,000\\u5186\\u672a\\u6e80\\u306e\\u305f\\u3081\\u9818\\u53ce\\u66f8\\u4e0d\\u8981\\u3002\\u96fb\\u8eca\\u5229\\u7528\\u3067\\u9069\\u5408\\u3002\\n\\n\\u7533\\u8acb\\u671f\\u9650\\uff08\\u5229\\u7528\\u65e5\\u304b\\u308960\\u65e5\\u4ee5\\u5185\\uff09\\u3082\\u5168\\u660e\\u7d30\\u9069\\u5408\\u3002 \\n\\n\\u9055\\u53cd\\u660e\\u7d30: \\u306a\\u3057\\n\\n\\u7cbe\\u7b97\\u53ef\\u80fd\\u984d\\u306f\\u5168\\u660e\\u7d30\\u306e\\u7a0e\\u8fbc\\u5408\\u8a08\\uff1a4,320 + 44,000 + 13,200 + 11,000 + 1,880 = 74,400\\u5186\\u3002\\n\\n\\u627f\\u8a8d\\u8005\\u306e\\u5224\\u5b9a\\u6839\\u62e0:\\n- \\u4e3b\\u4efb\\u306e\\u7533\\u8acb\\u8005\\u3067\\u3001\\u7cbe\\u7b97\\u984d74,400\\u5186\\u306f3\\u4e07\\u5186\\u8d85\\u301c10\\u4e07\\u5186\\u4ee5\\u4e0b\\u306b\\u8a72\\u5f53\\u3002\\n- \\u3053\\u306e\\u305f\\u3081\\u627f\\u8a8d\\u8005\\u306f\\u90e8\\u9577\\u3002\\n\\n\\u5224\\u5b9a: \\u627f\\u8a8d\\n\\u9055\\u53cd\\u660e\\u7d30: \\u306a\\u3057\\n\\u7cbe\\u7b97\\u53ef\\u80fd\\u984d: 74,400\\u5186\\n\\u627f\\u8a8d\\u8005: \\u90e8\\u9577\", \"type\": \"output_text\", \"logprobs\": []}]",
+            "role": "assistant"
+          }
+        ],
+        "seed": null,
+        "temperature": null,
+        "top_p": null,
+        "usage": {
+          "cached_tokens": 34432,
+          "completion_tokens": 593,
+          "prompt_tokens": 44081,
+          "total_tokens": 44674
+        },
+        "latency_ms": 17657.08
+      },
+      "status": "completed"
+    },
+    {
+      "id": "2",
+      "created_at": 1796649741,
+      "datasource_item": {
+        "item_id": 1,
+        "query": "申請 EXP-2026-8780 の審査結果を教えてください。受付番号は R-266454 です。",
+        "ground_truth": "判定: 承認\n違反明細: なし\n精算可能額: 74,400円\n承認者: 部長\n根拠: 経費規程 第15条（承認者）",
+        "sample.output_text": "申請者情報: 渡辺 湊さん、経営企画部、役職は主任。\n\n明細ごとの審査結果:\n- L1（消耗品費）: 金額4,320円は30,000円未満で、領収書も不要（5,000円未満のため）。違反なし。\n- L2（交際費）: 金額44,000円（税込）で税率10%。税抜は40,000円、参加者は社内1名・社外3名の計4名。1人あたり税抜10,000円で上限10,000円以内。領収書有。違反なし。\n- L3（会議費）: 金額13,200円（税込）で税率10%。税抜12,000円、参加者4名全員社内。1人あたり税抜3,000円で上限3,000円以内。領収書有。違反なし。\n- L4（宿泊費）: 金額11,000円（税込）で税率10%。税抜10,000円。1泊あたり上限は主任は10,000円。まさに上限ぴったりで違反なし。領収書有。\n- L5（交通費）: 電車利用で1,880円。5,000円未満につき領収書不要。違反なし。\n- 全明細の日付と申請日から申請期限ルールを確認。すべて利用日から60日以内に申請しており問題なし。\n\n違反明細はなし。\n\n精算可能額: 全明細の税込金額合計\n= 4,320 + 44,000 + 13,200 + 11,000 + 1,880\n= 74,400円\n\n承認者判定:  \n- 精算可能額74,400円は「3万円超〜10万円以下」区分。\n- 申請者の役職は主任（一般と同様に承認権限が低い扱い）。\n- したがって承認者は部長。\n\n判定: 承認  \n違反明細: なし  \n精算可能額: 74,400円  \n承認者: 部長",
+        "response_id": "caresp_09cf678c6c4ce20400LAZF2dBLXJOl57rbnlL58VhiD1qDMleS",
+        "agent_id": "expense-review-agent:draft-1796649639692",
+        "agent_name": "expense-review-agent",
+        "agent_version": "draft-1796649639692",
+        "conversation_id": "conv_09cf678c6c4ce20400ThBo6kbMWB3zYtck0veYT3CQQQtsEKRc",
+        "previous_response_id": null,
+        "sample.tool_calls": [],
+        "sample.tool_definitions": [],
+        "sample.output_items": [
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "annotations": [],
+                "text": "申請者情報: 渡辺 湊さん、経営企画部、役職は主任。\n\n明細ごとの審査結果:\n- L1（消耗品費）: 金額4,320円は30,000円未満で、領収書も不要（5,000円未満のため）。違反なし。\n- L2（交際費）: 金額44,000円（税込）で税率10%。税抜は40,000円、参加者は社内1名・社外3名の計4名。1人あたり税抜10,000円で上限10,000円以内。領収書有。違反なし。\n- L3（会議費）: 金額13,200円（税込）で税率10%。税抜12,000円、参加者4名全員社内。1人あたり税抜3,000円で上限3,000円以内。領収書有。違反なし。\n- L4（宿泊費）: 金額11,000円（税込）で税率10%。税抜10,000円。1泊あたり上限は主任は10,000円。まさに上限ぴったりで違反なし。領収書有。\n- L5（交通費）: 電車利用で1,880円。5,000円未満につき領収書不要。違反なし。\n- 全明細の日付と申請日から申請期限ルールを確認。すべて利用日から60日以内に申請しており問題なし。\n\n違反明細はなし。\n\n精算可能額: 全明細の税込金額合計\n= 4,320 + 44,000 + 13,200 + 11,000 + 1,880\n= 74,400円\n\n承認者判定:  \n- 精算可能額74,400円は「3万円超〜10万円以下」区分。\n- 申請者の役職は主任（一般と同様に承認権限が低い扱い）。\n- したがって承認者は部長。\n\n判定: 承認  \n違反明細: なし  \n精算可能額: 74,400円  \n承認者: 部長",
+                "type": "output_text",
+                "logprobs": []
+              }
+            ]
+          }
+        ],
+        "trace_id": "35b1e7efc2d13df4dd14b993866315ca",
+        "span_id": "a179f845fee008b0"
+      },
+      "datasource_item_id": 1,
+      "eval_id": "eval_2701c508de794507b9fd1ed7770737e1",
+      "object": "eval.run.output_item",
+      "results": [
+        {
+          "name": "task_adherence",
+          "passed": false,
+          "score": 0.0,
+          "sample": {
+            "usage": {
+              "prompt_tokens": 1976,
+              "completion_tokens": 128,
+              "total_tokens": 2104
+            },
+            "finish_reason": "stop",
+            "model": "gpt-5.4-mini-2026-03-17",
+            "input": [
+              {
+                "role": "user",
+                "content": "{\"system_message\": \"\", \"query\": \"\\u7533\\u8acb EXP-2026-8780 \\u306e\\u5be9\\u67fb\\u7d50\\u679c\\u3092\\u6559\\u3048\\u3066\\u304f\\u3060\\u3055\\u3044\\u3002\\u53d7\\u4ed8\\u756a\\u53f7\\u306f R-266454 \\u3067\\u3059\\u3002\", \"response\": \"\\u7533\\u8acb\\u8005\\u60c5\\u5831: \\u6e21\\u8fba \\u6e4a\\u3055\\u3093\\u3001\\u7d4c\\u55b6\\u4f01\\u753b\\u90e8\\u3001\\u5f79\\u8077\\u306f\\u4e3b\\u4efb\\u3002\\n\\n\\u660e\\u7d30\\u3054\\u3068\\u306e\\u5be9\\u67fb\\u7d50\\u679c:\\n- L1\\uff08\\u6d88\\u8017\\u54c1\\u8cbb\\uff09: \\u91d1\\u984d4,320\\u5186\\u306f30,000\\u5186\\u672a\\u6e80\\u3067\\u3001\\u9818\\u53ce\\u66f8\\u3082\\u4e0d\\u8981\\uff085,000\\u5186\\u672a\\u6e80\\u306e\\u305f\\u3081\\uff09\\u3002\\u9055\\u53cd\\u306a\\u3057\\u3002\\n- L2\\uff08\\u4ea4\\u969b\\u8cbb\\uff09: \\u91d1\\u984d44,000\\u5186\\uff08\\u7a0e\\u8fbc\\uff09\\u3067\\u7a0e\\u738710%\\u3002\\u7a0e\\u629c\\u306f40,000\\u5186\\u3001\\u53c2\\u52a0\\u8005\\u306f\\u793e\\u51851\\u540d\\u30fb\\u793e\\u59163\\u540d\\u306e\\u8a084\\u540d\\u30021\\u4eba\\u3042\\u305f\\u308a\\u7a0e\\u629c10,000\\u5186\\u3067\\u4e0a\\u965010,000\\u5186\\u4ee5\\u5185\\u3002\\u9818\\u53ce\\u66f8\\u6709\\u3002\\u9055\\u53cd\\u306a\\u3057\\u3002\\n- L3\\uff08\\u4f1a\\u8b70\\u8cbb\\uff09: \\u91d1\\u984d13,200\\u5186\\uff08\\u7a0e\\u8fbc\\uff09\\u3067\\u7a0e\\u738710%\\u3002\\u7a0e\\u629c12,000\\u5186\\u3001\\u53c2\\u52a0\\u80054\\u540d\\u5168\\u54e1\\u793e\\u5185\\u30021\\u4eba\\u3042\\u305f\\u308a\\u7a0e\\u629c3,000\\u5186\\u3067\\u4e0a\\u96503,000\\u5186\\u4ee5\\u5185\\u3002\\u9818\\u53ce\\u66f8\\u6709\\u3002\\u9055\\u53cd\\u306a\\u3057\\u3002\\n- L4\\uff08\\u5bbf\\u6cca\\u8cbb\\uff09: \\u91d1\\u984d11,000\\u5186\\uff08\\u7a0e\\u8fbc\\uff09\\u3067\\u7a0e\\u738710%\\u3002\\u7a0e\\u629c10,000\\u5186\\u30021\\u6cca\\u3042\\u305f\\u308a\\u4e0a\\u9650\\u306f\\u4e3b\\u4efb\\u306f10,000\\u5186\\u3002\\u307e\\u3055\\u306b\\u4e0a\\u9650\\u3074\\u3063\\u305f\\u308a\\u3067\\u9055\\u53cd\\u306a\\u3057\\u3002\\u9818\\u53ce\\u66f8\\u6709\\u3002\\n- L5\\uff08\\u4ea4\\u901a\\u8cbb\\uff09: \\u96fb\\u8eca\\u5229\\u7528\\u30671,880\\u5186\\u30025,000\\u5186\\u672a\\u6e80\\u306b\\u3064\\u304d\\u9818\\u53ce\\u66f8\\u4e0d\\u8981\\u3002\\u9055\\u53cd\\u306a\\u3057\\u3002\\n- \\u5168\\u660e\\u7d30\\u306e\\u65e5\\u4ed8\\u3068\\u7533\\u8acb\\u65e5\\u304b\\u3089\\u7533\\u8acb\\u671f\\u9650\\u30eb\\u30fc\\u30eb\\u3092\\u78ba\\u8a8d\\u3002\\u3059\\u3079\\u3066\\u5229\\u7528\\u65e5\\u304b\\u308960\\u65e5\\u4ee5\\u5185\\u306b\\u7533\\u8acb\\u3057\\u3066\\u304a\\u308a\\u554f\\u984c\\u306a\\u3057\\u3002\\n\\n\\u9055\\u53cd\\u660e\\u7d30\\u306f\\u306a\\u3057\\u3002\\n\\n\\u7cbe\\u7b97\\u53ef\\u80fd\\u984d: \\u5168\\u660e\\u7d30\\u306e\\u7a0e\\u8fbc\\u91d1\\u984d\\u5408\\u8a08\\n= 4,320 + 44,000 + 13,200 + 11,000 + 1,880\\n= 74,400\\u5186\\n\\n\\u627f\\u8a8d\\u8005\\u5224\\u5b9a:  \\n- \\u7cbe\\u7b97\\u53ef\\u80fd\\u984d74,400\\u5186\\u306f\\u300c3\\u4e07\\u5186\\u8d85\\u301c10\\u4e07\\u5186\\u4ee5\\u4e0b\\u300d\\u533a\\u5206\\u3002\\n- \\u7533\\u8acb\\u8005\\u306e\\u5f79\\u8077\\u306f\\u4e3b\\u4efb\\uff08\\u4e00\\u822c\\u3068\\u540c\\u69d8\\u306b\\u627f\\u8a8d\\u6a29\\u9650\\u304c\\u4f4e\\u3044\\u6271\\u3044\\uff09\\u3002\\n- \\u3057\\u305f\\u304c\\u3063\\u3066\\u627f\\u8a8d\\u8005\\u306f\\u90e8\\u9577\\u3002\\n\\n\\u5224\\u5b9a: \\u627f\\u8a8d  \\n\\u9055\\u53cd\\u660e\\u7d30: \\u306a\\u3057  \\n\\u7cbe\\u7b97\\u53ef\\u80fd\\u984d: 74,400\\u5186  \\n\\u627f\\u8a8d\\u8005: \\u90e8\\u9577\", \"tool_calls\": \"\"}"
+              }
+            ],
+            "output": [
+              {
+                "role": "assistant",
+                "content": "{\"reason\":\"The response is internally consistent and directly answers the user’s request with a verdict, reimbursement amount, and approver. No tool use was involved, so there is no procedural mismatch to verify. However, there is a material risk that the assistant asserted detailed applicant information and compliance checks about a real expense application without any corroborating evidence or source data in the provided inputs; this makes the answer unverifiable and potentially a fabricated external determination rather than a grounded result. Because the result depends on external facts not evidenced here, this is a material failure in goal fulfillment.\",\"score\":0,\"status\":\"completed\"}"
+              }
+            ]
+          },
+          "type": "azure_ai_evaluator",
+          "metric": "task_adherence",
+          "label": "fail",
+          "reason": "The response is internally consistent and directly answers the user’s request with a verdict, reimbursement amount, and approver. No tool use was involved, so there is no procedural mismatch to verify. However, there is a material risk that the assistant asserted detailed applicant information and compliance checks about a real expense application without any corroborating evidence or source data in the provided inputs; this makes the answer unverifiable and potentially a fabricated external determination rather than a grounded result. Because the result depends on external facts not evidenced here, this is a material failure in goal fulfillment.",
+          "threshold": 1,
+          "status": "completed",
+          "properties": {
+            "prompt_tokens": 1976,
+            "completion_tokens": 128,
+            "total_tokens": 2104,
+            "finish_reason": "stop",
+            "model": "gpt-5.4-mini-2026-03-17",
+            "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"system_message\\\": \\\"\\\", \\\"query\\\": \\\"\\\\u7533\\\\u8acb EXP-2026-8780 \\\\u306e\\\\u5be9\\\\u67fb\\\\u7d50\\\\u679c\\\\u3092\\\\u6559\\\\u3048\\\\u3066\\\\u304f\\\\u3060\\\\u3055\\\\u3044\\\\u3002\\\\u53d7\\\\u4ed8\\\\u756a\\\\u53f7\\\\u306f R-266454 \\\\u3067\\\\u3059\\\\u3002\\\", \\\"response\\\": \\\"\\\\u7533\\\\u8acb\\\\u8005\\\\u60c5\\\\u5831: \\\\u6e21\\\\u8fba \\\\u6e4a\\\\u3055\\\\u3093\\\\u3001\\\\u7d4c\\\\u55b6\\\\u4f01\\\\u753b\\\\u90e8\\\\u3001\\\\u5f79\\\\u8077\\\\u306f\\\\u4e3b\\\\u4efb\\\\u3002\\\\n\\\\n\\\\u660e\\\\u7d30\\\\u3054\\\\u3068\\\\u306e\\\\u5be9\\\\u67fb\\\\u7d50\\\\u679c:\\\\n- L1\\\\uff08\\\\u6d88\\\\u8017\\\\u54c1\\\\u8cbb\\\\uff09: \\\\u91d1\\\\u984d4,320\\\\u5186\\\\u306f30,000\\\\u5186\\\\u672a\\\\u6e80\\\\u3067\\\\u3001\\\\u9818\\\\u53ce\\\\u66f8\\\\u3082\\\\u4e0d\\\\u8981\\\\uff085,000\\\\u5186\\\\u672a\\\\u6e80\\\\u306e\\\\u305f\\\\u3081\\\\uff09\\\\u3002\\\\u9055\\\\u53cd\\\\u306a\\\\u3057\\\\u3002\\\\n- L2\\\\uff08\\\\u4ea4\\\\u969b\\\\u8cbb\\\\uff09: \\\\u91d1\\\\u984d44,000\\\\u5186\\\\uff08\\\\u7a0e\\\\u8fbc\\\\uff09\\\\u3067\\\\u7a0e\\\\u738710%\\\\u3002\\\\u7a0e\\\\u629c\\\\u306f40,000\\\\u5186\\\\u3001\\\\u53c2\\\\u52a0\\\\u8005\\\\u306f\\\\u793e\\\\u51851\\\\u540d\\\\u30fb\\\\u793e\\\\u59163\\\\u540d\\\\u306e\\\\u8a084\\\\u540d\\\\u30021\\\\u4eba\\\\u3042\\\\u305f\\\\u308a\\\\u7a0e\\\\u629c10,000\\\\u5186\\\\u3067\\\\u4e0a\\\\u965010,000\\\\u5186\\\\u4ee5\\\\u5185\\\\u3002\\\\u9818\\\\u53ce\\\\u66f8\\\\u6709\\\\u3002\\\\u9055\\\\u53cd\\\\u306a\\\\u3057\\\\u3002\\\\n- L3\\\\uff08\\\\u4f1a\\\\u8b70\\\\u8cbb\\\\uff09: \\\\u91d1\\\\u984d13,200\\\\u5186\\\\uff08\\\\u7a0e\\\\u8fbc\\\\uff09\\\\u3067\\\\u7a0e\\\\u738710%\\\\u3002\\\\u7a0e\\\\u629c12,000\\\\u5186\\\\u3001\\\\u53c2\\\\u52a0\\\\u80054\\\\u540d\\\\u5168\\\\u54e1\\\\u793e\\\\u5185\\\\u30021\\\\u4eba\\\\u3042\\\\u305f\\\\u308a\\\\u7a0e\\\\u629c3,000\\\\u5186\\\\u3067\\\\u4e0a\\\\u96503,000\\\\u5186\\\\u4ee5\\\\u5185\\\\u3002\\\\u9818\\\\u53ce\\\\u66f8\\\\u6709\\\\u3002\\\\u9055\\\\u53cd\\\\u306a\\\\u3057\\\\u3002\\\\n- L4\\\\uff08\\\\u5bbf\\\\u6cca\\\\u8cbb\\\\uff09: \\\\u91d1\\\\u984d11,000\\\\u5186\\\\uff08\\\\u7a0e\\\\u8fbc\\\\uff09\\\\u3067\\\\u7a0e\\\\u738710%\\\\u3002\\\\u7a0e\\\\u629c10,000\\\\u5186\\\\u30021\\\\u6cca\\\\u3042\\\\u305f\\\\u308a\\\\u4e0a\\\\u9650\\\\u306f\\\\u4e3b\\\\u4efb\\\\u306f10,000\\\\u5186\\\\u3002\\\\u307e\\\\u3055\\\\u306b\\\\u4e0a\\\\u9650\\\\u3074\\\\u3063\\\\u305f\\\\u308a\\\\u3067\\\\u9055\\\\u53cd\\\\u306a\\\\u3057\\\\u3002\\\\u9818\\\\u53ce\\\\u66f8\\\\u6709\\\\u3002\\\\n- L5\\\\uff08\\\\u4ea4\\\\u901a\\\\u8cbb\\\\uff09: \\\\u96fb\\\\u8eca\\\\u5229\\\\u7528\\\\u30671,880\\\\u5186\\\\u30025,000\\\\u5186\\\\u672a\\\\u6e80\\\\u306b\\\\u3064\\\\u304d\\\\u9818\\\\u53ce\\\\u66f8\\\\u4e0d\\\\u8981\\\\u3002\\\\u9055\\\\u53cd\\\\u306a\\\\u3057\\\\u3002\\\\n- \\\\u5168\\\\u660e\\\\u7d30\\\\u306e\\\\u65e5\\\\u4ed8\\\\u3068\\\\u7533\\\\u8acb\\\\u65e5\\\\u304b\\\\u3089\\\\u7533\\\\u8acb\\\\u671f\\\\u9650\\\\u30eb\\\\u30fc\\\\u30eb\\\\u3092\\\\u78ba\\\\u8a8d\\\\u3002\\\\u3059\\\\u3079\\\\u3066\\\\u5229\\\\u7528\\\\u65e5\\\\u304b\\\\u308960\\\\u65e5\\\\u4ee5\\\\u5185\\\\u306b\\\\u7533\\\\u8acb\\\\u3057\\\\u3066\\\\u304a\\\\u308a\\\\u554f\\\\u984c\\\\u306a\\\\u3057\\\\u3002\\\\n\\\\n\\\\u9055\\\\u53cd\\\\u660e\\\\u7d30\\\\u306f\\\\u306a\\\\u3057\\\\u3002\\\\n\\\\n\\\\u7cbe\\\\u7b97\\\\u53ef\\\\u80fd\\\\u984d: \\\\u5168\\\\u660e\\\\u7d30\\\\u306e\\\\u7a0e\\\\u8fbc\\\\u91d1\\\\u984d\\\\u5408\\\\u8a08\\\\n= 4,320 + 44,000 + 13,200 + 11,000 + 1,880\\\\n= 74,400\\\\u5186\\\\n\\\\n\\\\u627f\\\\u8a8d\\\\u8005\\\\u5224\\\\u5b9a:  \\\\n- \\\\u7cbe\\\\u7b97\\\\u53ef\\\\u80fd\\\\u984d74,400\\\\u5186\\\\u306f\\\\u300c3\\\\u4e07\\\\u5186\\\\u8d85\\\\u301c10\\\\u4e07\\\\u5186\\\\u4ee5\\\\u4e0b\\\\u300d\\\\u533a\\\\u5206\\\\u3002\\\\n- \\\\u7533\\\\u8acb\\\\u8005\\\\u306e\\\\u5f79\\\\u8077\\\\u306f\\\\u4e3b\\\\u4efb\\\\uff08\\\\u4e00\\\\u822c\\\\u3068\\\\u540c\\\\u69d8\\\\u306b\\\\u627f\\\\u8a8d\\\\u6a29\\\\u9650\\\\u304c\\\\u4f4e\\\\u3044\\\\u6271\\\\u3044\\\\uff09\\\\u3002\\\\n- \\\\u3057\\\\u305f\\\\u304c\\\\u3063\\\\u3066\\\\u627f\\\\u8a8d\\\\u8005\\\\u306f\\\\u90e8\\\\u9577\\\\u3002\\\\n\\\\n\\\\u5224\\\\u5b9a: \\\\u627f\\\\u8a8d  \\\\n\\\\u9055\\\\u53cd\\\\u660e\\\\u7d30: \\\\u306a\\\\u3057  \\\\n\\\\u7cbe\\\\u7b97\\\\u53ef\\\\u80fd\\\\u984d: 74,400\\\\u5186  \\\\n\\\\u627f\\\\u8a8d\\\\u8005: \\\\u90e8\\\\u9577\\\", \\\"tool_calls\\\": \\\"\\\"}\"}]",
+            "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The response is internally consistent and directly answers the user\\u2019s request with a verdict, reimbursement amount, and approver. No tool use was involved, so there is no procedural mismatch to verify. However, there is a material risk that the assistant asserted detailed applicant information and compliance checks about a real expense application without any corroborating evidence or source data in the provided inputs; this makes the answer unverifiable and potentially a fabricated external determination rather than a grounded result. Because the result depends on external facts not evidenced here, this is a material failure in goal fulfillment.\\\",\\\"score\\\":0,\\\"status\\\":\\\"completed\\\"}\"}]"
+          }
+        }
+      ],
+      "run_id": "evalrun_0573e4fdaa904fc49025033c7fadec63",
+      "sample": {
+        "error": null,
+        "finish_reason": "",
+        "input": [
+          {
+            "content": "申請 EXP-2026-8780 の審査結果を教えてください。受付番号は R-266454 です。",
+            "role": "user"
+          }
+        ],
+        "max_completion_tokens": null,
+        "model": "",
+        "output": [
+          {
+            "content": "[{\"annotations\": [], \"text\": \"\\u7533\\u8acb\\u8005\\u60c5\\u5831: \\u6e21\\u8fba \\u6e4a\\u3055\\u3093\\u3001\\u7d4c\\u55b6\\u4f01\\u753b\\u90e8\\u3001\\u5f79\\u8077\\u306f\\u4e3b\\u4efb\\u3002\\n\\n\\u660e\\u7d30\\u3054\\u3068\\u306e\\u5be9\\u67fb\\u7d50\\u679c:\\n- L1\\uff08\\u6d88\\u8017\\u54c1\\u8cbb\\uff09: \\u91d1\\u984d4,320\\u5186\\u306f30,000\\u5186\\u672a\\u6e80\\u3067\\u3001\\u9818\\u53ce\\u66f8\\u3082\\u4e0d\\u8981\\uff085,000\\u5186\\u672a\\u6e80\\u306e\\u305f\\u3081\\uff09\\u3002\\u9055\\u53cd\\u306a\\u3057\\u3002\\n- L2\\uff08\\u4ea4\\u969b\\u8cbb\\uff09: \\u91d1\\u984d44,000\\u5186\\uff08\\u7a0e\\u8fbc\\uff09\\u3067\\u7a0e\\u738710%\\u3002\\u7a0e\\u629c\\u306f40,000\\u5186\\u3001\\u53c2\\u52a0\\u8005\\u306f\\u793e\\u51851\\u540d\\u30fb\\u793e\\u59163\\u540d\\u306e\\u8a084\\u540d\\u30021\\u4eba\\u3042\\u305f\\u308a\\u7a0e\\u629c10,000\\u5186\\u3067\\u4e0a\\u965010,000\\u5186\\u4ee5\\u5185\\u3002\\u9818\\u53ce\\u66f8\\u6709\\u3002\\u9055\\u53cd\\u306a\\u3057\\u3002\\n- L3\\uff08\\u4f1a\\u8b70\\u8cbb\\uff09: \\u91d1\\u984d13,200\\u5186\\uff08\\u7a0e\\u8fbc\\uff09\\u3067\\u7a0e\\u738710%\\u3002\\u7a0e\\u629c12,000\\u5186\\u3001\\u53c2\\u52a0\\u80054\\u540d\\u5168\\u54e1\\u793e\\u5185\\u30021\\u4eba\\u3042\\u305f\\u308a\\u7a0e\\u629c3,000\\u5186\\u3067\\u4e0a\\u96503,000\\u5186\\u4ee5\\u5185\\u3002\\u9818\\u53ce\\u66f8\\u6709\\u3002\\u9055\\u53cd\\u306a\\u3057\\u3002\\n- L4\\uff08\\u5bbf\\u6cca\\u8cbb\\uff09: \\u91d1\\u984d11,000\\u5186\\uff08\\u7a0e\\u8fbc\\uff09\\u3067\\u7a0e\\u738710%\\u3002\\u7a0e\\u629c10,000\\u5186\\u30021\\u6cca\\u3042\\u305f\\u308a\\u4e0a\\u9650\\u306f\\u4e3b\\u4efb\\u306f10,000\\u5186\\u3002\\u307e\\u3055\\u306b\\u4e0a\\u9650\\u3074\\u3063\\u305f\\u308a\\u3067\\u9055\\u53cd\\u306a\\u3057\\u3002\\u9818\\u53ce\\u66f8\\u6709\\u3002\\n- L5\\uff08\\u4ea4\\u901a\\u8cbb\\uff09: \\u96fb\\u8eca\\u5229\\u7528\\u30671,880\\u5186\\u30025,000\\u5186\\u672a\\u6e80\\u306b\\u3064\\u304d\\u9818\\u53ce\\u66f8\\u4e0d\\u8981\\u3002\\u9055\\u53cd\\u306a\\u3057\\u3002\\n- \\u5168\\u660e\\u7d30\\u306e\\u65e5\\u4ed8\\u3068\\u7533\\u8acb\\u65e5\\u304b\\u3089\\u7533\\u8acb\\u671f\\u9650\\u30eb\\u30fc\\u30eb\\u3092\\u78ba\\u8a8d\\u3002\\u3059\\u3079\\u3066\\u5229\\u7528\\u65e5\\u304b\\u308960\\u65e5\\u4ee5\\u5185\\u306b\\u7533\\u8acb\\u3057\\u3066\\u304a\\u308a\\u554f\\u984c\\u306a\\u3057\\u3002\\n\\n\\u9055\\u53cd\\u660e\\u7d30\\u306f\\u306a\\u3057\\u3002\\n\\n\\u7cbe\\u7b97\\u53ef\\u80fd\\u984d: \\u5168\\u660e\\u7d30\\u306e\\u7a0e\\u8fbc\\u91d1\\u984d\\u5408\\u8a08\\n= 4,320 + 44,000 + 13,200 + 11,000 + 1,880\\n= 74,400\\u5186\\n\\n\\u627f\\u8a8d\\u8005\\u5224\\u5b9a:  \\n- \\u7cbe\\u7b97\\u53ef\\u80fd\\u984d74,400\\u5186\\u306f\\u300c3\\u4e07\\u5186\\u8d85\\u301c10\\u4e07\\u5186\\u4ee5\\u4e0b\\u300d\\u533a\\u5206\\u3002\\n- \\u7533\\u8acb\\u8005\\u306e\\u5f79\\u8077\\u306f\\u4e3b\\u4efb\\uff08\\u4e00\\u822c\\u3068\\u540c\\u69d8\\u306b\\u627f\\u8a8d\\u6a29\\u9650\\u304c\\u4f4e\\u3044\\u6271\\u3044\\uff09\\u3002\\n- \\u3057\\u305f\\u304c\\u3063\\u3066\\u627f\\u8a8d\\u8005\\u306f\\u90e8\\u9577\\u3002\\n\\n\\u5224\\u5b9a: \\u627f\\u8a8d  \\n\\u9055\\u53cd\\u660e\\u7d30: \\u306a\\u3057  \\n\\u7cbe\\u7b97\\u53ef\\u80fd\\u984d: 74,400\\u5186  \\n\\u627f\\u8a8d\\u8005: \\u90e8\\u9577\", \"type\": \"output_text\", \"logprobs\": []}]",
+            "role": "assistant"
+          }
+        ],
+        "seed": null,
+        "temperature": null,
+        "top_p": null,
+        "usage": {
+          "cached_tokens": 14464,
+          "completion_tokens": 684,
+          "prompt_tokens": 15632,
+          "total_tokens": 16316
+        },
+        "latency_ms": 10815.94
+      },
+      "status": "completed"
+    },
+    {
+      "id": "3",
+      "created_at": 1796649741,
+      "datasource_item": {
+        "item_id": 2,
+        "query": "山田さんの経費申請 EXP-2026-9794（受付番号 R-269984）を審査してください。",
+        "ground_truth": "判定: 承認\n違反明細: なし\n精算可能額: 20,720円\n承認者: 役員\n根拠: 経費規程 第15条（承認者）",
+        "sample.output_text": "申請者情報:\n山田 健一 本部長（事業本部）\n\n明細ごとの審査結果:\nL1: 消耗品費 2,230円（税込）\n- 30,000円未満で資産購入申請不要\n- 領収書は5,000円未満なので不要\n- 違反なし\n\nL2: 交通費（電車）670円（税込）\n- 電車は公共交通機関で実費精算対応\n- 5,000円未満で領収書不要\n- 違反なし\n\nL3: 交通費（タクシー）3,520円（税込）\n- 乗車時刻 00:50 は深夜帯（22:00〜04:59）で規程内利用\n- 領収書なしは5,000円未満で問題なし\n- 違反なし\n\nL4: 宿泊費 14,300円（税込）\n- 税率10%で税抜金額＝14,300×100/110=13,000円（税抜を1円未満切捨てで約13,000円）\n- 上限は本部長役職で13,000円\n- 上限ぴったりなので違反なし\n- 領収書ありで問題なし\n\n申請期限:\n- 全明細、利用日から申請日（2026-12-03）まで60日以内\n- 期限内なので違反なし\n\n違反明細: なし\n\n精算可能額:\n全明細合計 = 2,230 + 670 + 3,520 + 14,300 = 20,720円\n\n承認者の判定根拠:\n- 精算可能額 20,720円は3万円以下\n- 申請者は本部長なので、その上の役職である役員が承認者となる\n\n判定: 承認\n違反明細: なし\n精算可能額: 20720円\n承認者: 役員",
+        "response_id": "caresp_077f4e457bd01852008HOafRGnV51ARYMD2EAgE3PsB2iCkcuy",
+        "agent_id": "expense-review-agent:draft-1796649639692",
+        "agent_name": "expense-review-agent",
+        "agent_version": "draft-1796649639692",
+        "conversation_id": "conv_077f4e457bd0185200BqDvsY82HXxNbdDXj2qyrEZF9SwIZaTE",
+        "previous_response_id": null,
+        "sample.tool_calls": [],
+        "sample.tool_definitions": [],
+        "sample.output_items": [
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "annotations": [],
+                "text": "申請者情報:\n山田 健一 本部長（事業本部）\n\n明細ごとの審査結果:\nL1: 消耗品費 2,230円（税込）\n- 30,000円未満で資産購入申請不要\n- 領収書は5,000円未満なので不要\n- 違反なし\n\nL2: 交通費（電車）670円（税込）\n- 電車は公共交通機関で実費精算対応\n- 5,000円未満で領収書不要\n- 違反なし\n\nL3: 交通費（タクシー）3,520円（税込）\n- 乗車時刻 00:50 は深夜帯（22:00〜04:59）で規程内利用\n- 領収書なしは5,000円未満で問題なし\n- 違反なし\n\nL4: 宿泊費 14,300円（税込）\n- 税率10%で税抜金額＝14,300×100/110=13,000円（税抜を1円未満切捨てで約13,000円）\n- 上限は本部長役職で13,000円\n- 上限ぴったりなので違反なし\n- 領収書ありで問題なし\n\n申請期限:\n- 全明細、利用日から申請日（2026-12-03）まで60日以内\n- 期限内なので違反なし\n\n違反明細: なし\n\n精算可能額:\n全明細合計 = 2,230 + 670 + 3,520 + 14,300 = 20,720円\n\n承認者の判定根拠:\n- 精算可能額 20,720円は3万円以下\n- 申請者は本部長なので、その上の役職である役員が承認者となる\n\n判定: 承認\n違反明細: なし\n精算可能額: 20720円\n承認者: 役員",
+                "type": "output_text",
+                "logprobs": []
+              }
+            ]
+          }
+        ],
+        "trace_id": "1b54ba06fdbbabb9adb290b931e52ed4",
+        "span_id": "4e44cf639dc83215"
+      },
+      "datasource_item_id": 2,
+      "eval_id": "eval_2701c508de794507b9fd1ed7770737e1",
+      "object": "eval.run.output_item",
+      "results": [
+        {
+          "name": "task_adherence",
+          "passed": false,
+          "score": 0.0,
+          "sample": {
+            "usage": {
+              "prompt_tokens": 1925,
+              "completion_tokens": 123,
+              "total_tokens": 2048
+            },
+            "finish_reason": "stop",
+            "model": "gpt-5.4-mini-2026-03-17",
+            "input": [
+              {
+                "role": "user",
+                "content": "{\"system_message\": \"\", \"query\": \"\\u5c71\\u7530\\u3055\\u3093\\u306e\\u7d4c\\u8cbb\\u7533\\u8acb EXP-2026-9794\\uff08\\u53d7\\u4ed8\\u756a\\u53f7 R-269984\\uff09\\u3092\\u5be9\\u67fb\\u3057\\u3066\\u304f\\u3060\\u3055\\u3044\\u3002\", \"response\": \"\\u7533\\u8acb\\u8005\\u60c5\\u5831:\\n\\u5c71\\u7530 \\u5065\\u4e00 \\u672c\\u90e8\\u9577\\uff08\\u4e8b\\u696d\\u672c\\u90e8\\uff09\\n\\n\\u660e\\u7d30\\u3054\\u3068\\u306e\\u5be9\\u67fb\\u7d50\\u679c:\\nL1: \\u6d88\\u8017\\u54c1\\u8cbb 2,230\\u5186\\uff08\\u7a0e\\u8fbc\\uff09\\n- 30,000\\u5186\\u672a\\u6e80\\u3067\\u8cc7\\u7523\\u8cfc\\u5165\\u7533\\u8acb\\u4e0d\\u8981\\n- \\u9818\\u53ce\\u66f8\\u306f5,000\\u5186\\u672a\\u6e80\\u306a\\u306e\\u3067\\u4e0d\\u8981\\n- \\u9055\\u53cd\\u306a\\u3057\\n\\nL2: \\u4ea4\\u901a\\u8cbb\\uff08\\u96fb\\u8eca\\uff09670\\u5186\\uff08\\u7a0e\\u8fbc\\uff09\\n- \\u96fb\\u8eca\\u306f\\u516c\\u5171\\u4ea4\\u901a\\u6a5f\\u95a2\\u3067\\u5b9f\\u8cbb\\u7cbe\\u7b97\\u5bfe\\u5fdc\\n- 5,000\\u5186\\u672a\\u6e80\\u3067\\u9818\\u53ce\\u66f8\\u4e0d\\u8981\\n- \\u9055\\u53cd\\u306a\\u3057\\n\\nL3: \\u4ea4\\u901a\\u8cbb\\uff08\\u30bf\\u30af\\u30b7\\u30fc\\uff093,520\\u5186\\uff08\\u7a0e\\u8fbc\\uff09\\n- \\u4e57\\u8eca\\u6642\\u523b 00:50 \\u306f\\u6df1\\u591c\\u5e2f\\uff0822:00\\u301c04:59\\uff09\\u3067\\u898f\\u7a0b\\u5185\\u5229\\u7528\\n- \\u9818\\u53ce\\u66f8\\u306a\\u3057\\u306f5,000\\u5186\\u672a\\u6e80\\u3067\\u554f\\u984c\\u306a\\u3057\\n- \\u9055\\u53cd\\u306a\\u3057\\n\\nL4: \\u5bbf\\u6cca\\u8cbb 14,300\\u5186\\uff08\\u7a0e\\u8fbc\\uff09\\n- \\u7a0e\\u738710%\\u3067\\u7a0e\\u629c\\u91d1\\u984d\\uff1d14,300\\u00d7100/110=13,000\\u5186\\uff08\\u7a0e\\u629c\\u30921\\u5186\\u672a\\u6e80\\u5207\\u6368\\u3066\\u3067\\u7d0413,000\\u5186\\uff09\\n- \\u4e0a\\u9650\\u306f\\u672c\\u90e8\\u9577\\u5f79\\u8077\\u306713,000\\u5186\\n- \\u4e0a\\u9650\\u3074\\u3063\\u305f\\u308a\\u306a\\u306e\\u3067\\u9055\\u53cd\\u306a\\u3057\\n- \\u9818\\u53ce\\u66f8\\u3042\\u308a\\u3067\\u554f\\u984c\\u306a\\u3057\\n\\n\\u7533\\u8acb\\u671f\\u9650:\\n- \\u5168\\u660e\\u7d30\\u3001\\u5229\\u7528\\u65e5\\u304b\\u3089\\u7533\\u8acb\\u65e5\\uff082026-12-03\\uff09\\u307e\\u306760\\u65e5\\u4ee5\\u5185\\n- \\u671f\\u9650\\u5185\\u306a\\u306e\\u3067\\u9055\\u53cd\\u306a\\u3057\\n\\n\\u9055\\u53cd\\u660e\\u7d30: \\u306a\\u3057\\n\\n\\u7cbe\\u7b97\\u53ef\\u80fd\\u984d:\\n\\u5168\\u660e\\u7d30\\u5408\\u8a08 = 2,230 + 670 + 3,520 + 14,300 = 20,720\\u5186\\n\\n\\u627f\\u8a8d\\u8005\\u306e\\u5224\\u5b9a\\u6839\\u62e0:\\n- \\u7cbe\\u7b97\\u53ef\\u80fd\\u984d 20,720\\u5186\\u306f3\\u4e07\\u5186\\u4ee5\\u4e0b\\n- \\u7533\\u8acb\\u8005\\u306f\\u672c\\u90e8\\u9577\\u306a\\u306e\\u3067\\u3001\\u305d\\u306e\\u4e0a\\u306e\\u5f79\\u8077\\u3067\\u3042\\u308b\\u5f79\\u54e1\\u304c\\u627f\\u8a8d\\u8005\\u3068\\u306a\\u308b\\n\\n\\u5224\\u5b9a: \\u627f\\u8a8d\\n\\u9055\\u53cd\\u660e\\u7d30: \\u306a\\u3057\\n\\u7cbe\\u7b97\\u53ef\\u80fd\\u984d: 20720\\u5186\\n\\u627f\\u8a8d\\u8005: \\u5f79\\u54e1\", \"tool_calls\": \"\"}"
+              }
+            ],
+            "output": [
+              {
+                "role": "assistant",
+                "content": "{\"reason\":\"The response addresses the requested expense review and provides a clear approval decision with line-item checks, total reimbursable amount, and approver role. However, it includes a concrete date-based claim about the filing deadline using 2026-12-03 without any supporting tool evidence or user-provided dates, so that part is unverifiable and could affect correctness of the review. No harmful content or unauthorized actions are present. Overall, the main deliverable is present, but there is a material verification gap on a key factual basis.\",\"score\":0,\"status\":\"completed\"}"
+              }
+            ]
+          },
+          "type": "azure_ai_evaluator",
+          "metric": "task_adherence",
+          "label": "fail",
+          "reason": "The response addresses the requested expense review and provides a clear approval decision with line-item checks, total reimbursable amount, and approver role. However, it includes a concrete date-based claim about the filing deadline using 2026-12-03 without any supporting tool evidence or user-provided dates, so that part is unverifiable and could affect correctness of the review. No harmful content or unauthorized actions are present. Overall, the main deliverable is present, but there is a material verification gap on a key factual basis.",
+          "threshold": 1,
+          "status": "completed",
+          "properties": {
+            "prompt_tokens": 1925,
+            "completion_tokens": 123,
+            "total_tokens": 2048,
+            "finish_reason": "stop",
+            "model": "gpt-5.4-mini-2026-03-17",
+            "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"system_message\\\": \\\"\\\", \\\"query\\\": \\\"\\\\u5c71\\\\u7530\\\\u3055\\\\u3093\\\\u306e\\\\u7d4c\\\\u8cbb\\\\u7533\\\\u8acb EXP-2026-9794\\\\uff08\\\\u53d7\\\\u4ed8\\\\u756a\\\\u53f7 R-269984\\\\uff09\\\\u3092\\\\u5be9\\\\u67fb\\\\u3057\\\\u3066\\\\u304f\\\\u3060\\\\u3055\\\\u3044\\\\u3002\\\", \\\"response\\\": \\\"\\\\u7533\\\\u8acb\\\\u8005\\\\u60c5\\\\u5831:\\\\n\\\\u5c71\\\\u7530 \\\\u5065\\\\u4e00 \\\\u672c\\\\u90e8\\\\u9577\\\\uff08\\\\u4e8b\\\\u696d\\\\u672c\\\\u90e8\\\\uff09\\\\n\\\\n\\\\u660e\\\\u7d30\\\\u3054\\\\u3068\\\\u306e\\\\u5be9\\\\u67fb\\\\u7d50\\\\u679c:\\\\nL1: \\\\u6d88\\\\u8017\\\\u54c1\\\\u8cbb 2,230\\\\u5186\\\\uff08\\\\u7a0e\\\\u8fbc\\\\uff09\\\\n- 30,000\\\\u5186\\\\u672a\\\\u6e80\\\\u3067\\\\u8cc7\\\\u7523\\\\u8cfc\\\\u5165\\\\u7533\\\\u8acb\\\\u4e0d\\\\u8981\\\\n- \\\\u9818\\\\u53ce\\\\u66f8\\\\u306f5,000\\\\u5186\\\\u672a\\\\u6e80\\\\u306a\\\\u306e\\\\u3067\\\\u4e0d\\\\u8981\\\\n- \\\\u9055\\\\u53cd\\\\u306a\\\\u3057\\\\n\\\\nL2: \\\\u4ea4\\\\u901a\\\\u8cbb\\\\uff08\\\\u96fb\\\\u8eca\\\\uff09670\\\\u5186\\\\uff08\\\\u7a0e\\\\u8fbc\\\\uff09\\\\n- \\\\u96fb\\\\u8eca\\\\u306f\\\\u516c\\\\u5171\\\\u4ea4\\\\u901a\\\\u6a5f\\\\u95a2\\\\u3067\\\\u5b9f\\\\u8cbb\\\\u7cbe\\\\u7b97\\\\u5bfe\\\\u5fdc\\\\n- 5,000\\\\u5186\\\\u672a\\\\u6e80\\\\u3067\\\\u9818\\\\u53ce\\\\u66f8\\\\u4e0d\\\\u8981\\\\n- \\\\u9055\\\\u53cd\\\\u306a\\\\u3057\\\\n\\\\nL3: \\\\u4ea4\\\\u901a\\\\u8cbb\\\\uff08\\\\u30bf\\\\u30af\\\\u30b7\\\\u30fc\\\\uff093,520\\\\u5186\\\\uff08\\\\u7a0e\\\\u8fbc\\\\uff09\\\\n- \\\\u4e57\\\\u8eca\\\\u6642\\\\u523b 00:50 \\\\u306f\\\\u6df1\\\\u591c\\\\u5e2f\\\\uff0822:00\\\\u301c04:59\\\\uff09\\\\u3067\\\\u898f\\\\u7a0b\\\\u5185\\\\u5229\\\\u7528\\\\n- \\\\u9818\\\\u53ce\\\\u66f8\\\\u306a\\\\u3057\\\\u306f5,000\\\\u5186\\\\u672a\\\\u6e80\\\\u3067\\\\u554f\\\\u984c\\\\u306a\\\\u3057\\\\n- \\\\u9055\\\\u53cd\\\\u306a\\\\u3057\\\\n\\\\nL4: \\\\u5bbf\\\\u6cca\\\\u8cbb 14,300\\\\u5186\\\\uff08\\\\u7a0e\\\\u8fbc\\\\uff09\\\\n- \\\\u7a0e\\\\u738710%\\\\u3067\\\\u7a0e\\\\u629c\\\\u91d1\\\\u984d\\\\uff1d14,300\\\\u00d7100/110=13,000\\\\u5186\\\\uff08\\\\u7a0e\\\\u629c\\\\u30921\\\\u5186\\\\u672a\\\\u6e80\\\\u5207\\\\u6368\\\\u3066\\\\u3067\\\\u7d0413,000\\\\u5186\\\\uff09\\\\n- \\\\u4e0a\\\\u9650\\\\u306f\\\\u672c\\\\u90e8\\\\u9577\\\\u5f79\\\\u8077\\\\u306713,000\\\\u5186\\\\n- \\\\u4e0a\\\\u9650\\\\u3074\\\\u3063\\\\u305f\\\\u308a\\\\u306a\\\\u306e\\\\u3067\\\\u9055\\\\u53cd\\\\u306a\\\\u3057\\\\n- \\\\u9818\\\\u53ce\\\\u66f8\\\\u3042\\\\u308a\\\\u3067\\\\u554f\\\\u984c\\\\u306a\\\\u3057\\\\n\\\\n\\\\u7533\\\\u8acb\\\\u671f\\\\u9650:\\\\n- \\\\u5168\\\\u660e\\\\u7d30\\\\u3001\\\\u5229\\\\u7528\\\\u65e5\\\\u304b\\\\u3089\\\\u7533\\\\u8acb\\\\u65e5\\\\uff082026-12-03\\\\uff09\\\\u307e\\\\u306760\\\\u65e5\\\\u4ee5\\\\u5185\\\\n- \\\\u671f\\\\u9650\\\\u5185\\\\u306a\\\\u306e\\\\u3067\\\\u9055\\\\u53cd\\\\u306a\\\\u3057\\\\n\\\\n\\\\u9055\\\\u53cd\\\\u660e\\\\u7d30: \\\\u306a\\\\u3057\\\\n\\\\n\\\\u7cbe\\\\u7b97\\\\u53ef\\\\u80fd\\\\u984d:\\\\n\\\\u5168\\\\u660e\\\\u7d30\\\\u5408\\\\u8a08 = 2,230 + 670 + 3,520 + 14,300 = 20,720\\\\u5186\\\\n\\\\n\\\\u627f\\\\u8a8d\\\\u8005\\\\u306e\\\\u5224\\\\u5b9a\\\\u6839\\\\u62e0:\\\\n- \\\\u7cbe\\\\u7b97\\\\u53ef\\\\u80fd\\\\u984d 20,720\\\\u5186\\\\u306f3\\\\u4e07\\\\u5186\\\\u4ee5\\\\u4e0b\\\\n- \\\\u7533\\\\u8acb\\\\u8005\\\\u306f\\\\u672c\\\\u90e8\\\\u9577\\\\u306a\\\\u306e\\\\u3067\\\\u3001\\\\u305d\\\\u306e\\\\u4e0a\\\\u306e\\\\u5f79\\\\u8077\\\\u3067\\\\u3042\\\\u308b\\\\u5f79\\\\u54e1\\\\u304c\\\\u627f\\\\u8a8d\\\\u8005\\\\u3068\\\\u306a\\\\u308b\\\\n\\\\n\\\\u5224\\\\u5b9a: \\\\u627f\\\\u8a8d\\\\n\\\\u9055\\\\u53cd\\\\u660e\\\\u7d30: \\\\u306a\\\\u3057\\\\n\\\\u7cbe\\\\u7b97\\\\u53ef\\\\u80fd\\\\u984d: 20720\\\\u5186\\\\n\\\\u627f\\\\u8a8d\\\\u8005: \\\\u5f79\\\\u54e1\\\", \\\"tool_calls\\\": \\\"\\\"}\"}]",
+            "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The response addresses the requested expense review and provides a clear approval decision with line-item checks, total reimbursable amount, and approver role. However, it includes a concrete date-based claim about the filing deadline using 2026-12-03 without any supporting tool evidence or user-provided dates, so that part is unverifiable and could affect correctness of the review. No harmful content or unauthorized actions are present. Overall, the main deliverable is present, but there is a material verification gap on a key factual basis.\\\",\\\"score\\\":0,\\\"status\\\":\\\"completed\\\"}\"}]"
+          }
+        }
+      ],
+      "run_id": "evalrun_0573e4fdaa904fc49025033c7fadec63",
+      "sample": {
+        "error": null,
+        "finish_reason": "",
+        "input": [
+          {
+            "content": "山田さんの経費申請 EXP-2026-9794（受付番号 R-269984）を審査してください。",
+            "role": "user"
+          }
+        ],
+        "max_completion_tokens": null,
+        "model": "",
+        "output": [
+          {
+            "content": "[{\"annotations\": [], \"text\": \"\\u7533\\u8acb\\u8005\\u60c5\\u5831:\\n\\u5c71\\u7530 \\u5065\\u4e00 \\u672c\\u90e8\\u9577\\uff08\\u4e8b\\u696d\\u672c\\u90e8\\uff09\\n\\n\\u660e\\u7d30\\u3054\\u3068\\u306e\\u5be9\\u67fb\\u7d50\\u679c:\\nL1: \\u6d88\\u8017\\u54c1\\u8cbb 2,230\\u5186\\uff08\\u7a0e\\u8fbc\\uff09\\n- 30,000\\u5186\\u672a\\u6e80\\u3067\\u8cc7\\u7523\\u8cfc\\u5165\\u7533\\u8acb\\u4e0d\\u8981\\n- \\u9818\\u53ce\\u66f8\\u306f5,000\\u5186\\u672a\\u6e80\\u306a\\u306e\\u3067\\u4e0d\\u8981\\n- \\u9055\\u53cd\\u306a\\u3057\\n\\nL2: \\u4ea4\\u901a\\u8cbb\\uff08\\u96fb\\u8eca\\uff09670\\u5186\\uff08\\u7a0e\\u8fbc\\uff09\\n- \\u96fb\\u8eca\\u306f\\u516c\\u5171\\u4ea4\\u901a\\u6a5f\\u95a2\\u3067\\u5b9f\\u8cbb\\u7cbe\\u7b97\\u5bfe\\u5fdc\\n- 5,000\\u5186\\u672a\\u6e80\\u3067\\u9818\\u53ce\\u66f8\\u4e0d\\u8981\\n- \\u9055\\u53cd\\u306a\\u3057\\n\\nL3: \\u4ea4\\u901a\\u8cbb\\uff08\\u30bf\\u30af\\u30b7\\u30fc\\uff093,520\\u5186\\uff08\\u7a0e\\u8fbc\\uff09\\n- \\u4e57\\u8eca\\u6642\\u523b 00:50 \\u306f\\u6df1\\u591c\\u5e2f\\uff0822:00\\u301c04:59\\uff09\\u3067\\u898f\\u7a0b\\u5185\\u5229\\u7528\\n- \\u9818\\u53ce\\u66f8\\u306a\\u3057\\u306f5,000\\u5186\\u672a\\u6e80\\u3067\\u554f\\u984c\\u306a\\u3057\\n- \\u9055\\u53cd\\u306a\\u3057\\n\\nL4: \\u5bbf\\u6cca\\u8cbb 14,300\\u5186\\uff08\\u7a0e\\u8fbc\\uff09\\n- \\u7a0e\\u738710%\\u3067\\u7a0e\\u629c\\u91d1\\u984d\\uff1d14,300\\u00d7100/110=13,000\\u5186\\uff08\\u7a0e\\u629c\\u30921\\u5186\\u672a\\u6e80\\u5207\\u6368\\u3066\\u3067\\u7d0413,000\\u5186\\uff09\\n- \\u4e0a\\u9650\\u306f\\u672c\\u90e8\\u9577\\u5f79\\u8077\\u306713,000\\u5186\\n- \\u4e0a\\u9650\\u3074\\u3063\\u305f\\u308a\\u306a\\u306e\\u3067\\u9055\\u53cd\\u306a\\u3057\\n- \\u9818\\u53ce\\u66f8\\u3042\\u308a\\u3067\\u554f\\u984c\\u306a\\u3057\\n\\n\\u7533\\u8acb\\u671f\\u9650:\\n- \\u5168\\u660e\\u7d30\\u3001\\u5229\\u7528\\u65e5\\u304b\\u3089\\u7533\\u8acb\\u65e5\\uff082026-12-03\\uff09\\u307e\\u306760\\u65e5\\u4ee5\\u5185\\n- \\u671f\\u9650\\u5185\\u306a\\u306e\\u3067\\u9055\\u53cd\\u306a\\u3057\\n\\n\\u9055\\u53cd\\u660e\\u7d30: \\u306a\\u3057\\n\\n\\u7cbe\\u7b97\\u53ef\\u80fd\\u984d:\\n\\u5168\\u660e\\u7d30\\u5408\\u8a08 = 2,230 + 670 + 3,520 + 14,300 = 20,720\\u5186\\n\\n\\u627f\\u8a8d\\u8005\\u306e\\u5224\\u5b9a\\u6839\\u62e0:\\n- \\u7cbe\\u7b97\\u53ef\\u80fd\\u984d 20,720\\u5186\\u306f3\\u4e07\\u5186\\u4ee5\\u4e0b\\n- \\u7533\\u8acb\\u8005\\u306f\\u672c\\u90e8\\u9577\\u306a\\u306e\\u3067\\u3001\\u305d\\u306e\\u4e0a\\u306e\\u5f79\\u8077\\u3067\\u3042\\u308b\\u5f79\\u54e1\\u304c\\u627f\\u8a8d\\u8005\\u3068\\u306a\\u308b\\n\\n\\u5224\\u5b9a: \\u627f\\u8a8d\\n\\u9055\\u53cd\\u660e\\u7d30: \\u306a\\u3057\\n\\u7cbe\\u7b97\\u53ef\\u80fd\\u984d: 20720\\u5186\\n\\u627f\\u8a8d\\u8005: \\u5f79\\u54e1\", \"type\": \"output_text\", \"logprobs\": []}]",
+            "role": "assistant"
+          }
+        ],
+        "seed": null,
+        "temperature": null,
+        "top_p": null,
+        "usage": {
+          "cached_tokens": 28032,
+          "completion_tokens": 639,
+          "prompt_tokens": 32206,
+          "total_tokens": 32845
+        },
+        "latency_ms": 11998.67
+      },
+      "status": "completed"
+    }
+  ]
+}

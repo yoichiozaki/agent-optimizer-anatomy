@@ -1,0 +1,52 @@
+{
+  "attempt-0000": {
+    "candidate_id": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0000_mini_013103c97b9c58e65f6aebe0dca39b2a982eaad57e0d79d378cc604e6d7db8d5",
+    "agent_version": "draft-1796647203413",
+    "config_fp": "37d3b99e333f"
+  },
+  "attempt-0001": {
+    "candidate_id": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0001_mini_10608d4ba00bc68435c2af834dc32d3d74442bc738e31d98c89cec7beca7b5c9",
+    "agent_version": "draft-1796647575239",
+    "config_fp": "e788083adb7a"
+  },
+  "attempt-0003": {
+    "candidate_id": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0003_mini_bcd936c2dbc9fb1460e9d74a2c417416101ff97004ead86decff8f53bfd35280",
+    "agent_version": "draft-1796647777468",
+    "config_fp": "41846af7b10a"
+  },
+  "attempt-0005": {
+    "candidate_id": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0005_mini_4a4a5da9540cb6260c1ec017f125e81216e6145e223a107b7483463d85700911",
+    "agent_version": "draft-1796647996024",
+    "config_fp": "8ece845b6f58"
+  },
+  "attempt-0007": {
+    "candidate_id": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0007_mini_1935f9a4230d63db6b3a3fa32eb3e0e75b9ac1b76736ff1d22c351af8306ef0d",
+    "agent_version": "draft-1796648210633",
+    "config_fp": "d3d3b837bef2"
+  },
+  "attempt-0009": {
+    "candidate_id": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0009_mini_f900d14fd7e332b8bde2777f8fe84cbdaf0603368b72d23121bbabff73538546",
+    "agent_version": "draft-1796648624473",
+    "config_fp": "57623da99a1b"
+  },
+  "attempt-0011": {
+    "candidate_id": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0011_mini_cd977eac75d6bfcd66e64b27f351d2a500d26a08937ab5a48eaa4054bd89131e",
+    "agent_version": "draft-1796648848960",
+    "config_fp": "349d689b4074"
+  },
+  "attempt-0013": {
+    "candidate_id": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0013_mini_93ea3a52ac39b12b4560cea910a0f6d016d38230716deafc35259126c6f8fbcc",
+    "agent_version": "draft-1796649061898",
+    "config_fp": "341c9a4a5f2b"
+  },
+  "attempt-0015": {
+    "candidate_id": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0015_mini_29805c9b662ddf94c08267312d03ee27f54a6b92b2fcd6e09e773e06b214b9b7",
+    "agent_version": "draft-1796649266043",
+    "config_fp": "adc69428790d"
+  },
+  "attempt-0017": {
+    "candidate_id": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0017_mini_f4785a94127caa5cc3fa6fa5cf5a99a48d170c04d3575de40c3292a816729f21",
+    "agent_version": "draft-1796649639692",
+    "config_fp": "181b160b19d8"
+  }
+}

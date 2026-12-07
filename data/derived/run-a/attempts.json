@@ -1,0 +1,384 @@
+[
+  {
+    "agent_version": "draft-1796647203413",
+    "candidate_id": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0000_mini_013103c97b9c58e65f6aebe0dca39b2a982eaad57e0d79d378cc604e6d7db8d5",
+    "config_fp": "37d3b99e333f",
+    "first_seen": "2026-12-07T12:40:59.593+00:00",
+    "is_baseline": true,
+    "changes": {},
+    "screening": {},
+    "markers": {}
+  },
+  {
+    "agent_version": "draft-1796647575239",
+    "candidate_id": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0001_mini_10608d4ba00bc68435c2af834dc32d3d74442bc738e31d98c89cec7beca7b5c9",
+    "config_fp": "e788083adb7a",
+    "first_seen": "2026-12-07T12:47:06.310+00:00",
+    "is_baseline": false,
+    "changes": {
+      "instructions": {
+        "chars_before": 262,
+        "chars_after": 2483
+      }
+    },
+    "screening": {
+      "rows": [
+        "train-15",
+        "train-01",
+        "train-24"
+      ],
+      "exact": 0.0,
+      "parent_config_fp": "37d3b99e333f",
+      "parent_exact": 0.333,
+      "later_batches": []
+    },
+    "markers": {
+      "instructions": {
+        "query": [
+          "R-262828"
+        ]
+      }
+    }
+  },
+  {
+    "agent_version": "draft-1796647777468",
+    "candidate_id": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0003_mini_bcd936c2dbc9fb1460e9d74a2c417416101ff97004ead86decff8f53bfd35280",
+    "config_fp": "41846af7b10a",
+    "first_seen": "2026-12-07T12:50:37.693+00:00",
+    "is_baseline": false,
+    "changes": {
+      "skills": {
+        "foreign-currency": [
+          "body"
+        ]
+      }
+    },
+    "screening": {
+      "rows": [
+        "train-19",
+        "train-07",
+        "train-06"
+      ],
+      "exact": 0.333,
+      "parent_config_fp": "37d3b99e333f",
+      "parent_exact": 0.333,
+      "later_batches": []
+    },
+    "markers": {
+      "skills": {
+        "query": [
+          "R-262459"
+        ]
+      }
+    }
+  },
+  {
+    "agent_version": "draft-1796647996024",
+    "candidate_id": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0005_mini_4a4a5da9540cb6260c1ec017f125e81216e6145e223a107b7483463d85700911",
+    "config_fp": "8ece845b6f58",
+    "first_seen": "2026-12-07T12:54:16.564+00:00",
+    "is_baseline": false,
+    "changes": {
+      "skills": {
+        "per-person-check": [
+          "body"
+        ]
+      }
+    },
+    "screening": {
+      "rows": [
+        "train-08",
+        "train-11",
+        "train-23"
+      ],
+      "exact": 0.333,
+      "parent_config_fp": "37d3b99e333f",
+      "parent_exact": 0.667,
+      "later_batches": []
+    },
+    "markers": {
+      "skills": {
+        "query": [
+          "R-262107",
+          "R-267862"
+        ]
+      }
+    }
+  },
+  {
+    "agent_version": "draft-1796648210633",
+    "candidate_id": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0007_mini_1935f9a4230d63db6b3a3fa32eb3e0e75b9ac1b76736ff1d22c351af8306ef0d",
+    "config_fp": "d3d3b837bef2",
+    "first_seen": "2026-12-07T12:57:50.235+00:00",
+    "is_baseline": false,
+    "changes": {
+      "tools": {
+        "get_common_rules": [
+          "description"
+        ],
+        "get_employee": [
+          "description",
+          "parameter_descriptions"
+        ],
+        "get_exchange_rate": [
+          "description",
+          "parameter_descriptions"
+        ],
+        "get_expense_policy": [
+          "description",
+          "parameter_descriptions"
+        ],
+        "get_expense_report": [
+          "description",
+          "parameter_descriptions"
+        ]
+      }
+    },
+    "screening": {
+      "rows": [
+        "train-21",
+        "train-05",
+        "train-03"
+      ],
+      "exact": 0.333,
+      "parent_config_fp": "37d3b99e333f",
+      "parent_exact": 0.0,
+      "later_batches": [
+        {
+          "size": 10,
+          "splits": {
+            "validation": 10
+          },
+          "exact": 0.3
+        }
+      ]
+    },
+    "markers": {
+      "tools": {
+        "query": [
+          "R-262908"
+        ]
+      }
+    }
+  },
+  {
+    "agent_version": "draft-1796648624473",
+    "candidate_id": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0009_mini_f900d14fd7e332b8bde2777f8fe84cbdaf0603368b72d23121bbabff73538546",
+    "config_fp": "57623da99a1b",
+    "first_seen": "2026-12-07T13:04:45.080+00:00",
+    "is_baseline": false,
+    "changes": {
+      "instructions": {
+        "chars_before": 262,
+        "chars_after": 3287
+      }
+    },
+    "screening": {
+      "rows": [
+        "train-22",
+        "train-04",
+        "train-18"
+      ],
+      "exact": 0.0,
+      "parent_config_fp": "37d3b99e333f",
+      "parent_exact": 1.0,
+      "later_batches": []
+    },
+    "markers": {
+      "instructions": {
+        "query": [
+          "R-262427"
+        ]
+      }
+    }
+  },
+  {
+    "agent_version": "draft-1796648848960",
+    "candidate_id": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0011_mini_cd977eac75d6bfcd66e64b27f351d2a500d26a08937ab5a48eaa4054bd89131e",
+    "config_fp": "349d689b4074",
+    "first_seen": "2026-12-07T13:08:31.508+00:00",
+    "is_baseline": false,
+    "changes": {
+      "skills": {
+        "foreign-currency": [
+          "body"
+        ]
+      }
+    },
+    "screening": {
+      "rows": [
+        "train-12",
+        "train-20",
+        "train-10"
+      ],
+      "exact": 0.333,
+      "parent_config_fp": "37d3b99e333f",
+      "parent_exact": 1.0,
+      "later_batches": []
+    },
+    "markers": {}
+  },
+  {
+    "agent_version": "draft-1796649061898",
+    "candidate_id": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0013_mini_93ea3a52ac39b12b4560cea910a0f6d016d38230716deafc35259126c6f8fbcc",
+    "config_fp": "341c9a4a5f2b",
+    "first_seen": "2026-12-07T13:12:02.373+00:00",
+    "is_baseline": false,
+    "changes": {
+      "skills": {
+        "per-person-check": [
+          "body"
+        ]
+      }
+    },
+    "screening": {
+      "rows": [
+        "train-13",
+        "train-16",
+        "train-17"
+      ],
+      "exact": 0.333,
+      "parent_config_fp": "37d3b99e333f",
+      "parent_exact": 1.0,
+      "later_batches": []
+    },
+    "markers": {
+      "skills": {
+        "query": [
+          "R-265331",
+          "R-267646",
+          "R-269170"
+        ]
+      }
+    }
+  },
+  {
+    "agent_version": "draft-1796649266043",
+    "candidate_id": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0015_mini_29805c9b662ddf94c08267312d03ee27f54a6b92b2fcd6e09e773e06b214b9b7",
+    "config_fp": "adc69428790d",
+    "first_seen": "2026-12-07T13:15:26.464+00:00",
+    "is_baseline": false,
+    "changes": {
+      "tools": {
+        "get_common_rules": [
+          "description"
+        ],
+        "get_employee": [
+          "description",
+          "parameter_descriptions"
+        ],
+        "get_exchange_rate": [
+          "description",
+          "parameter_descriptions"
+        ],
+        "get_expense_policy": [
+          "description",
+          "parameter_descriptions"
+        ],
+        "get_expense_report": [
+          "description",
+          "parameter_descriptions"
+        ]
+      }
+    },
+    "screening": {
+      "rows": [
+        "train-09",
+        "train-02",
+        "train-14"
+      ],
+      "exact": 0.333,
+      "parent_config_fp": "37d3b99e333f",
+      "parent_exact": 0.333,
+      "later_batches": [
+        {
+          "size": 10,
+          "splits": {
+            "validation": 10
+          },
+          "exact": 0.5
+        },
+        {
+          "size": 3,
+          "splits": {
+            "train": 3
+          },
+          "exact": 0.667
+        }
+      ]
+    },
+    "markers": {
+      "tools": {
+        "query": [
+          "R-266213"
+        ]
+      }
+    }
+  },
+  {
+    "agent_version": "draft-1796649639692",
+    "candidate_id": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0017_mini_f4785a94127caa5cc3fa6fa5cf5a99a48d170c04d3575de40c3292a816729f21",
+    "config_fp": "181b160b19d8",
+    "first_seen": "2026-12-07T13:21:39.606+00:00",
+    "is_baseline": false,
+    "changes": {
+      "instructions": {
+        "chars_before": 262,
+        "chars_after": 3373
+      },
+      "tools": {
+        "get_common_rules": [
+          "description"
+        ],
+        "get_employee": [
+          "description",
+          "parameter_descriptions"
+        ],
+        "get_exchange_rate": [
+          "description",
+          "parameter_descriptions"
+        ],
+        "get_expense_policy": [
+          "description",
+          "parameter_descriptions"
+        ],
+        "get_expense_report": [
+          "description",
+          "parameter_descriptions"
+        ]
+      }
+    },
+    "screening": {
+      "rows": [
+        "train-25",
+        "train-25",
+        "train-14"
+      ],
+      "exact": 1.0,
+      "parent_config_fp": "adc69428790d",
+      "parent_exact": 0.667,
+      "later_batches": [
+        {
+          "size": 12,
+          "splits": {
+            "validation": 12
+          },
+          "exact": 0.583
+        }
+      ]
+    },
+    "markers": {
+      "instructions": {
+        "query": [
+          "R-266454",
+          "R-269984"
+        ]
+      },
+      "tools": {
+        "query": [
+          "R-266213"
+        ]
+      }
+    }
+  }
+]

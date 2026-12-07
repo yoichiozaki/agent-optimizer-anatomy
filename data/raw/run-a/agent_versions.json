@@ -1,0 +1,800 @@
+[
+  {
+    "metadata": {
+      "enableVnextExperience": "true"
+    },
+    "object": "agent.version",
+    "id": "expense-review-agent:draft-1796649639692",
+    "name": "expense-review-agent",
+    "version": "draft-1796649639692",
+    "description": "eval candidate hash=f4785a94127c",
+    "created_at": 1796649639,
+    "definition": {
+      "kind": "hosted",
+      "container_protocol_versions": [],
+      "cpu": "0.5",
+      "memory": "1Gi",
+      "environment_variables": {
+        "AZURE_AI_MODEL_DEPLOYMENT_NAME": "gpt-4.1-mini",
+        "OBS_APPLICATIONINSIGHTS_CONNECTION_STRING": "<redacted>",
+        "OBS_RUN_TAG": "run-a",
+        "OBS_STDOUT": "summary",
+        "OPTIMIZATION_LOCAL_DIR": ".agent_configs",
+        "PYTHONNOUSERSITE": "1",
+        "OPTIMIZATION_CANDIDATE_ID": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0017_mini_f4785a94127caa5cc3fa6fa5cf5a99a48d170c04d3575de40c3292a816729f21",
+        "OPTIMIZATION_RESOLVE_ENDPOINT": "https://<account>.services.ai.azure.com/api/projects/<project>/agent_optimization_jobs/opt_30b3d65b2c664d3b852f5d22ce02e985"
+      },
+      "protocol_versions": [
+        {
+          "protocol": "responses",
+          "version": "2.0.0"
+        }
+      ],
+      "code_configuration": {
+        "runtime": "python_3_13",
+        "entry_point": [
+          "python",
+          "main.py"
+        ],
+        "dependency_resolution": "remote_build",
+        "content_hash": "b86537096b4c1c0f7fe3c1f52315eb4c4c818ceb105f43948f8756e74f6ab4d3"
+      },
+      "session_configuration": {
+        "idle_timeout_seconds": 120
+      }
+    },
+    "draft": true,
+    "status": "active",
+    "instance_identity": {
+      "principal_id": "<agent-identity>",
+      "client_id": "<agent-identity>",
+      "status": "active"
+    },
+    "blueprint": {
+      "principal_id": "<blueprint-principal>",
+      "client_id": "<blueprint-client>",
+      "status": "active"
+    },
+    "blueprint_reference": {
+      "type": "ManagedAgentIdentityBlueprint",
+      "blueprint_id": "expense-review-agent-d69d3"
+    },
+    "agent_guid": "<agent-guid>"
+  },
+  {
+    "metadata": {
+      "enableVnextExperience": "true"
+    },
+    "object": "agent.version",
+    "id": "expense-review-agent:draft-1796649266043",
+    "name": "expense-review-agent",
+    "version": "draft-1796649266043",
+    "description": "eval candidate hash=29805c9b662d",
+    "created_at": 1796649266,
+    "definition": {
+      "kind": "hosted",
+      "container_protocol_versions": [],
+      "cpu": "0.5",
+      "memory": "1Gi",
+      "environment_variables": {
+        "AZURE_AI_MODEL_DEPLOYMENT_NAME": "gpt-4.1-mini",
+        "OBS_APPLICATIONINSIGHTS_CONNECTION_STRING": "<redacted>",
+        "OBS_RUN_TAG": "run-a",
+        "OBS_STDOUT": "summary",
+        "OPTIMIZATION_LOCAL_DIR": ".agent_configs",
+        "PYTHONNOUSERSITE": "1",
+        "OPTIMIZATION_CANDIDATE_ID": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0015_mini_29805c9b662ddf94c08267312d03ee27f54a6b92b2fcd6e09e773e06b214b9b7",
+        "OPTIMIZATION_RESOLVE_ENDPOINT": "https://<account>.services.ai.azure.com/api/projects/<project>/agent_optimization_jobs/opt_30b3d65b2c664d3b852f5d22ce02e985"
+      },
+      "protocol_versions": [
+        {
+          "protocol": "responses",
+          "version": "2.0.0"
+        }
+      ],
+      "code_configuration": {
+        "runtime": "python_3_13",
+        "entry_point": [
+          "python",
+          "main.py"
+        ],
+        "dependency_resolution": "remote_build",
+        "content_hash": "b86537096b4c1c0f7fe3c1f52315eb4c4c818ceb105f43948f8756e74f6ab4d3"
+      },
+      "session_configuration": {
+        "idle_timeout_seconds": 120
+      }
+    },
+    "draft": true,
+    "status": "active",
+    "instance_identity": {
+      "principal_id": "<agent-identity>",
+      "client_id": "<agent-identity>",
+      "status": "active"
+    },
+    "blueprint": {
+      "principal_id": "<blueprint-principal>",
+      "client_id": "<blueprint-client>",
+      "status": "active"
+    },
+    "blueprint_reference": {
+      "type": "ManagedAgentIdentityBlueprint",
+      "blueprint_id": "expense-review-agent-d69d3"
+    },
+    "agent_guid": "<agent-guid>"
+  },
+  {
+    "metadata": {
+      "enableVnextExperience": "true"
+    },
+    "object": "agent.version",
+    "id": "expense-review-agent:draft-1796649061898",
+    "name": "expense-review-agent",
+    "version": "draft-1796649061898",
+    "description": "eval candidate hash=93ea3a52ac39",
+    "created_at": 1796649061,
+    "definition": {
+      "kind": "hosted",
+      "container_protocol_versions": [],
+      "cpu": "0.5",
+      "memory": "1Gi",
+      "environment_variables": {
+        "AZURE_AI_MODEL_DEPLOYMENT_NAME": "gpt-4.1-mini",
+        "OBS_APPLICATIONINSIGHTS_CONNECTION_STRING": "<redacted>",
+        "OBS_RUN_TAG": "run-a",
+        "OBS_STDOUT": "summary",
+        "OPTIMIZATION_LOCAL_DIR": ".agent_configs",
+        "PYTHONNOUSERSITE": "1",
+        "OPTIMIZATION_CANDIDATE_ID": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0013_mini_93ea3a52ac39b12b4560cea910a0f6d016d38230716deafc35259126c6f8fbcc",
+        "OPTIMIZATION_RESOLVE_ENDPOINT": "https://<account>.services.ai.azure.com/api/projects/<project>/agent_optimization_jobs/opt_30b3d65b2c664d3b852f5d22ce02e985"
+      },
+      "protocol_versions": [
+        {
+          "protocol": "responses",
+          "version": "2.0.0"
+        }
+      ],
+      "code_configuration": {
+        "runtime": "python_3_13",
+        "entry_point": [
+          "python",
+          "main.py"
+        ],
+        "dependency_resolution": "remote_build",
+        "content_hash": "b86537096b4c1c0f7fe3c1f52315eb4c4c818ceb105f43948f8756e74f6ab4d3"
+      },
+      "session_configuration": {
+        "idle_timeout_seconds": 120
+      }
+    },
+    "draft": true,
+    "status": "active",
+    "instance_identity": {
+      "principal_id": "<agent-identity>",
+      "client_id": "<agent-identity>",
+      "status": "active"
+    },
+    "blueprint": {
+      "principal_id": "<blueprint-principal>",
+      "client_id": "<blueprint-client>",
+      "status": "active"
+    },
+    "blueprint_reference": {
+      "type": "ManagedAgentIdentityBlueprint",
+      "blueprint_id": "expense-review-agent-d69d3"
+    },
+    "agent_guid": "<agent-guid>"
+  },
+  {
+    "metadata": {
+      "enableVnextExperience": "true"
+    },
+    "object": "agent.version",
+    "id": "expense-review-agent:draft-1796648848960",
+    "name": "expense-review-agent",
+    "version": "draft-1796648848960",
+    "description": "eval candidate hash=cd977eac75d6",
+    "created_at": 1796648849,
+    "definition": {
+      "kind": "hosted",
+      "container_protocol_versions": [],
+      "cpu": "0.5",
+      "memory": "1Gi",
+      "environment_variables": {
+        "AZURE_AI_MODEL_DEPLOYMENT_NAME": "gpt-4.1-mini",
+        "OBS_APPLICATIONINSIGHTS_CONNECTION_STRING": "<redacted>",
+        "OBS_RUN_TAG": "run-a",
+        "OBS_STDOUT": "summary",
+        "OPTIMIZATION_LOCAL_DIR": ".agent_configs",
+        "PYTHONNOUSERSITE": "1",
+        "OPTIMIZATION_CANDIDATE_ID": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0011_mini_cd977eac75d6bfcd66e64b27f351d2a500d26a08937ab5a48eaa4054bd89131e",
+        "OPTIMIZATION_RESOLVE_ENDPOINT": "https://<account>.services.ai.azure.com/api/projects/<project>/agent_optimization_jobs/opt_30b3d65b2c664d3b852f5d22ce02e985"
+      },
+      "protocol_versions": [
+        {
+          "protocol": "responses",
+          "version": "2.0.0"
+        }
+      ],
+      "code_configuration": {
+        "runtime": "python_3_13",
+        "entry_point": [
+          "python",
+          "main.py"
+        ],
+        "dependency_resolution": "remote_build",
+        "content_hash": "b86537096b4c1c0f7fe3c1f52315eb4c4c818ceb105f43948f8756e74f6ab4d3"
+      },
+      "session_configuration": {
+        "idle_timeout_seconds": 120
+      }
+    },
+    "draft": true,
+    "status": "active",
+    "instance_identity": {
+      "principal_id": "<agent-identity>",
+      "client_id": "<agent-identity>",
+      "status": "active"
+    },
+    "blueprint": {
+      "principal_id": "<blueprint-principal>",
+      "client_id": "<blueprint-client>",
+      "status": "active"
+    },
+    "blueprint_reference": {
+      "type": "ManagedAgentIdentityBlueprint",
+      "blueprint_id": "expense-review-agent-d69d3"
+    },
+    "agent_guid": "<agent-guid>"
+  },
+  {
+    "metadata": {
+      "enableVnextExperience": "true"
+    },
+    "object": "agent.version",
+    "id": "expense-review-agent:draft-1796648624473",
+    "name": "expense-review-agent",
+    "version": "draft-1796648624473",
+    "description": "eval candidate hash=f900d14fd7e3",
+    "created_at": 1796648624,
+    "definition": {
+      "kind": "hosted",
+      "container_protocol_versions": [],
+      "cpu": "0.5",
+      "memory": "1Gi",
+      "environment_variables": {
+        "AZURE_AI_MODEL_DEPLOYMENT_NAME": "gpt-4.1-mini",
+        "OBS_APPLICATIONINSIGHTS_CONNECTION_STRING": "<redacted>",
+        "OBS_RUN_TAG": "run-a",
+        "OBS_STDOUT": "summary",
+        "OPTIMIZATION_LOCAL_DIR": ".agent_configs",
+        "PYTHONNOUSERSITE": "1",
+        "OPTIMIZATION_CANDIDATE_ID": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0009_mini_f900d14fd7e332b8bde2777f8fe84cbdaf0603368b72d23121bbabff73538546",
+        "OPTIMIZATION_RESOLVE_ENDPOINT": "https://<account>.services.ai.azure.com/api/projects/<project>/agent_optimization_jobs/opt_30b3d65b2c664d3b852f5d22ce02e985"
+      },
+      "protocol_versions": [
+        {
+          "protocol": "responses",
+          "version": "2.0.0"
+        }
+      ],
+      "code_configuration": {
+        "runtime": "python_3_13",
+        "entry_point": [
+          "python",
+          "main.py"
+        ],
+        "dependency_resolution": "remote_build",
+        "content_hash": "b86537096b4c1c0f7fe3c1f52315eb4c4c818ceb105f43948f8756e74f6ab4d3"
+      },
+      "session_configuration": {
+        "idle_timeout_seconds": 120
+      }
+    },
+    "draft": true,
+    "status": "active",
+    "instance_identity": {
+      "principal_id": "<agent-identity>",
+      "client_id": "<agent-identity>",
+      "status": "active"
+    },
+    "blueprint": {
+      "principal_id": "<blueprint-principal>",
+      "client_id": "<blueprint-client>",
+      "status": "active"
+    },
+    "blueprint_reference": {
+      "type": "ManagedAgentIdentityBlueprint",
+      "blueprint_id": "expense-review-agent-d69d3"
+    },
+    "agent_guid": "<agent-guid>"
+  },
+  {
+    "metadata": {
+      "enableVnextExperience": "true"
+    },
+    "object": "agent.version",
+    "id": "expense-review-agent:draft-1796648210633",
+    "name": "expense-review-agent",
+    "version": "draft-1796648210633",
+    "description": "eval candidate hash=1935f9a4230d",
+    "created_at": 1796648210,
+    "definition": {
+      "kind": "hosted",
+      "container_protocol_versions": [],
+      "cpu": "0.5",
+      "memory": "1Gi",
+      "environment_variables": {
+        "AZURE_AI_MODEL_DEPLOYMENT_NAME": "gpt-4.1-mini",
+        "OBS_APPLICATIONINSIGHTS_CONNECTION_STRING": "<redacted>",
+        "OBS_RUN_TAG": "run-a",
+        "OBS_STDOUT": "summary",
+        "OPTIMIZATION_LOCAL_DIR": ".agent_configs",
+        "PYTHONNOUSERSITE": "1",
+        "OPTIMIZATION_CANDIDATE_ID": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0007_mini_1935f9a4230d63db6b3a3fa32eb3e0e75b9ac1b76736ff1d22c351af8306ef0d",
+        "OPTIMIZATION_RESOLVE_ENDPOINT": "https://<account>.services.ai.azure.com/api/projects/<project>/agent_optimization_jobs/opt_30b3d65b2c664d3b852f5d22ce02e985"
+      },
+      "protocol_versions": [
+        {
+          "protocol": "responses",
+          "version": "2.0.0"
+        }
+      ],
+      "code_configuration": {
+        "runtime": "python_3_13",
+        "entry_point": [
+          "python",
+          "main.py"
+        ],
+        "dependency_resolution": "remote_build",
+        "content_hash": "b86537096b4c1c0f7fe3c1f52315eb4c4c818ceb105f43948f8756e74f6ab4d3"
+      },
+      "session_configuration": {
+        "idle_timeout_seconds": 120
+      }
+    },
+    "draft": true,
+    "status": "active",
+    "instance_identity": {
+      "principal_id": "<agent-identity>",
+      "client_id": "<agent-identity>",
+      "status": "active"
+    },
+    "blueprint": {
+      "principal_id": "<blueprint-principal>",
+      "client_id": "<blueprint-client>",
+      "status": "active"
+    },
+    "blueprint_reference": {
+      "type": "ManagedAgentIdentityBlueprint",
+      "blueprint_id": "expense-review-agent-d69d3"
+    },
+    "agent_guid": "<agent-guid>"
+  },
+  {
+    "metadata": {
+      "enableVnextExperience": "true"
+    },
+    "object": "agent.version",
+    "id": "expense-review-agent:draft-1796647996024",
+    "name": "expense-review-agent",
+    "version": "draft-1796647996024",
+    "description": "eval candidate hash=4a4a5da9540c",
+    "created_at": 1796647996,
+    "definition": {
+      "kind": "hosted",
+      "container_protocol_versions": [],
+      "cpu": "0.5",
+      "memory": "1Gi",
+      "environment_variables": {
+        "AZURE_AI_MODEL_DEPLOYMENT_NAME": "gpt-4.1-mini",
+        "OBS_APPLICATIONINSIGHTS_CONNECTION_STRING": "<redacted>",
+        "OBS_RUN_TAG": "run-a",
+        "OBS_STDOUT": "summary",
+        "OPTIMIZATION_LOCAL_DIR": ".agent_configs",
+        "PYTHONNOUSERSITE": "1",
+        "OPTIMIZATION_CANDIDATE_ID": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0005_mini_4a4a5da9540cb6260c1ec017f125e81216e6145e223a107b7483463d85700911",
+        "OPTIMIZATION_RESOLVE_ENDPOINT": "https://<account>.services.ai.azure.com/api/projects/<project>/agent_optimization_jobs/opt_30b3d65b2c664d3b852f5d22ce02e985"
+      },
+      "protocol_versions": [
+        {
+          "protocol": "responses",
+          "version": "2.0.0"
+        }
+      ],
+      "code_configuration": {
+        "runtime": "python_3_13",
+        "entry_point": [
+          "python",
+          "main.py"
+        ],
+        "dependency_resolution": "remote_build",
+        "content_hash": "b86537096b4c1c0f7fe3c1f52315eb4c4c818ceb105f43948f8756e74f6ab4d3"
+      },
+      "session_configuration": {
+        "idle_timeout_seconds": 120
+      }
+    },
+    "draft": true,
+    "status": "active",
+    "instance_identity": {
+      "principal_id": "<agent-identity>",
+      "client_id": "<agent-identity>",
+      "status": "active"
+    },
+    "blueprint": {
+      "principal_id": "<blueprint-principal>",
+      "client_id": "<blueprint-client>",
+      "status": "active"
+    },
+    "blueprint_reference": {
+      "type": "ManagedAgentIdentityBlueprint",
+      "blueprint_id": "expense-review-agent-d69d3"
+    },
+    "agent_guid": "<agent-guid>"
+  },
+  {
+    "metadata": {
+      "enableVnextExperience": "true"
+    },
+    "object": "agent.version",
+    "id": "expense-review-agent:draft-1796647777468",
+    "name": "expense-review-agent",
+    "version": "draft-1796647777468",
+    "description": "eval candidate hash=bcd936c2dbc9",
+    "created_at": 1796647777,
+    "definition": {
+      "kind": "hosted",
+      "container_protocol_versions": [],
+      "cpu": "0.5",
+      "memory": "1Gi",
+      "environment_variables": {
+        "AZURE_AI_MODEL_DEPLOYMENT_NAME": "gpt-4.1-mini",
+        "OBS_APPLICATIONINSIGHTS_CONNECTION_STRING": "<redacted>",
+        "OBS_RUN_TAG": "run-a",
+        "OBS_STDOUT": "summary",
+        "OPTIMIZATION_LOCAL_DIR": ".agent_configs",
+        "PYTHONNOUSERSITE": "1",
+        "OPTIMIZATION_CANDIDATE_ID": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0003_mini_bcd936c2dbc9fb1460e9d74a2c417416101ff97004ead86decff8f53bfd35280",
+        "OPTIMIZATION_RESOLVE_ENDPOINT": "https://<account>.services.ai.azure.com/api/projects/<project>/agent_optimization_jobs/opt_30b3d65b2c664d3b852f5d22ce02e985"
+      },
+      "protocol_versions": [
+        {
+          "protocol": "responses",
+          "version": "2.0.0"
+        }
+      ],
+      "code_configuration": {
+        "runtime": "python_3_13",
+        "entry_point": [
+          "python",
+          "main.py"
+        ],
+        "dependency_resolution": "remote_build",
+        "content_hash": "b86537096b4c1c0f7fe3c1f52315eb4c4c818ceb105f43948f8756e74f6ab4d3"
+      },
+      "session_configuration": {
+        "idle_timeout_seconds": 120
+      }
+    },
+    "draft": true,
+    "status": "active",
+    "instance_identity": {
+      "principal_id": "<agent-identity>",
+      "client_id": "<agent-identity>",
+      "status": "active"
+    },
+    "blueprint": {
+      "principal_id": "<blueprint-principal>",
+      "client_id": "<blueprint-client>",
+      "status": "active"
+    },
+    "blueprint_reference": {
+      "type": "ManagedAgentIdentityBlueprint",
+      "blueprint_id": "expense-review-agent-d69d3"
+    },
+    "agent_guid": "<agent-guid>"
+  },
+  {
+    "metadata": {
+      "enableVnextExperience": "true"
+    },
+    "object": "agent.version",
+    "id": "expense-review-agent:draft-1796647575239",
+    "name": "expense-review-agent",
+    "version": "draft-1796647575239",
+    "description": "eval candidate hash=10608d4ba00b",
+    "created_at": 1796647575,
+    "definition": {
+      "kind": "hosted",
+      "container_protocol_versions": [],
+      "cpu": "0.5",
+      "memory": "1Gi",
+      "environment_variables": {
+        "AZURE_AI_MODEL_DEPLOYMENT_NAME": "gpt-4.1-mini",
+        "OBS_APPLICATIONINSIGHTS_CONNECTION_STRING": "<redacted>",
+        "OBS_RUN_TAG": "run-a",
+        "OBS_STDOUT": "summary",
+        "OPTIMIZATION_LOCAL_DIR": ".agent_configs",
+        "PYTHONNOUSERSITE": "1",
+        "OPTIMIZATION_CANDIDATE_ID": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0001_mini_10608d4ba00bc68435c2af834dc32d3d74442bc738e31d98c89cec7beca7b5c9",
+        "OPTIMIZATION_RESOLVE_ENDPOINT": "https://<account>.services.ai.azure.com/api/projects/<project>/agent_optimization_jobs/opt_30b3d65b2c664d3b852f5d22ce02e985"
+      },
+      "protocol_versions": [
+        {
+          "protocol": "responses",
+          "version": "2.0.0"
+        }
+      ],
+      "code_configuration": {
+        "runtime": "python_3_13",
+        "entry_point": [
+          "python",
+          "main.py"
+        ],
+        "dependency_resolution": "remote_build",
+        "content_hash": "b86537096b4c1c0f7fe3c1f52315eb4c4c818ceb105f43948f8756e74f6ab4d3"
+      },
+      "session_configuration": {
+        "idle_timeout_seconds": 120
+      }
+    },
+    "draft": true,
+    "status": "active",
+    "instance_identity": {
+      "principal_id": "<agent-identity>",
+      "client_id": "<agent-identity>",
+      "status": "active"
+    },
+    "blueprint": {
+      "principal_id": "<blueprint-principal>",
+      "client_id": "<blueprint-client>",
+      "status": "active"
+    },
+    "blueprint_reference": {
+      "type": "ManagedAgentIdentityBlueprint",
+      "blueprint_id": "expense-review-agent-d69d3"
+    },
+    "agent_guid": "<agent-guid>"
+  },
+  {
+    "metadata": {
+      "enableVnextExperience": "true"
+    },
+    "object": "agent.version",
+    "id": "expense-review-agent:draft-1796647203413",
+    "name": "expense-review-agent",
+    "version": "draft-1796647203413",
+    "description": "eval candidate hash=013103c97b9c",
+    "created_at": 1796647203,
+    "definition": {
+      "kind": "hosted",
+      "container_protocol_versions": [],
+      "cpu": "0.5",
+      "memory": "1Gi",
+      "environment_variables": {
+        "AZURE_AI_MODEL_DEPLOYMENT_NAME": "gpt-4.1-mini",
+        "OBS_APPLICATIONINSIGHTS_CONNECTION_STRING": "<redacted>",
+        "OBS_RUN_TAG": "run-a",
+        "OBS_STDOUT": "summary",
+        "OPTIMIZATION_LOCAL_DIR": ".agent_configs",
+        "PYTHONNOUSERSITE": "1",
+        "OPTIMIZATION_CANDIDATE_ID": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0000_mini_013103c97b9c58e65f6aebe0dca39b2a982eaad57e0d79d378cc604e6d7db8d5",
+        "OPTIMIZATION_RESOLVE_ENDPOINT": "https://<account>.services.ai.azure.com/api/projects/<project>/agent_optimization_jobs/opt_30b3d65b2c664d3b852f5d22ce02e985"
+      },
+      "protocol_versions": [
+        {
+          "protocol": "responses",
+          "version": "2.0.0"
+        }
+      ],
+      "code_configuration": {
+        "runtime": "python_3_13",
+        "entry_point": [
+          "python",
+          "main.py"
+        ],
+        "dependency_resolution": "remote_build",
+        "content_hash": "b86537096b4c1c0f7fe3c1f52315eb4c4c818ceb105f43948f8756e74f6ab4d3"
+      },
+      "session_configuration": {
+        "idle_timeout_seconds": 120
+      }
+    },
+    "draft": true,
+    "status": "active",
+    "instance_identity": {
+      "principal_id": "<agent-identity>",
+      "client_id": "<agent-identity>",
+      "status": "active"
+    },
+    "blueprint": {
+      "principal_id": "<blueprint-principal>",
+      "client_id": "<blueprint-client>",
+      "status": "active"
+    },
+    "blueprint_reference": {
+      "type": "ManagedAgentIdentityBlueprint",
+      "blueprint_id": "expense-review-agent-d69d3"
+    },
+    "agent_guid": "<agent-guid>"
+  },
+  {
+    "metadata": {
+      "enableVnextExperience": "true"
+    },
+    "object": "agent.version",
+    "id": "expense-review-agent:3",
+    "name": "expense-review-agent",
+    "version": "3",
+    "description": "Reviews expense reports with read-only mock tools and records what Agent Optimizer does to it.",
+    "created_at": 1796647033,
+    "definition": {
+      "kind": "hosted",
+      "container_protocol_versions": [],
+      "cpu": "0.5",
+      "memory": "1Gi",
+      "environment_variables": {
+        "AZURE_AI_MODEL_DEPLOYMENT_NAME": "gpt-4.1-mini",
+        "OBS_APPLICATIONINSIGHTS_CONNECTION_STRING": "<redacted>",
+        "OBS_RUN_TAG": "run-a",
+        "OBS_STDOUT": "summary",
+        "OPTIMIZATION_LOCAL_DIR": ".agent_configs",
+        "PYTHONNOUSERSITE": "1"
+      },
+      "protocol_versions": [
+        {
+          "protocol": "responses",
+          "version": "2.0.0"
+        }
+      ],
+      "code_configuration": {
+        "runtime": "python_3_13",
+        "entry_point": [
+          "python",
+          "main.py"
+        ],
+        "dependency_resolution": "remote_build",
+        "content_hash": "b86537096b4c1c0f7fe3c1f52315eb4c4c818ceb105f43948f8756e74f6ab4d3"
+      },
+      "session_configuration": {
+        "idle_timeout_seconds": 120
+      }
+    },
+    "draft": false,
+    "status": "active",
+    "instance_identity": {
+      "principal_id": "<agent-identity>",
+      "client_id": "<agent-identity>",
+      "status": "active"
+    },
+    "blueprint": {
+      "principal_id": "<blueprint-principal>",
+      "client_id": "<blueprint-client>",
+      "status": "active"
+    },
+    "blueprint_reference": {
+      "type": "ManagedAgentIdentityBlueprint",
+      "blueprint_id": "expense-review-agent-d69d3"
+    },
+    "agent_guid": "<agent-guid>"
+  },
+  {
+    "metadata": {
+      "enableVnextExperience": "true"
+    },
+    "object": "agent.version",
+    "id": "expense-review-agent:2",
+    "name": "expense-review-agent",
+    "version": "2",
+    "description": "Reviews expense reports with read-only mock tools and records what Agent Optimizer does to it.",
+    "created_at": 1796646794,
+    "definition": {
+      "kind": "hosted",
+      "container_protocol_versions": [],
+      "cpu": "0.5",
+      "memory": "1Gi",
+      "environment_variables": {
+        "AZURE_AI_MODEL_DEPLOYMENT_NAME": "gpt-4.1-mini",
+        "OBS_APPLICATIONINSIGHTS_CONNECTION_STRING": "<redacted>",
+        "OBS_RUN_TAG": "smoke",
+        "OBS_STDOUT": "summary",
+        "OPTIMIZATION_LOCAL_DIR": ".agent_configs",
+        "PYTHONNOUSERSITE": "1"
+      },
+      "protocol_versions": [
+        {
+          "protocol": "responses",
+          "version": "2.0.0"
+        }
+      ],
+      "code_configuration": {
+        "runtime": "python_3_13",
+        "entry_point": [
+          "python",
+          "main.py"
+        ],
+        "dependency_resolution": "remote_build",
+        "content_hash": "7c90eaf10bb953c997706839a7a6692f76880162d78f44e0bcb2fb0ecd6523d0"
+      },
+      "session_configuration": {
+        "idle_timeout_seconds": 120
+      }
+    },
+    "draft": false,
+    "status": "active",
+    "instance_identity": {
+      "principal_id": "<agent-identity>",
+      "client_id": "<agent-identity>",
+      "status": "active"
+    },
+    "blueprint": {
+      "principal_id": "<blueprint-principal>",
+      "client_id": "<blueprint-client>",
+      "status": "active"
+    },
+    "blueprint_reference": {
+      "type": "ManagedAgentIdentityBlueprint",
+      "blueprint_id": "expense-review-agent-d69d3"
+    },
+    "agent_guid": "<agent-guid>"
+  },
+  {
+    "metadata": {
+      "enableVnextExperience": "true"
+    },
+    "object": "agent.version",
+    "id": "expense-review-agent:1",
+    "name": "expense-review-agent",
+    "version": "1",
+    "description": "Reviews expense reports with read-only mock tools and records what Agent Optimizer does to it.",
+    "created_at": 1796644853,
+    "definition": {
+      "kind": "hosted",
+      "container_protocol_versions": [],
+      "cpu": "0.5",
+      "memory": "1Gi",
+      "environment_variables": {
+        "AZURE_AI_MODEL_DEPLOYMENT_NAME": "gpt-4.1-mini",
+        "OBS_APPLICATIONINSIGHTS_CONNECTION_STRING": "<redacted>",
+        "OBS_RUN_TAG": "smoke",
+        "OBS_STDOUT": "summary",
+        "OPTIMIZATION_LOCAL_DIR": ".agent_configs",
+        "PYTHONNOUSERSITE": "1"
+      },
+      "protocol_versions": [
+        {
+          "protocol": "responses",
+          "version": "2.0.0"
+        }
+      ],
+      "code_configuration": {
+        "runtime": "python_3_13",
+        "entry_point": [
+          "python",
+          "main.py"
+        ],
+        "dependency_resolution": "remote_build",
+        "content_hash": "9fc49a30d5c45c48bdf5109216f43ba5937033b0000f04540df79e9296c9e875"
+      },
+      "session_configuration": {
+        "idle_timeout_seconds": 120
+      }
+    },
+    "draft": false,
+    "status": "active",
+    "instance_identity": {
+      "principal_id": "<agent-identity>",
+      "client_id": "<agent-identity>"
+    },
+    "blueprint": {
+      "principal_id": "<blueprint-principal>",
+      "client_id": "<blueprint-client>"
+    },
+    "blueprint_reference": {
+      "type": "ManagedAgentIdentityBlueprint",
+      "blueprint_id": "expense-review-agent-d69d3"
+    },
+    "agent_guid": "<agent-guid>"
+  }
+]

@@ -1,0 +1,438 @@
+{
+  "job_states": [
+    {
+      "observed_at": "2026-12-07T12:39:58+00:00",
+      "job": "in_progress",
+      "candidates": {
+        "baseline": "evaluating"
+      }
+    },
+    {
+      "observed_at": "2026-12-07T12:44:38+00:00",
+      "job": "in_progress",
+      "candidates": {
+        "baseline": "completed",
+        "candidate_1": "generating"
+      }
+    },
+    {
+      "observed_at": "2026-12-07T12:58:52+00:00",
+      "job": "in_progress",
+      "candidates": {
+        "baseline": "completed",
+        "candidate_1": "evaluating"
+      }
+    },
+    {
+      "observed_at": "2026-12-07T13:01:52+00:00",
+      "job": "in_progress",
+      "candidates": {
+        "baseline": "completed",
+        "candidate_1": "completed"
+      }
+    },
+    {
+      "observed_at": "2026-12-07T13:02:04+00:00",
+      "job": "in_progress",
+      "candidates": {
+        "baseline": "completed",
+        "candidate_1": "completed",
+        "candidate_2": "generating"
+      }
+    },
+    {
+      "observed_at": "2026-12-07T13:16:21+00:00",
+      "job": "in_progress",
+      "candidates": {
+        "baseline": "completed",
+        "candidate_1": "completed",
+        "candidate_2": "evaluating"
+      }
+    },
+    {
+      "observed_at": "2026-12-07T13:19:20+00:00",
+      "job": "in_progress",
+      "candidates": {
+        "baseline": "completed",
+        "candidate_1": "completed",
+        "candidate_2": "completed",
+        "candidate_3": "generating"
+      }
+    },
+    {
+      "observed_at": "2026-12-07T13:22:43+00:00",
+      "job": "in_progress",
+      "candidates": {
+        "baseline": "completed",
+        "candidate_1": "completed",
+        "candidate_2": "completed",
+        "candidate_3": "evaluating"
+      }
+    },
+    {
+      "observed_at": "2026-12-07T13:26:18+00:00",
+      "job": "succeeded",
+      "candidates": {
+        "baseline": "completed",
+        "candidate_1": "completed",
+        "candidate_2": "completed",
+        "candidate_3": "completed"
+      }
+    }
+  ],
+  "versions": {
+    "draft-1796647575239": {
+      "created_at": "2026-12-07T12:46:15+00:00",
+      "draft": true,
+      "candidate_id": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0001_mini_10608d4ba00bc68435c2af834dc32d3d74442bc738e31d98c89cec7beca7b5c9"
+    },
+    "draft-1796647203413": {
+      "created_at": "2026-12-07T12:40:03+00:00",
+      "draft": true,
+      "candidate_id": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0000_mini_013103c97b9c58e65f6aebe0dca39b2a982eaad57e0d79d378cc604e6d7db8d5"
+    },
+    "3": {
+      "created_at": "2026-12-07T12:37:13+00:00",
+      "draft": false,
+      "candidate_id": null
+    },
+    "2": {
+      "created_at": "2026-12-07T12:33:14+00:00",
+      "draft": false,
+      "candidate_id": null
+    },
+    "1": {
+      "created_at": "2026-12-07T12:00:53+00:00",
+      "draft": false,
+      "candidate_id": null
+    },
+    "draft-1796647777468": {
+      "created_at": "2026-12-07T12:49:37+00:00",
+      "draft": true,
+      "candidate_id": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0003_mini_bcd936c2dbc9fb1460e9d74a2c417416101ff97004ead86decff8f53bfd35280"
+    },
+    "draft-1796647996024": {
+      "created_at": "2026-12-07T12:53:16+00:00",
+      "draft": true,
+      "candidate_id": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0005_mini_4a4a5da9540cb6260c1ec017f125e81216e6145e223a107b7483463d85700911"
+    },
+    "draft-1796648210633": {
+      "created_at": "2026-12-07T12:56:50+00:00",
+      "draft": true,
+      "candidate_id": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0007_mini_1935f9a4230d63db6b3a3fa32eb3e0e75b9ac1b76736ff1d22c351af8306ef0d"
+    },
+    "draft-1796648624473": {
+      "created_at": "2026-12-07T13:03:44+00:00",
+      "draft": true,
+      "candidate_id": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0009_mini_f900d14fd7e332b8bde2777f8fe84cbdaf0603368b72d23121bbabff73538546"
+    },
+    "draft-1796648848960": {
+      "created_at": "2026-12-07T13:07:29+00:00",
+      "draft": true,
+      "candidate_id": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0011_mini_cd977eac75d6bfcd66e64b27f351d2a500d26a08937ab5a48eaa4054bd89131e"
+    },
+    "draft-1796649061898": {
+      "created_at": "2026-12-07T13:11:01+00:00",
+      "draft": true,
+      "candidate_id": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0013_mini_93ea3a52ac39b12b4560cea910a0f6d016d38230716deafc35259126c6f8fbcc"
+    },
+    "draft-1796649266043": {
+      "created_at": "2026-12-07T13:14:26+00:00",
+      "draft": true,
+      "candidate_id": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0015_mini_29805c9b662ddf94c08267312d03ee27f54a6b92b2fcd6e09e773e06b214b9b7"
+    },
+    "draft-1796649639692": {
+      "created_at": "2026-12-07T13:20:39+00:00",
+      "draft": true,
+      "candidate_id": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0017_mini_f4785a94127caa5cc3fa6fa5cf5a99a48d170c04d3575de40c3292a816729f21"
+    }
+  },
+  "processes": [
+    {
+      "process_id": "b719f74a3331",
+      "agent_version": "draft-1796647203413",
+      "session": "s-2cb6f4ae-e634-4a42-815b-8e3537ee833c",
+      "version_created_at": "2026-12-07T12:40:03+00:00",
+      "process_start": "2026-12-07T12:40:58.884+00:00",
+      "first_request": "2026-12-07T12:41:01.396+00:00",
+      "last_request_end": "2026-12-07T12:43:28.330+00:00",
+      "requests": 12,
+      "version_to_process_s": 55.9,
+      "process_to_first_request_s": 2.5,
+      "batch_s": 146.9
+    },
+    {
+      "process_id": "a2f310bf4e36",
+      "agent_version": "draft-1796647203413",
+      "session": "s-bd8d4433-7292-433e-8dab-a5910c42a361",
+      "version_created_at": "2026-12-07T12:40:03+00:00",
+      "process_start": "2026-12-07T12:44:46.003+00:00",
+      "first_request": "2026-12-07T12:44:48.013+00:00",
+      "last_request_end": "2026-12-07T12:45:24.873+00:00",
+      "requests": 3,
+      "version_to_process_s": 283.0,
+      "process_to_first_request_s": 2.0,
+      "batch_s": 36.9
+    },
+    {
+      "process_id": "315dc3cbe94c",
+      "agent_version": "draft-1796647575239",
+      "session": "s-97a5798b-da44-4799-aa03-0b78c9495b0c",
+      "version_created_at": "2026-12-07T12:46:15+00:00",
+      "process_start": "2026-12-07T12:47:05.736+00:00",
+      "first_request": "2026-12-07T12:47:07.883+00:00",
+      "last_request_end": "2026-12-07T12:47:48.399+00:00",
+      "requests": 3,
+      "version_to_process_s": 50.7,
+      "process_to_first_request_s": 2.1,
+      "batch_s": 40.5
+    },
+    {
+      "process_id": "f78d98b7e22e",
+      "agent_version": "draft-1796647203413",
+      "session": "s-04637438-a3c5-4318-8303-0628b00a6ede",
+      "version_created_at": "2026-12-07T12:40:03+00:00",
+      "process_start": "2026-12-07T12:48:20.409+00:00",
+      "first_request": "2026-12-07T12:48:22.351+00:00",
+      "last_request_end": "2026-12-07T12:48:58.661+00:00",
+      "requests": 3,
+      "version_to_process_s": 497.4,
+      "process_to_first_request_s": 1.9,
+      "batch_s": 36.3
+    },
+    {
+      "process_id": "05e9247ee515",
+      "agent_version": "draft-1796647777468",
+      "session": "s-98e3ee4b-509e-49de-863e-2cc64fd76f9c",
+      "version_created_at": "2026-12-07T12:49:37+00:00",
+      "process_start": "2026-12-07T12:50:37.460+00:00",
+      "first_request": "2026-12-07T12:50:39.391+00:00",
+      "last_request_end": "2026-12-07T12:51:15.536+00:00",
+      "requests": 3,
+      "version_to_process_s": 60.5,
+      "process_to_first_request_s": 1.9,
+      "batch_s": 36.1
+    },
+    {
+      "process_id": "b8f93d940ea9",
+      "agent_version": "draft-1796647203413",
+      "session": "s-d936922b-3a00-42e7-88a3-0d611c322852",
+      "version_created_at": "2026-12-07T12:40:03+00:00",
+      "process_start": "2026-12-07T12:51:46.287+00:00",
+      "first_request": "2026-12-07T12:51:48.969+00:00",
+      "last_request_end": "2026-12-07T12:52:33.359+00:00",
+      "requests": 3,
+      "version_to_process_s": 703.3,
+      "process_to_first_request_s": 2.7,
+      "batch_s": 44.4
+    },
+    {
+      "process_id": "1173f7ec28f4",
+      "agent_version": "draft-1796647996024",
+      "session": "s-751bc526-99f6-4c25-9b25-248daf47c493",
+      "version_created_at": "2026-12-07T12:53:16+00:00",
+      "process_start": "2026-12-07T12:54:15.855+00:00",
+      "first_request": "2026-12-07T12:54:18.390+00:00",
+      "last_request_end": "2026-12-07T12:55:00.710+00:00",
+      "requests": 3,
+      "version_to_process_s": 59.9,
+      "process_to_first_request_s": 2.5,
+      "batch_s": 42.3
+    },
+    {
+      "process_id": "532cf29c9440",
+      "agent_version": "draft-1796647203413",
+      "session": "s-85d09284-343d-413d-89b5-8ef049c672df",
+      "version_created_at": "2026-12-07T12:40:03+00:00",
+      "process_start": "2026-12-07T12:55:31.745+00:00",
+      "first_request": "2026-12-07T12:55:33.649+00:00",
+      "last_request_end": "2026-12-07T12:56:08.762+00:00",
+      "requests": 3,
+      "version_to_process_s": 928.7,
+      "process_to_first_request_s": 1.9,
+      "batch_s": 35.1
+    },
+    {
+      "process_id": "a51c16baf110",
+      "agent_version": "draft-1796648210633",
+      "session": "s-e79bf756-181b-4dbc-89cb-16e6c6c6c861",
+      "version_created_at": "2026-12-07T12:56:50+00:00",
+      "process_start": "2026-12-07T12:57:50.051+00:00",
+      "first_request": "2026-12-07T12:57:51.830+00:00",
+      "last_request_end": "2026-12-07T12:58:28.271+00:00",
+      "requests": 3,
+      "version_to_process_s": 60.1,
+      "process_to_first_request_s": 1.8,
+      "batch_s": 36.4
+    },
+    {
+      "process_id": "e01ca2ab6f74",
+      "agent_version": "draft-1796648210633",
+      "session": "s-e49c83d2-4f01-43e5-bba9-8c121cf41ef0",
+      "version_created_at": "2026-12-07T12:56:50+00:00",
+      "process_start": "2026-12-07T12:58:56.675+00:00",
+      "first_request": "2026-12-07T12:58:59.546+00:00",
+      "last_request_end": "2026-12-07T13:00:56.102+00:00",
+      "requests": 10,
+      "version_to_process_s": 126.7,
+      "process_to_first_request_s": 2.9,
+      "batch_s": 116.6
+    },
+    {
+      "process_id": "6316394d471a",
+      "agent_version": "draft-1796647203413",
+      "session": "s-3c000cd0-6642-46fc-b728-82c9f34acd2a",
+      "version_created_at": "2026-12-07T12:40:03+00:00",
+      "process_start": "2026-12-07T13:02:03.278+00:00",
+      "first_request": "2026-12-07T13:02:05.804+00:00",
+      "last_request_end": "2026-12-07T13:02:50.515+00:00",
+      "requests": 3,
+      "version_to_process_s": 1320.3,
+      "process_to_first_request_s": 2.5,
+      "batch_s": 44.7
+    },
+    {
+      "process_id": "72706259110c",
+      "agent_version": "draft-1796648624473",
+      "session": "s-fc155e86-c6d0-48bd-ae4f-5317f181b7f2",
+      "version_created_at": "2026-12-07T13:03:44+00:00",
+      "process_start": "2026-12-07T13:04:44.869+00:00",
+      "first_request": "2026-12-07T13:04:47.061+00:00",
+      "last_request_end": "2026-12-07T13:05:28.377+00:00",
+      "requests": 3,
+      "version_to_process_s": 60.9,
+      "process_to_first_request_s": 2.2,
+      "batch_s": 41.3
+    },
+    {
+      "process_id": "09e013f8ea99",
+      "agent_version": "draft-1796647203413",
+      "session": "s-16f30a4a-38ab-42d2-9147-161c937c059d",
+      "version_created_at": "2026-12-07T12:40:03+00:00",
+      "process_start": "2026-12-07T13:05:59.777+00:00",
+      "first_request": "2026-12-07T13:06:02.536+00:00",
+      "last_request_end": "2026-12-07T13:06:54.933+00:00",
+      "requests": 3,
+      "version_to_process_s": 1556.8,
+      "process_to_first_request_s": 2.8,
+      "batch_s": 52.4
+    },
+    {
+      "process_id": "34be2733d93d",
+      "agent_version": "draft-1796648848960",
+      "session": "s-778515ca-d189-49f1-895b-1c0c5f8c04ec",
+      "version_created_at": "2026-12-07T13:07:29+00:00",
+      "process_start": "2026-12-07T13:08:30.807+00:00",
+      "first_request": "2026-12-07T13:08:33.363+00:00",
+      "last_request_end": "2026-12-07T13:09:10.536+00:00",
+      "requests": 3,
+      "version_to_process_s": 61.8,
+      "process_to_first_request_s": 2.6,
+      "batch_s": 37.2
+    },
+    {
+      "process_id": "8e1d16c7823b",
+      "agent_version": "draft-1796647203413",
+      "session": "s-c06866ce-bece-4087-b2f4-b7a29849fc81",
+      "version_created_at": "2026-12-07T12:40:03+00:00",
+      "process_start": "2026-12-07T13:09:40.291+00:00",
+      "first_request": "2026-12-07T13:09:42.394+00:00",
+      "last_request_end": "2026-12-07T13:10:23.575+00:00",
+      "requests": 3,
+      "version_to_process_s": 1777.3,
+      "process_to_first_request_s": 2.1,
+      "batch_s": 41.2
+    },
+    {
+      "process_id": "0e271c3bd800",
+      "agent_version": "draft-1796649061898",
+      "session": "s-cc1310e1-c412-479b-96c5-3f5a786a5623",
+      "version_created_at": "2026-12-07T13:11:01+00:00",
+      "process_start": "2026-12-07T13:12:02.171+00:00",
+      "first_request": "2026-12-07T13:12:03.967+00:00",
+      "last_request_end": "2026-12-07T13:12:43.152+00:00",
+      "requests": 3,
+      "version_to_process_s": 61.2,
+      "process_to_first_request_s": 1.8,
+      "batch_s": 39.2
+    },
+    {
+      "process_id": "57738429803b",
+      "agent_version": "draft-1796647203413",
+      "session": "s-7792cffc-1e30-4cd2-9246-3b624a5a093d",
+      "version_created_at": "2026-12-07T12:40:03+00:00",
+      "process_start": "2026-12-07T13:13:13.034+00:00",
+      "first_request": "2026-12-07T13:13:15.392+00:00",
+      "last_request_end": "2026-12-07T13:13:47.388+00:00",
+      "requests": 3,
+      "version_to_process_s": 1990.0,
+      "process_to_first_request_s": 2.4,
+      "batch_s": 32.0
+    },
+    {
+      "process_id": "f2ceb51d92da",
+      "agent_version": "draft-1796649266043",
+      "session": "s-02bf3704-c5b7-404d-875a-c5436cbb5bd4",
+      "version_created_at": "2026-12-07T13:14:26+00:00",
+      "process_start": "2026-12-07T13:15:25.817+00:00",
+      "first_request": "2026-12-07T13:15:28.362+00:00",
+      "last_request_end": "2026-12-07T13:15:57.110+00:00",
+      "requests": 3,
+      "version_to_process_s": 59.8,
+      "process_to_first_request_s": 2.5,
+      "batch_s": 28.7
+    },
+    {
+      "process_id": "32d5051bafe1",
+      "agent_version": "draft-1796649266043",
+      "session": "s-8610bfcd-29a5-44fa-93bb-db2279c5beaf",
+      "version_created_at": "2026-12-07T13:14:26+00:00",
+      "process_start": "2026-12-07T13:16:29.405+00:00",
+      "first_request": "2026-12-07T13:16:31.510+00:00",
+      "last_request_end": "2026-12-07T13:18:15.821+00:00",
+      "requests": 10,
+      "version_to_process_s": 123.4,
+      "process_to_first_request_s": 2.1,
+      "batch_s": 104.3
+    },
+    {
+      "process_id": "a7cf1549768d",
+      "agent_version": "draft-1796649266043",
+      "session": "s-ae3349fc-ed28-4645-a870-6daf328ec077",
+      "version_created_at": "2026-12-07T13:14:26+00:00",
+      "process_start": "2026-12-07T13:19:20.267+00:00",
+      "first_request": "2026-12-07T13:19:22.224+00:00",
+      "last_request_end": "2026-12-07T13:19:51.684+00:00",
+      "requests": 3,
+      "version_to_process_s": 294.3,
+      "process_to_first_request_s": 2.0,
+      "batch_s": 29.5
+    },
+    {
+      "process_id": "ab7ff2f8c57d",
+      "agent_version": "draft-1796649639692",
+      "session": "s-0f5c6fc9-7277-464b-809f-cbb08950130d",
+      "version_created_at": "2026-12-07T13:20:39+00:00",
+      "process_start": "2026-12-07T13:21:38.974+00:00",
+      "first_request": "2026-12-07T13:21:41.371+00:00",
+      "last_request_end": "2026-12-07T13:22:15.761+00:00",
+      "requests": 3,
+      "version_to_process_s": 60.0,
+      "process_to_first_request_s": 2.4,
+      "batch_s": 34.4
+    },
+    {
+      "process_id": "5b0c84ae0bcb",
+      "agent_version": "draft-1796649639692",
+      "session": "s-6097fc50-fbdc-4782-95b5-8c8d67569db0",
+      "version_created_at": "2026-12-07T13:20:39+00:00",
+      "process_start": "2026-12-07T13:22:44.198+00:00",
+      "first_request": "2026-12-07T13:22:46.065+00:00",
+      "last_request_end": "2026-12-07T13:25:10.114+00:00",
+      "requests": 12,
+      "version_to_process_s": 125.2,
+      "process_to_first_request_s": 1.9,
+      "batch_s": 144.0
+    }
+  ]
+}

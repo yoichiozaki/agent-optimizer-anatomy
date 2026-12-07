@@ -52,7 +52,8 @@ def static_formula(rows: int, candidates: int, evaluators: int, models: dict[str
     return result
 
 
-def measured(job: dict, prices: dict) -> list[dict]:
+def measured(job: dict, prices: dict, models: dict[str, str]) -> list[dict]:
+    """Token usage the job reports per stage and model, priced. The agent stage carries no model name."""
     result = (job.get("result") or {})
     calls = {(m.get("stage"), m.get("model")): m.get("call_count") for m in result.get("latency_metrics") or []}
     rows = []
@@ -61,13 +62,25 @@ def measured(job: dict, prices: dict) -> list[dict]:
         input_tokens = usage.get("input_tokens") or 0
         output_tokens = usage.get("output_tokens") or 0
         cached = usage.get("cached_tokens") or 0
+        priced_as = key[1] or models.get(key[0])
         rows.append({
-            "stage": key[0], "model": key[1], "calls": calls.get(key),
+            "stage": key[0], "model": key[1], "priced_as": priced_as, "calls": calls.get(key),
             "input_tokens": input_tokens, "output_tokens": output_tokens, "cached_tokens": cached,
             "reasoning_tokens": usage.get("reasoning_tokens") or 0,
-            "cost_jpy": cost_jpy(price_of(prices, key[1]), input_tokens, output_tokens, cached),
+            "cost_jpy": cost_jpy(price_of(prices, priced_as), input_tokens, output_tokens, cached),
         })
     return rows
+
+
+def judge_calls(run: Path) -> dict:
+    """task_adherence calls seen in the job's eval runs: one per output item, with the judge's own tokens."""
+    items = [item for path in sorted((run / "eval_runs").glob("*.json"))
+             for item in json.loads(path.read_text(encoding="utf-8"))["output_items"]]
+    usage = [((result.get("properties") or {}).get("prompt_tokens") or 0,
+              (result.get("properties") or {}).get("completion_tokens") or 0)
+             for item in items for result in item.get("results") or []]
+    return {"eval_runs": len(list((run / "eval_runs").glob("*.json"))), "calls": len(usage),
+            "input_tokens": sum(u[0] for u in usage), "output_tokens": sum(u[1] for u in usage)}
 
 
 def main() -> None:
@@ -90,13 +103,16 @@ def main() -> None:
     report = {
         "static_formula": static_formula(args.rows, args.candidates, args.evaluators, models, prices),
         "estimate_api": json.loads(estimate_path.read_text(encoding="utf-8")) if estimate_path.exists() else None,
-        "measured": measured(job, prices),
+        "measured": measured(job, prices, models),
+        "judge_calls_in_eval_runs": judge_calls(args.run) if (args.run / "eval_runs").is_dir() else None,
         "prices": {"date": prices["date"], "region": prices["region"]},
     }
+    report["measured_total_jpy"] = round(sum(r["cost_jpy"] or 0 for r in report["measured"]), 2)
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "costs.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n",
                                          encoding="utf-8", newline="\n")
-    print(json.dumps({k: report[k] for k in ("static_formula", "measured")}, ensure_ascii=False, indent=2))
+    print(json.dumps({k: report[k] for k in ("static_formula", "measured", "judge_calls_in_eval_runs",
+                                              "measured_total_jpy")}, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

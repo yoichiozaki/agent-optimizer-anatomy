@@ -1,0 +1,280 @@
+{
+  "id": "opt_30b3d65b2c664d3b852f5d22ce02e985",
+  "status": "succeeded",
+  "display_name": "anatomy-run-a",
+  "target_configuration": {
+    "type": "foundry_agent",
+    "name": "expense-review-agent",
+    "version": "3"
+  },
+  "optimization_model_configuration": {
+    "model": "gpt-5.4"
+  },
+  "optimization_configuration": {
+    "type": "agent_optimization",
+    "goal": "improve_quality",
+    "evaluation_configuration": {
+      "training_set": {
+        "type": "target_completion",
+        "source": {
+          "type": "dataset_reference",
+          "name": "expense-train",
+          "version": "2"
+        }
+      },
+      "validation_set": {
+        "type": "target_completion",
+        "source": {
+          "type": "dataset_reference",
+          "name": "expense-validation",
+          "version": "2"
+        }
+      },
+      "evaluators": [
+        {
+          "name": "task_adherence"
+        }
+      ],
+      "evaluation_model": {
+        "model": "gpt-5.4-mini"
+      },
+      "max_concurrent_agent_runs": 1
+    },
+    "candidate_search_configuration": {
+      "max_candidates": 3
+    },
+    "baseline_agent_configuration": {
+      "system_prompt": "あなたは株式会社コントソ経理部で、経費精算の一次審査を担当するアシスタントです。\n\n申請 ID を受け取ったら、ツールで申請の内容、申請者、経費の規程を確認し、規程に照らして明細を 1 件ずつ審査してください。規程に書かれていないことは推測で決めないでください。\n\n回答の最後に、次の 4 行をこの形式のまま書いてください。\n\n判定: 承認 または 差戻し\n違反明細: 違反のある明細の ID をカンマ区切りで（なければ「なし」）\n精算可能額: 〇〇円\n承認者: 課長、部長、本部長、役員のいずれか（差戻しの場合は「なし」）",
+      "current_model": "gpt-4.1-mini",
+      "skills": [
+        {
+          "name": "foreign-currency",
+          "description": "外貨建ての明細があるときに使う。",
+          "body": "# 外貨建ての明細の確認\n\n社内換算レートを取得して円に換算してから審査する。"
+        },
+        {
+          "name": "per-person-check",
+          "description": "交際費や会議費の明細を審査するときに使う。1 人あたりの金額を確認する。",
+          "body": "# 1 人あたりの金額の確認\n\n参加者の人数で金額を割って 1 人あたりの金額を出し、規程の上限と比べる。"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_expense_report",
+            "description": "経費申請の内容（申請者、申請日、明細）を取得する。",
+            "parameters": {
+              "properties": {
+                "report_id": {
+                  "description": "申請 ID（例: EXP-2026-0001）",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "report_id"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_employee",
+            "description": "社員の情報（氏名、所属、役職）を取得する。",
+            "parameters": {
+              "properties": {
+                "employee_id": {
+                  "description": "社員番号",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "employee_id"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_common_rules",
+            "description": "経費精算の共通ルールを取得する。",
+            "parameters": {
+              "properties": {},
+              "type": "object"
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_expense_policy",
+            "description": "経費区分ごとの規程を取得する。",
+            "parameters": {
+              "properties": {
+                "category": {
+                  "description": "経費区分",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "category"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_exchange_rate",
+            "description": "外貨の社内換算レートを取得する。",
+            "parameters": {
+              "properties": {
+                "currency": {
+                  "description": "通貨",
+                  "type": "string"
+                },
+                "date": {
+                  "description": "日付",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "currency",
+                "date"
+              ],
+              "type": "object"
+            }
+          }
+        }
+      ]
+    },
+    "agent_optimization_space": {
+      "target_attributes": [
+        "instructions",
+        "tools",
+        "skills"
+      ]
+    }
+  },
+  "result": {
+    "candidate_summary": {
+      "completed_candidate_count": 3,
+      "baseline_id": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0000",
+      "best_id": "cand_opt_30b3d65b2c664d3b852f5d22ce02e985_0003",
+      "baseline_score": 0.6791666666666667,
+      "best_score": 0.7141666666666667
+    },
+    "token_usage": [
+      {
+        "stage": "agent",
+        "input_tokens": 1335114,
+        "output_tokens": 70000,
+        "total_tokens": 1405114,
+        "cached_tokens": 916992,
+        "cache_creation_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      {
+        "stage": "evaluation",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "input_tokens": 197682,
+        "output_tokens": 12447,
+        "total_tokens": 210129,
+        "cached_tokens": 0,
+        "cache_creation_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      {
+        "stage": "evaluation",
+        "model": "gpt-5.4-mini",
+        "input_tokens": 739358,
+        "output_tokens": 22222,
+        "total_tokens": 761580,
+        "cached_tokens": 0,
+        "cache_creation_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      {
+        "stage": "optimization",
+        "model": "gpt-5.4",
+        "input_tokens": 68994,
+        "output_tokens": 16822,
+        "total_tokens": 85816,
+        "cached_tokens": 0,
+        "cache_creation_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    ],
+    "latency_metrics": [
+      {
+        "stage": "agent",
+        "avg_latency_ms": 13647,
+        "call_count": 98
+      }
+    ],
+    "termination_reason": "completed"
+  },
+  "activity_progress": {
+    "tracking_status": "available",
+    "activities": [
+      {
+        "id": "create_optimization_job",
+        "attempt_number": 1,
+        "order": 0,
+        "title": "Create optimization job",
+        "status": "completed",
+        "started_at": 1796647186,
+        "completed_at": 1796647186,
+        "duration_ms": 387,
+        "detail_markdown": "Create an optimization job for the requested strategy.",
+        "references": []
+      },
+      {
+        "id": "prepare_for_optimization",
+        "attempt_number": 1,
+        "order": 1,
+        "title": "Prepare for optimization",
+        "status": "completed",
+        "started_at": 1796647199,
+        "completed_at": 1796647201,
+        "duration_ms": 1256,
+        "detail_markdown": "Resolve the baseline, evaluation inputs, and allowed optimization targets.",
+        "references": []
+      },
+      {
+        "id": "run_optimization",
+        "attempt_number": 1,
+        "order": 2,
+        "title": "Run optimization",
+        "status": "completed",
+        "started_at": 1796647201,
+        "completed_at": 1796649976,
+        "duration_ms": 2775366,
+        "detail_markdown": "Compare candidates using the configured quality objective, selecting the best evaluated configuration, including the baseline.",
+        "references": []
+      },
+      {
+        "id": "complete_job",
+        "attempt_number": 1,
+        "order": 3,
+        "title": "Job completion",
+        "status": "completed",
+        "started_at": 1796649976,
+        "completed_at": 1796649976,
+        "duration_ms": 0,
+        "detail_markdown": "Optimization job completed successfully. Results are ready to review.",
+        "references": []
+      }
+    ],
+    "updated_at": 1796649976,
+    "observed_at": 1796650012
+  },
+  "run_duration_ms": 2772369,
+  "created_at": 1796647186,
+  "updated_at": 1796649976
+}

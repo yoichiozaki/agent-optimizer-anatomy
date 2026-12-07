@@ -1,5 +1,6 @@
 datasets:
   - name: expense-train
+    version: "2"
 evals:
   - name: run-b
     description: Basic quality evaluation for expense-review-agent

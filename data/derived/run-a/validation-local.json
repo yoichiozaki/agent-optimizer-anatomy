@@ -1,0 +1,59 @@
+{
+  "base": {
+    "tag": "runa-val-base-r3",
+    "runs": 36,
+    "errors": 0,
+    "exact": 0.3889,
+    "exact_by_repeat": {
+      "0": 0.4167,
+      "1": 0.1667,
+      "2": 0.5833
+    },
+    "fields": {
+      "decision": 0.8333,
+      "violations": 0.75,
+      "reimbursable_jpy": 0.3889,
+      "approver": 0.8056
+    },
+    "mean_tokens": {
+      "input_tokens": 8379.6,
+      "output_tokens": 719.1,
+      "cached_tokens": 3114.7
+    },
+    "cost_jpy_per_run": 0.57
+  },
+  "candidate": {
+    "tag": "runa-val-c3-r3",
+    "runs": 36,
+    "errors": 0,
+    "exact": 0.5833,
+    "exact_by_repeat": {
+      "0": 0.6667,
+      "1": 0.3333,
+      "2": 0.75
+    },
+    "fields": {
+      "decision": 0.8056,
+      "violations": 0.7778,
+      "reimbursable_jpy": 0.6111,
+      "approver": 0.8056
+    },
+    "mean_tokens": {
+      "input_tokens": 28010.4,
+      "output_tokens": 640.6,
+      "cached_tokens": 23207.1
+    },
+    "cost_jpy_per_run": 0.84
+  },
+  "paired": {
+    "rows": 12,
+    "mean_difference": 0.1944,
+    "bootstrap_95": [
+      0.0278,
+      0.3889
+    ],
+    "rows_better": 5,
+    "rows_worse": 1,
+    "rows_same": 6
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "tag": "runa-val-c3-r3",
+  "split": "validation",
+  "source": "local:data/derived/run-a/configs/attempt-0017",
+  "candidate": "attempt-0017",
+  "fingerprints": {
+    "config": "181b160b19d8",
+    "instructions": "ff9b2f8a0330",
+    "tools": "bde05b9b0143",
+    "tools_schema": "d88e3e3b7976",
+    "skills": "14803183d280",
+    "model": "gpt-4.1-mini",
+    "temperature": null
+  },
+  "fake": false,
+  "runs": 36,
+  "errors": 0,
+  "exact": 0.5833,
+  "fields": {
+    "decision": 0.8056,
+    "violations": 0.7778,
+    "reimbursable_jpy": 0.6111,
+    "approver": 0.8056
+  },
+  "by_scenario": {
+    "clean_bucho_band": 1.0,
+    "consumables_incl_trap": 0.333,
+    "deadline_boundary_ok": 0.667,
+    "ent_over": 1.0,
+    "ent_taxexcl_ok": 0.333,
+    "escalation_kacho": 0.0,
+    "fx_receipt_ng": 0.667,
+    "hotel_shunin_over": 0.667,
+    "mtg_external": 0.667,
+    "mtg_taxexcl_ok": 0.0,
+    "receipt_missing": 0.667,
+    "taxi_night_ok": 1.0
+  },
+  "mean_input_tokens": 28010.4,
+  "mean_output_tokens": 640.6,
+  "mean_rounds": 5.25
+}

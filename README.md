@@ -15,7 +15,7 @@ Microsoft Foundry の Agent Optimizer が、ホスト型エージェントに対
 | `scripts/` | データ生成、ローカル評価、ジョブ・候補・評価ラン・観測ログの取得、事前見積もり、価格表 |
 | `analysis/` | 生データから記事の数字を出すスクリプト |
 | `data/raw/` | 取得した生データ。サブスクリプション ID などは取り除いてから置く |
-| `data/derived/` | `analysis/` と `scripts/run_local_eval.py` の出力。`run-a/` と `run-b/` が最適化ジョブの解析、`local-eval/` が手元での評価（較正とホールドアウト） |
+| `data/derived/` | `analysis/` と `scripts/run_local_eval.py` の出力。`run-a/` と `run-b/` が最適化ジョブの解析、`local-eval/` が手元での評価（較正とホールドアウト）、`figures.json` が記事のグラフの数値 |
 | `notes/discrepancies.md` | ドキュメント間の食い違いと、観測で確かめた結果 |
 
 ## エージェントが記録するもの
@@ -136,6 +136,14 @@ uv run python -m analysis.holdout --base runb-hold-base-r3 --candidate runb-hold
 ```
 
 検証用での確認（`data/derived/run-a/validation-local.json`）は、`--split validation` とタグ `runa-val-base-r3` / `runa-val-c3-r3` で同じことをしたものです。
+
+### 記事のグラフの数値（課金なし）
+
+記事のグラフに使う数値は、上の解析とホールドアウトでの比較の出力からまとめて作ります。出力の `data/derived/figures.json` は、ブログ側に `src/data/agent-optimizer-anatomy-figures.json` としてそのままコピーしています。
+
+```sh
+uv run python -m analysis.figures --out data/derived/figures.json
+```
 
 ## ライセンス
 

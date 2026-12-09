@@ -48,3 +48,28 @@ def test_figures_reproduce_the_numbers_quoted_in_the_article():
     assert [c["round"] for c in run_a["canaries"] if c["hits"]["query"]] == [1, 2, 3, 4, 5, 7, 8, 9]
     assert not any(c["hits"][s] for c in run_a["canaries"] for s in ("tool_output", "ground_truth", "criteria"))
     assert report["holdout"]["run_a_holdout"]["ci95"] == [-0.0533, 0.2267]
+
+
+def test_figures_for_the_section_charts_match_the_article():
+    report = build()
+    run_a = report["run_a"]
+    assert run_a["startup"]["new_version_to_process_s"] == [50.7, 61.8]
+    assert run_a["startup"]["process_to_first_request_s"] == [1.8, 2.9]
+    assert run_a["startup"]["batch_s"]["3"]["mean"] == 38.3
+    verdicts = {v["round"]: v for v in run_a["screening_verdicts"]}
+    assert (verdicts[5]["task_adherence"], verdicts[5]["exact"], verdicts[5]["accepted"]) == (
+        {"parent": 0, "child": 3}, {"parent": 3, "child": 0}, False)
+    assert (verdicts[9]["task_adherence"], verdicts[9]["exact"], verdicts[9]["accepted"]) == (
+        {"parent": 3, "child": 0}, {"parent": 2, "child": 3}, True)
+    measured = run_a["tokens_per_call"]["measured"]
+    assert [(measured[s]["input"], measured[s]["output"]) for s in ("agent", "task_adherence", "criteria",
+                                                                  "optimization")] == [
+        (13624, 714), (2017, 127), (1886, 57), (7666, 1869)]
+    assert [c["input_tokens"] for c in run_a["sample_trace"]["model_calls"]] == [601, 1097, 2195]
+    assert run_a["instruction_sections"]["chars"] == 3373
+    assert not run_a["tool_descriptions"]["schema_changed"]
+    assert [s["calls"] for s in report["cost_formula_example"]["stages"].values()] == [60, 120, 12]
+    errors = report["baseline_errors"]
+    assert errors["reimbursable_errors"] == {"arithmetic": 21, "off_by_1_to_3_yen": 7, "follows_own_violations": 6}
+    assert errors["accuracy"]["first"]["train"]["exact"] == 0.84
+    assert report["draft_versions"]["listing"] == {"versions": 16, "drafts": 12, "active": 16}

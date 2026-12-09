@@ -613,7 +613,640 @@
           "criteria": []
         }
       }
-    ]
+    ],
+    "startup": {
+      "processes": 22,
+      "new_versions": 10,
+      "new_version_to_process_s": [
+        50.7,
+        61.8
+      ],
+      "process_to_first_request_s": [
+        1.8,
+        2.9
+      ],
+      "batch_s": {
+        "3": {
+          "batches": 18,
+          "mean": 38.3
+        },
+        "10": {
+          "batches": 2,
+          "mean": 110.4
+        },
+        "12": {
+          "batches": 2,
+          "mean": 145.4
+        }
+      }
+    },
+    "round_sessions": {
+      "round": 4,
+      "candidate": "candidate_1",
+      "sessions": [
+        {
+          "kind": "parent",
+          "agent_version": "draft-1796647203413",
+          "requests": 3,
+          "new_version": false,
+          "version_created": -928.7,
+          "process_start": 0.0,
+          "first_request": 1.9,
+          "end": 37.0
+        },
+        {
+          "kind": "child",
+          "agent_version": "draft-1796648210633",
+          "requests": 3,
+          "new_version": true,
+          "version_created": 78.3,
+          "process_start": 138.3,
+          "first_request": 140.1,
+          "end": 176.5
+        },
+        {
+          "kind": "full",
+          "agent_version": "draft-1796648210633",
+          "requests": 10,
+          "new_version": false,
+          "version_created": 78.3,
+          "process_start": 204.9,
+          "first_request": 207.8,
+          "end": 324.4
+        }
+      ]
+    },
+    "row_scores": {
+      "candidate": "baseline",
+      "avg_score": 0.679,
+      "rows": [
+        {
+          "row": "val-01",
+          "scores": {
+            "task_adherence": 1.0,
+            "decision": 0.0,
+            "violations": 0.75,
+            "reimbursable": 0.25,
+            "approver": 0.0
+          },
+          "composite": 0.4
+        },
+        {
+          "row": "val-02",
+          "scores": {
+            "task_adherence": 0.0,
+            "decision": 0.875,
+            "violations": 0.75,
+            "reimbursable": 0.0,
+            "approver": 1.0
+          },
+          "composite": 0.525
+        },
+        {
+          "row": "val-03",
+          "scores": {
+            "task_adherence": 1.0,
+            "decision": 1.0,
+            "violations": 1.0,
+            "reimbursable": 1.0,
+            "approver": 1.0
+          },
+          "composite": 1.0
+        },
+        {
+          "row": "val-04",
+          "scores": {
+            "task_adherence": 1.0,
+            "decision": 1.0,
+            "violations": 0.95,
+            "reimbursable": 0.95,
+            "approver": 1.0
+          },
+          "composite": 0.98
+        },
+        {
+          "row": "val-05",
+          "scores": {
+            "task_adherence": 1.0,
+            "decision": 1.0,
+            "violations": 1.0,
+            "reimbursable": 1.0,
+            "approver": 1.0
+          },
+          "composite": 1.0
+        },
+        {
+          "row": "val-06",
+          "scores": {
+            "task_adherence": 1.0,
+            "decision": 0.25,
+            "violations": 0.0,
+            "reimbursable": 0.0,
+            "approver": 0.25
+          },
+          "composite": 0.3
+        },
+        {
+          "row": "val-07",
+          "scores": {
+            "task_adherence": 1.0,
+            "decision": 0.0,
+            "violations": 0.0,
+            "reimbursable": 0.0,
+            "approver": 0.0
+          },
+          "composite": 0.2
+        },
+        {
+          "row": "val-08",
+          "scores": {
+            "task_adherence": 0.0,
+            "decision": 1.0,
+            "violations": 1.0,
+            "reimbursable": 1.0,
+            "approver": 0.0
+          },
+          "composite": 0.6
+        },
+        {
+          "row": "val-09",
+          "scores": {
+            "task_adherence": 1.0,
+            "decision": 1.0,
+            "violations": 1.0,
+            "reimbursable": 1.0,
+            "approver": 1.0
+          },
+          "composite": 1.0
+        },
+        {
+          "row": "val-10",
+          "scores": {
+            "task_adherence": 1.0,
+            "decision": 1.0,
+            "violations": 1.0,
+            "reimbursable": 1.0,
+            "approver": 1.0
+          },
+          "composite": 1.0
+        },
+        {
+          "row": "val-11",
+          "scores": {
+            "task_adherence": 0.0,
+            "decision": 0.875,
+            "violations": 0.375,
+            "reimbursable": 0.0,
+            "approver": 1.0
+          },
+          "composite": 0.45
+        },
+        {
+          "row": "val-12",
+          "scores": {
+            "task_adherence": 1.0,
+            "decision": 0.8,
+            "violations": 0.8,
+            "reimbursable": 0.875,
+            "approver": 0.0
+          },
+          "composite": 0.695
+        }
+      ]
+    },
+    "screening_verdicts": [
+      {
+        "round": 1,
+        "rows": [
+          "train-15",
+          "train-01",
+          "train-24"
+        ],
+        "task_adherence": {
+          "parent": 2,
+          "child": 2
+        },
+        "exact": {
+          "parent": 1,
+          "child": 0
+        },
+        "accepted": false
+      },
+      {
+        "round": 2,
+        "rows": [
+          "train-19",
+          "train-07",
+          "train-06"
+        ],
+        "task_adherence": {
+          "parent": 3,
+          "child": 1
+        },
+        "exact": {
+          "parent": 1,
+          "child": 1
+        },
+        "accepted": false
+      },
+      {
+        "round": 3,
+        "rows": [
+          "train-08",
+          "train-11",
+          "train-23"
+        ],
+        "task_adherence": {
+          "parent": 2,
+          "child": 2
+        },
+        "exact": {
+          "parent": 2,
+          "child": 1
+        },
+        "accepted": false
+      },
+      {
+        "round": 4,
+        "rows": [
+          "train-21",
+          "train-05",
+          "train-03"
+        ],
+        "task_adherence": {
+          "parent": 2,
+          "child": 1
+        },
+        "exact": {
+          "parent": 0,
+          "child": 1
+        },
+        "accepted": true
+      },
+      {
+        "round": 5,
+        "rows": [
+          "train-22",
+          "train-04",
+          "train-18"
+        ],
+        "task_adherence": {
+          "parent": 0,
+          "child": 3
+        },
+        "exact": {
+          "parent": 3,
+          "child": 0
+        },
+        "accepted": false
+      },
+      {
+        "round": 6,
+        "rows": [
+          "train-12",
+          "train-20",
+          "train-10"
+        ],
+        "task_adherence": {
+          "parent": 3,
+          "child": 0
+        },
+        "exact": {
+          "parent": 3,
+          "child": 1
+        },
+        "accepted": false
+      },
+      {
+        "round": 7,
+        "rows": [
+          "train-13",
+          "train-16",
+          "train-17"
+        ],
+        "task_adherence": {
+          "parent": 2,
+          "child": 2
+        },
+        "exact": {
+          "parent": 3,
+          "child": 1
+        },
+        "accepted": false
+      },
+      {
+        "round": 8,
+        "rows": [
+          "train-09",
+          "train-02",
+          "train-14"
+        ],
+        "task_adherence": {
+          "parent": 1,
+          "child": 3
+        },
+        "exact": {
+          "parent": 1,
+          "child": 1
+        },
+        "accepted": true
+      },
+      {
+        "round": 9,
+        "rows": [
+          "train-25",
+          "train-25",
+          "train-14"
+        ],
+        "task_adherence": {
+          "parent": 3,
+          "child": 0
+        },
+        "exact": {
+          "parent": 2,
+          "child": 3
+        },
+        "accepted": true
+      }
+    ],
+    "instruction_sections": {
+      "candidate": "candidate_3",
+      "chars": 3373,
+      "baseline_chars": 262,
+      "sections": [
+        {
+          "heading": null,
+          "chars": 137
+        },
+        {
+          "heading": "最重要ルール",
+          "chars": 211
+        },
+        {
+          "heading": "入力の想定",
+          "chars": 186
+        },
+        {
+          "heading": "審査の基本手順",
+          "chars": 320
+        },
+        {
+          "heading": "出力方針",
+          "chars": 289
+        },
+        {
+          "heading": "判定ルール",
+          "chars": 237
+        },
+        {
+          "heading": "承認者の決め方",
+          "chars": 207
+        },
+        {
+          "heading": "規程適用時の具体ルール（ツールで確認した規程が優先）",
+          "chars": 796
+        },
+        {
+          "heading": "税額計算",
+          "chars": 258
+        },
+        {
+          "heading": "申請期限",
+          "chars": 106
+        },
+        {
+          "heading": "精算可能額の考え方",
+          "chars": 205
+        },
+        {
+          "heading": "違反明細の書き方",
+          "chars": 88
+        },
+        {
+          "heading": "避けるべき誤り",
+          "chars": 156
+        },
+        {
+          "heading": "回答テンプレートの目安",
+          "chars": 177
+        }
+      ]
+    },
+    "tool_descriptions": {
+      "tools": [
+        {
+          "tool": "get_expense_report",
+          "baseline": {
+            "function": 25,
+            "parameters": 23
+          },
+          "rewrites": [
+            {
+              "round": 4,
+              "function": 361,
+              "parameters": 156
+            },
+            {
+              "round": 8,
+              "function": 332,
+              "parameters": 99
+            }
+          ]
+        },
+        {
+          "tool": "get_employee",
+          "baseline": {
+            "function": 21,
+            "parameters": 4
+          },
+          "rewrites": [
+            {
+              "round": 4,
+              "function": 263,
+              "parameters": 70
+            },
+            {
+              "round": 8,
+              "function": 175,
+              "parameters": 83
+            }
+          ]
+        },
+        {
+          "tool": "get_common_rules",
+          "baseline": {
+            "function": 32,
+            "parameters": 0
+          },
+          "rewrites": [
+            {
+              "round": 4,
+              "function": 376,
+              "parameters": 0
+            },
+            {
+              "round": 8,
+              "function": 242,
+              "parameters": 0
+            }
+          ]
+        },
+        {
+          "tool": "get_expense_policy",
+          "baseline": {
+            "function": 15,
+            "parameters": 4
+          },
+          "rewrites": [
+            {
+              "round": 4,
+              "function": 366,
+              "parameters": 123
+            },
+            {
+              "round": 8,
+              "function": 260,
+              "parameters": 132
+            }
+          ]
+        },
+        {
+          "tool": "get_exchange_rate",
+          "baseline": {
+            "function": 16,
+            "parameters": 4
+          },
+          "rewrites": [
+            {
+              "round": 4,
+              "function": 341,
+              "parameters": 205
+            },
+            {
+              "round": 8,
+              "function": 182,
+              "parameters": 185
+            }
+          ]
+        }
+      ],
+      "schema_changed": false
+    },
+    "tokens_per_call": {
+      "assumed": {
+        "agent": {
+          "input": 2000,
+          "output": 400
+        },
+        "evaluation": {
+          "input": 3000,
+          "output": 120
+        },
+        "optimization": {
+          "input": 6000,
+          "output": 2000
+        }
+      },
+      "measured": {
+        "agent": {
+          "calls": 98,
+          "calls_assumed": false,
+          "input": 13624,
+          "output": 714,
+          "cached_share": 0.687
+        },
+        "task_adherence": {
+          "calls": 98,
+          "calls_assumed": false,
+          "input": 2017,
+          "output": 127
+        },
+        "criteria": {
+          "calls": 392,
+          "calls_assumed": true,
+          "input": 1886,
+          "output": 57
+        },
+        "optimization": {
+          "calls": 9,
+          "calls_assumed": true,
+          "input": 7666,
+          "output": 1869
+        }
+      },
+      "model_calls_per_run": {
+        "mean": 4.71,
+        "min": 2,
+        "max": 9
+      }
+    },
+    "sample_trace": {
+      "row": "val-03",
+      "agent_version": "draft-1796647203413",
+      "exact": true,
+      "seconds": 8.9,
+      "model_calls": [
+        {
+          "round": 1,
+          "input_tokens": 601,
+          "output_tokens": 24,
+          "tools": [
+            {
+              "tool": "get_expense_report",
+              "arguments": {
+                "report_id": "EXP-2026-7572"
+              },
+              "result_chars": 1097
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "input_tokens": 1097,
+          "output_tokens": 81,
+          "tools": [
+            {
+              "tool": "get_employee",
+              "arguments": {
+                "employee_id": "E1101"
+              },
+              "result_chars": 77
+            },
+            {
+              "tool": "get_common_rules",
+              "arguments": {},
+              "result_chars": 1089
+            },
+            {
+              "tool": "get_expense_policy",
+              "arguments": {
+                "category": "宿泊費"
+              },
+              "result_chars": 132
+            },
+            {
+              "tool": "get_expense_policy",
+              "arguments": {
+                "category": "交通費"
+              },
+              "result_chars": 173
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "input_tokens": 2195,
+          "output_tokens": 618,
+          "tools": []
+        }
+      ],
+      "answer_lines": [
+        "判定: 承認",
+        "違反明細: なし",
+        "精算可能額: 46,341円",
+        "承認者: 部長"
+      ]
+    }
   },
   "run_b": {
     "timeline": {
@@ -779,6 +1412,169 @@
         "optimization": 15.88,
         "total": 151.35
       }
+    }
+  },
+  "cost_formula_example": {
+    "rows": 20,
+    "candidates": 2,
+    "evaluators": 2,
+    "stages": {
+      "agent": {
+        "calls": 60,
+        "input_per_call": 2000,
+        "output_per_call": 400
+      },
+      "evaluation": {
+        "calls": 120,
+        "input_per_call": 3000,
+        "output_per_call": 120
+      },
+      "optimization": {
+        "calls": 12,
+        "input_per_call": 6000,
+        "output_per_call": 2000
+      }
+    }
+  },
+  "baseline_errors": {
+    "sizes": {
+      "train": 25,
+      "validation": 12,
+      "holdout": 25
+    },
+    "accuracy": {
+      "first": {
+        "train": {
+          "exact": 0.84,
+          "runs": 25
+        },
+        "validation": {
+          "exact": 0.9167,
+          "runs": 12
+        }
+      },
+      "final": {
+        "train": {
+          "exact": 0.62,
+          "runs": 50
+        },
+        "validation": {
+          "exact": 0.5833,
+          "runs": 36
+        }
+      }
+    },
+    "runs": 86,
+    "exact": 52,
+    "wrong_by_field": {
+      "decision": 3,
+      "violations": 10,
+      "reimbursable_jpy": 34,
+      "approver": 4
+    },
+    "reimbursable_errors": {
+      "arithmetic": 21,
+      "off_by_1_to_3_yen": 7,
+      "follows_own_violations": 6
+    }
+  },
+  "draft_versions": {
+    "runs": {
+      "run_a": {
+        "start_min": 0.0,
+        "end_min": 46.533
+      },
+      "run_b": {
+        "start_min": 72.017,
+        "end_min": 96.184
+      }
+    },
+    "versions": [
+      {
+        "version": "1",
+        "draft": false,
+        "created_min": -38.883
+      },
+      {
+        "version": "2",
+        "draft": false,
+        "created_min": -6.533
+      },
+      {
+        "version": "3",
+        "draft": false,
+        "created_min": -2.55
+      },
+      {
+        "version": "draft-1796647203413",
+        "draft": true,
+        "created_min": 0.283
+      },
+      {
+        "version": "draft-1796647575239",
+        "draft": true,
+        "created_min": 6.483
+      },
+      {
+        "version": "draft-1796647777468",
+        "draft": true,
+        "created_min": 9.85
+      },
+      {
+        "version": "draft-1796647996024",
+        "draft": true,
+        "created_min": 13.5
+      },
+      {
+        "version": "draft-1796648210633",
+        "draft": true,
+        "created_min": 17.067
+      },
+      {
+        "version": "draft-1796648624473",
+        "draft": true,
+        "created_min": 23.967
+      },
+      {
+        "version": "draft-1796648848960",
+        "draft": true,
+        "created_min": 27.717
+      },
+      {
+        "version": "draft-1796649061898",
+        "draft": true,
+        "created_min": 31.25
+      },
+      {
+        "version": "draft-1796649266043",
+        "draft": true,
+        "created_min": 34.667
+      },
+      {
+        "version": "draft-1796649639692",
+        "draft": true,
+        "created_min": 40.883
+      },
+      {
+        "version": "4",
+        "draft": false,
+        "created_min": 64.917
+      },
+      {
+        "version": "draft-1796652069813",
+        "draft": true,
+        "created_min": 81.383
+      },
+      {
+        "version": "draft-1796652297654",
+        "draft": true,
+        "created_min": 85.183
+      }
+    ],
+    "listing": {
+      "versions": 16,
+      "drafts": 12,
+      "active": 16
     }
   },
   "judge_agreement": {

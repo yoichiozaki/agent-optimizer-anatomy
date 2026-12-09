@@ -145,6 +145,12 @@ uv run python -m analysis.holdout --base runb-hold-base-r3 --candidate runb-hold
 uv run python -m analysis.figures --out data/derived/figures.json
 ```
 
+記事のスクロールで動く図（ラウンドごとの設定の移り変わり）には、各ラウンドで書き換えた部品の本文と、その本文に入った screening の 3 件の値をまとめた `data/derived/evolution.json` を使います。ブログ側には `src/data/agent-optimizer-anatomy-evolution.json` としてコピーしています。`figures.json` を作ったあとに実行します。
+
+```sh
+uv run python -m analysis.evolution --out data/derived/evolution.json
+```
+
 ## ライセンス
 
 MIT

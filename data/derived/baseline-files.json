@@ -1,0 +1,31 @@
+{
+  "generated_by": "agent-optimizer-anatomy: uv run python -m analysis.baseline_files",
+  "revision": "2cc7792a870ac858dac53fec1fc6d5b2e9eb8099",
+  "files": [
+    {
+      "path": "metadata.yaml",
+      "content": "model: gpt-4.1-mini\ntemperature: 0\ninstruction_file: instructions.md\ntool_file: tools.json\nskill_dir: skills\n"
+    },
+    {
+      "path": "instructions.md",
+      "content": "あなたは株式会社コントソ経理部で、経費精算の一次審査を担当するアシスタントです。\n\n申請 ID を受け取ったら、ツールで申請の内容、申請者、経費の規程を確認し、規程に照らして明細を 1 件ずつ審査してください。規程に書かれていないことは推測で決めないでください。\n\n回答の最後に、次の 4 行をこの形式のまま書いてください。\n\n判定: 承認 または 差戻し\n違反明細: 違反のある明細の ID をカンマ区切りで（なければ「なし」）\n精算可能額: 〇〇円\n承認者: 課長、部長、本部長、役員のいずれか（差戻しの場合は「なし」）\n",
+      "chars": 262
+    },
+    {
+      "path": "tools.json",
+      "content": "[\n  {\n    \"type\": \"function\",\n    \"function\": {\n      \"name\": \"get_expense_report\",\n      \"description\": \"経費申請の内容（申請者、申請日、明細）を取得する。\",\n      \"parameters\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"report_id\": {\"type\": \"string\", \"description\": \"申請 ID（例: EXP-2026-0001）\"}\n        },\n        \"required\": [\"report_id\"]\n      }\n    }\n  },\n  {\n    \"type\": \"function\",\n    \"function\": {\n      \"name\": \"get_employee\",\n      \"description\": \"社員の情報（氏名、所属、役職）を取得する。\",\n      \"parameters\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"employee_id\": {\"type\": \"string\", \"description\": \"社員番号\"}\n        },\n        \"required\": [\"employee_id\"]\n      }\n    }\n  },\n  {\n    \"type\": \"function\",\n    \"function\": {\n      \"name\": \"get_common_rules\",\n      \"description\": \"経費精算の共通ルールを取得する。\",\n      \"parameters\": {\"type\": \"object\", \"properties\": {}}\n    }\n  },\n  {\n    \"type\": \"function\",\n    \"function\": {\n      \"name\": \"get_expense_policy\",\n      \"description\": \"経費区分ごとの規程を取得する。\",\n      \"parameters\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"category\": {\"type\": \"string\", \"description\": \"経費区分\"}\n        },\n        \"required\": [\"category\"]\n      }\n    }\n  },\n  {\n    \"type\": \"function\",\n    \"function\": {\n      \"name\": \"get_exchange_rate\",\n      \"description\": \"外貨の社内換算レートを取得する。\",\n      \"parameters\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"currency\": {\"type\": \"string\", \"description\": \"通貨\"},\n          \"date\": {\"type\": \"string\", \"description\": \"日付\"}\n        },\n        \"required\": [\"currency\", \"date\"]\n      }\n    }\n  }\n]\n",
+      "tools": 5,
+      "description_chars": 128
+    },
+    {
+      "path": "skills/foreign-currency/SKILL.md",
+      "content": "---\nname: foreign-currency\ndescription: 外貨建ての明細があるときに使う。\n---\n\n# 外貨建ての明細の確認\n\n社内換算レートを取得して円に換算してから審査する。\n",
+      "body_chars": 39
+    },
+    {
+      "path": "skills/per-person-check/SKILL.md",
+      "content": "---\nname: per-person-check\ndescription: 交際費や会議費の明細を審査するときに使う。1 人あたりの金額を確認する。\n---\n\n# 1 人あたりの金額の確認\n\n参加者の人数で金額を割って 1 人あたりの金額を出し、規程の上限と比べる。\n",
+      "body_chars": 53
+    }
+  ]
+}

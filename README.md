@@ -151,6 +151,12 @@ uv run python -m analysis.figures --out data/derived/figures.json
 uv run python -m analysis.evolution --out data/derived/evolution.json
 ```
 
+2.3 節のファイルビューアーには、ベースラインの 5 つのファイルを最初に書いたときの内容で `data/derived/baseline-files.json` にまとめて使います。azd が最初の投入で `metadata.yaml` を書き直したため（temperature の行が消えた）、作業ツリーではなく最初のコミットから読みます。ブログ側には `src/data/agent-optimizer-anatomy-baseline-files.json` としてコピーしています。
+
+```sh
+uv run python -m analysis.baseline_files --out data/derived/baseline-files.json
+```
+
 ## ライセンス
 
 MIT

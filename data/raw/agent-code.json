@@ -1,0 +1,391 @@
+{
+  "generated_by": "agent-optimizer-anatomy: uv run python -m scripts.agent_code",
+  "downloaded_at": "2026-12-17T08:03:15+00:00",
+  "agent": "expense-review-agent",
+  "versions": [
+    {
+      "version": "1",
+      "azd_printed_sha256": "9fc49a30d5c45c48bdf5109216f43ba5937033b0000f04540df79e9296c9e875",
+      "zip_bytes": 25765,
+      "zip_sha256": "9fc49a30d5c45c48bdf5109216f43ba5937033b0000f04540df79e9296c9e875",
+      "entry_times": [
+        "1980-00-00T00:00:00"
+      ],
+      "entries": [
+        {
+          "path": ".agent_configs/baseline/instructions.md",
+          "bytes": 721,
+          "sha256": "8dd9a9abcf26441863f69c12ff41042e9777e468af0c5fc6943f60a3ffdf2158"
+        },
+        {
+          "path": ".agent_configs/baseline/metadata.yaml",
+          "bytes": 109,
+          "sha256": "2d5572643476f2c19517dd26cdb2322fe1ae34e69bd8115286642af1ee4f2bf6"
+        },
+        {
+          "path": ".agent_configs/baseline/skills/foreign-currency/SKILL.md",
+          "bytes": 204,
+          "sha256": "2867beca326ad276da6fb0bff9c7c4c34529627559c2b4df5b4432543b8b23d3"
+        },
+        {
+          "path": ".agent_configs/baseline/skills/per-person-check/SKILL.md",
+          "bytes": 292,
+          "sha256": "a488a0dc3c8fd64e8292b96dab65de7c892446e29d965d6625948079edfab9e8"
+        },
+        {
+          "path": ".agent_configs/baseline/tools.json",
+          "bytes": 1798,
+          "sha256": "c725fbfffbb8470384ed04cb20ddb567ed562f9ed11f3ae2c57c4f687aa65a73"
+        },
+        {
+          "path": "agent_loop.py",
+          "bytes": 7404,
+          "sha256": "9a7ce4d93562dca7737383a2f35eb8c02c39cc87abe6406c0274a19744db016a"
+        },
+        {
+          "path": "config_bundle.py",
+          "bytes": 9198,
+          "sha256": "840fae095342c31296c75beb3ff17f8c8c24f0ea2ce9bfd68ddeb9e9d32cb01c"
+        },
+        {
+          "path": "data/employees.json",
+          "bytes": 1434,
+          "sha256": "de788faacc5b91b96e5c79faec6d4fc8ecc356e7d82db8857a3ee5178cb0359c"
+        },
+        {
+          "path": "data/fx_rates.json",
+          "bytes": 9559,
+          "sha256": "619f5de917d56405cfc9abd950600cb2f0ed55b70f3d530483f89a4e87ba75d0"
+        },
+        {
+          "path": "data/policy.json",
+          "bytes": 4431,
+          "sha256": "1e8bf361ee39c69b2fbff68f7b4ceaa720d8437de60a104273527bb1f65c100c"
+        },
+        {
+          "path": "data/reports.json",
+          "bytes": 62656,
+          "sha256": "32ece4ecf8a4de89c1e75b7a565668d19c762463d126cd0fc2bddef37476f25f"
+        },
+        {
+          "path": "expense_tools.py",
+          "bytes": 2115,
+          "sha256": "358898c726a77802ade84ca52f20c8917b128dec991a2663de17669d1ce31284"
+        },
+        {
+          "path": "fake_model.py",
+          "bytes": 1959,
+          "sha256": "98a398c08f045662347ee8731962d0ac561e428e8c335037583b56bdb7f00bb6"
+        },
+        {
+          "path": "main.py",
+          "bytes": 7996,
+          "sha256": "a929340f944c6ff1eae0b74257431fd8af30f8ab19e3744065cc81f68e8e7025"
+        },
+        {
+          "path": "obs.local.json",
+          "bytes": 320,
+          "sha256": "3a1f714649c790bc69905624345d38f53ed093a7de01e5c4f7e589dc21a51083"
+        },
+        {
+          "path": "observe.py",
+          "bytes": 8720,
+          "sha256": "0ab8a976570a4d3e013e6bffc57924b3dde1d38df19a3f3ca3778b179d491654"
+        },
+        {
+          "path": "requirements.txt",
+          "bytes": 265,
+          "sha256": "74cd28f1afbd35eac41d6988dea44024b6facf5f3fcf5f57b0ee19d47aed705d"
+        }
+      ]
+    },
+    {
+      "version": "2",
+      "azd_printed_sha256": "7c90eaf10bb953c997706839a7a6692f76880162d78f44e0bcb2fb0ecd6523d0",
+      "zip_bytes": 28185,
+      "zip_sha256": "7c90eaf10bb953c997706839a7a6692f76880162d78f44e0bcb2fb0ecd6523d0",
+      "entry_times": [
+        "1980-00-00T00:00:00"
+      ],
+      "entries": [
+        {
+          "path": ".agent_configs/baseline/instructions.md",
+          "bytes": 721,
+          "sha256": "8dd9a9abcf26441863f69c12ff41042e9777e468af0c5fc6943f60a3ffdf2158"
+        },
+        {
+          "path": ".agent_configs/baseline/metadata.yaml",
+          "bytes": 109,
+          "sha256": "2d5572643476f2c19517dd26cdb2322fe1ae34e69bd8115286642af1ee4f2bf6"
+        },
+        {
+          "path": ".agent_configs/baseline/skills/foreign-currency/SKILL.md",
+          "bytes": 204,
+          "sha256": "2867beca326ad276da6fb0bff9c7c4c34529627559c2b4df5b4432543b8b23d3"
+        },
+        {
+          "path": ".agent_configs/baseline/skills/per-person-check/SKILL.md",
+          "bytes": 292,
+          "sha256": "a488a0dc3c8fd64e8292b96dab65de7c892446e29d965d6625948079edfab9e8"
+        },
+        {
+          "path": ".agent_configs/baseline/tools.json",
+          "bytes": 1798,
+          "sha256": "c725fbfffbb8470384ed04cb20ddb567ed562f9ed11f3ae2c57c4f687aa65a73"
+        },
+        {
+          "path": "agent_loop.py",
+          "bytes": 7404,
+          "sha256": "9a7ce4d93562dca7737383a2f35eb8c02c39cc87abe6406c0274a19744db016a"
+        },
+        {
+          "path": "config_bundle.py",
+          "bytes": 9198,
+          "sha256": "840fae095342c31296c75beb3ff17f8c8c24f0ea2ce9bfd68ddeb9e9d32cb01c"
+        },
+        {
+          "path": "data/employees.json",
+          "bytes": 1434,
+          "sha256": "de788faacc5b91b96e5c79faec6d4fc8ecc356e7d82db8857a3ee5178cb0359c"
+        },
+        {
+          "path": "data/fx_rates.json",
+          "bytes": 9559,
+          "sha256": "619f5de917d56405cfc9abd950600cb2f0ed55b70f3d530483f89a4e87ba75d0"
+        },
+        {
+          "path": "data/policy.json",
+          "bytes": 4431,
+          "sha256": "1e8bf361ee39c69b2fbff68f7b4ceaa720d8437de60a104273527bb1f65c100c"
+        },
+        {
+          "path": "data/reports.json",
+          "bytes": 107244,
+          "sha256": "824c2b192b6a2ff4aa96029cb0d4391aad83f408350330e6f6b2b2841808077a"
+        },
+        {
+          "path": "expense_tools.py",
+          "bytes": 2115,
+          "sha256": "358898c726a77802ade84ca52f20c8917b128dec991a2663de17669d1ce31284"
+        },
+        {
+          "path": "fake_model.py",
+          "bytes": 1959,
+          "sha256": "98a398c08f045662347ee8731962d0ac561e428e8c335037583b56bdb7f00bb6"
+        },
+        {
+          "path": "main.py",
+          "bytes": 7996,
+          "sha256": "a929340f944c6ff1eae0b74257431fd8af30f8ab19e3744065cc81f68e8e7025"
+        },
+        {
+          "path": "obs.local.json",
+          "bytes": 320,
+          "sha256": "3a1f714649c790bc69905624345d38f53ed093a7de01e5c4f7e589dc21a51083"
+        },
+        {
+          "path": "observe.py",
+          "bytes": 8720,
+          "sha256": "0ab8a976570a4d3e013e6bffc57924b3dde1d38df19a3f3ca3778b179d491654"
+        },
+        {
+          "path": "requirements.txt",
+          "bytes": 265,
+          "sha256": "74cd28f1afbd35eac41d6988dea44024b6facf5f3fcf5f57b0ee19d47aed705d"
+        }
+      ]
+    },
+    {
+      "version": "3",
+      "azd_printed_sha256": "b86537096b4c1c0f7fe3c1f52315eb4c4c818ceb105f43948f8756e74f6ab4d3",
+      "zip_bytes": 28187,
+      "zip_sha256": "b86537096b4c1c0f7fe3c1f52315eb4c4c818ceb105f43948f8756e74f6ab4d3",
+      "entry_times": [
+        "1980-00-00T00:00:00"
+      ],
+      "entries": [
+        {
+          "path": ".agent_configs/baseline/instructions.md",
+          "bytes": 721,
+          "sha256": "8dd9a9abcf26441863f69c12ff41042e9777e468af0c5fc6943f60a3ffdf2158"
+        },
+        {
+          "path": ".agent_configs/baseline/metadata.yaml",
+          "bytes": 109,
+          "sha256": "2d5572643476f2c19517dd26cdb2322fe1ae34e69bd8115286642af1ee4f2bf6"
+        },
+        {
+          "path": ".agent_configs/baseline/skills/foreign-currency/SKILL.md",
+          "bytes": 204,
+          "sha256": "2867beca326ad276da6fb0bff9c7c4c34529627559c2b4df5b4432543b8b23d3"
+        },
+        {
+          "path": ".agent_configs/baseline/skills/per-person-check/SKILL.md",
+          "bytes": 292,
+          "sha256": "a488a0dc3c8fd64e8292b96dab65de7c892446e29d965d6625948079edfab9e8"
+        },
+        {
+          "path": ".agent_configs/baseline/tools.json",
+          "bytes": 1798,
+          "sha256": "c725fbfffbb8470384ed04cb20ddb567ed562f9ed11f3ae2c57c4f687aa65a73"
+        },
+        {
+          "path": "agent_loop.py",
+          "bytes": 7404,
+          "sha256": "9a7ce4d93562dca7737383a2f35eb8c02c39cc87abe6406c0274a19744db016a"
+        },
+        {
+          "path": "config_bundle.py",
+          "bytes": 9198,
+          "sha256": "840fae095342c31296c75beb3ff17f8c8c24f0ea2ce9bfd68ddeb9e9d32cb01c"
+        },
+        {
+          "path": "data/employees.json",
+          "bytes": 1434,
+          "sha256": "de788faacc5b91b96e5c79faec6d4fc8ecc356e7d82db8857a3ee5178cb0359c"
+        },
+        {
+          "path": "data/fx_rates.json",
+          "bytes": 9559,
+          "sha256": "619f5de917d56405cfc9abd950600cb2f0ed55b70f3d530483f89a4e87ba75d0"
+        },
+        {
+          "path": "data/policy.json",
+          "bytes": 4431,
+          "sha256": "1e8bf361ee39c69b2fbff68f7b4ceaa720d8437de60a104273527bb1f65c100c"
+        },
+        {
+          "path": "data/reports.json",
+          "bytes": 107244,
+          "sha256": "824c2b192b6a2ff4aa96029cb0d4391aad83f408350330e6f6b2b2841808077a"
+        },
+        {
+          "path": "expense_tools.py",
+          "bytes": 2115,
+          "sha256": "358898c726a77802ade84ca52f20c8917b128dec991a2663de17669d1ce31284"
+        },
+        {
+          "path": "fake_model.py",
+          "bytes": 1959,
+          "sha256": "98a398c08f045662347ee8731962d0ac561e428e8c335037583b56bdb7f00bb6"
+        },
+        {
+          "path": "main.py",
+          "bytes": 7996,
+          "sha256": "a929340f944c6ff1eae0b74257431fd8af30f8ab19e3744065cc81f68e8e7025"
+        },
+        {
+          "path": "obs.local.json",
+          "bytes": 320,
+          "sha256": "52abfa8a1b6d396a3026f6a3230dfe4679afcd927cabd7cf3bcf697a3930876b"
+        },
+        {
+          "path": "observe.py",
+          "bytes": 8720,
+          "sha256": "0ab8a976570a4d3e013e6bffc57924b3dde1d38df19a3f3ca3778b179d491654"
+        },
+        {
+          "path": "requirements.txt",
+          "bytes": 265,
+          "sha256": "74cd28f1afbd35eac41d6988dea44024b6facf5f3fcf5f57b0ee19d47aed705d"
+        }
+      ]
+    },
+    {
+      "version": "4",
+      "azd_printed_sha256": "b8ecca0dea14203d512dd7ba105e263ab82bd1f33c2d36015e7b2932ecbe0b08",
+      "zip_bytes": 28176,
+      "zip_sha256": "b8ecca0dea14203d512dd7ba105e263ab82bd1f33c2d36015e7b2932ecbe0b08",
+      "entry_times": [
+        "1980-00-00T00:00:00"
+      ],
+      "entries": [
+        {
+          "path": ".agent_configs/baseline/instructions.md",
+          "bytes": 721,
+          "sha256": "8dd9a9abcf26441863f69c12ff41042e9777e468af0c5fc6943f60a3ffdf2158"
+        },
+        {
+          "path": ".agent_configs/baseline/metadata.yaml",
+          "bytes": 94,
+          "sha256": "d6db761a276bbce8217ff616a98722f1e510dee652903ee090fb26b42dc6eba8"
+        },
+        {
+          "path": ".agent_configs/baseline/skills/foreign-currency/SKILL.md",
+          "bytes": 204,
+          "sha256": "2867beca326ad276da6fb0bff9c7c4c34529627559c2b4df5b4432543b8b23d3"
+        },
+        {
+          "path": ".agent_configs/baseline/skills/per-person-check/SKILL.md",
+          "bytes": 292,
+          "sha256": "a488a0dc3c8fd64e8292b96dab65de7c892446e29d965d6625948079edfab9e8"
+        },
+        {
+          "path": ".agent_configs/baseline/tools.json",
+          "bytes": 1798,
+          "sha256": "c725fbfffbb8470384ed04cb20ddb567ed562f9ed11f3ae2c57c4f687aa65a73"
+        },
+        {
+          "path": "agent_loop.py",
+          "bytes": 7404,
+          "sha256": "9a7ce4d93562dca7737383a2f35eb8c02c39cc87abe6406c0274a19744db016a"
+        },
+        {
+          "path": "config_bundle.py",
+          "bytes": 9198,
+          "sha256": "840fae095342c31296c75beb3ff17f8c8c24f0ea2ce9bfd68ddeb9e9d32cb01c"
+        },
+        {
+          "path": "data/employees.json",
+          "bytes": 1434,
+          "sha256": "de788faacc5b91b96e5c79faec6d4fc8ecc356e7d82db8857a3ee5178cb0359c"
+        },
+        {
+          "path": "data/fx_rates.json",
+          "bytes": 9559,
+          "sha256": "619f5de917d56405cfc9abd950600cb2f0ed55b70f3d530483f89a4e87ba75d0"
+        },
+        {
+          "path": "data/policy.json",
+          "bytes": 4431,
+          "sha256": "1e8bf361ee39c69b2fbff68f7b4ceaa720d8437de60a104273527bb1f65c100c"
+        },
+        {
+          "path": "data/reports.json",
+          "bytes": 107244,
+          "sha256": "824c2b192b6a2ff4aa96029cb0d4391aad83f408350330e6f6b2b2841808077a"
+        },
+        {
+          "path": "expense_tools.py",
+          "bytes": 2115,
+          "sha256": "358898c726a77802ade84ca52f20c8917b128dec991a2663de17669d1ce31284"
+        },
+        {
+          "path": "fake_model.py",
+          "bytes": 1959,
+          "sha256": "98a398c08f045662347ee8731962d0ac561e428e8c335037583b56bdb7f00bb6"
+        },
+        {
+          "path": "main.py",
+          "bytes": 7996,
+          "sha256": "a929340f944c6ff1eae0b74257431fd8af30f8ab19e3744065cc81f68e8e7025"
+        },
+        {
+          "path": "obs.local.json",
+          "bytes": 320,
+          "sha256": "5fc7561b455259749697e01037b15b02904a4dfd3ac3b852ecb5d934c66e8a1e"
+        },
+        {
+          "path": "observe.py",
+          "bytes": 8720,
+          "sha256": "0ab8a976570a4d3e013e6bffc57924b3dde1d38df19a3f3ca3778b179d491654"
+        },
+        {
+          "path": "requirements.txt",
+          "bytes": 265,
+          "sha256": "74cd28f1afbd35eac41d6988dea44024b6facf5f3fcf5f57b0ee19d47aed705d"
+        }
+      ]
+    }
+  ]
+}

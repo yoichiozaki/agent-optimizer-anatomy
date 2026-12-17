@@ -157,6 +157,17 @@ uv run python -m analysis.evolution --out data/derived/evolution.json
 uv run python -m analysis.baseline_files --out data/derived/baseline-files.json
 ```
 
+### デプロイしたコードとコミットの対応（課金なし）
+
+エージェントのバージョンに残るのは、azd がアップロードしたコードの zip の SHA-256（`content_hash`）だけで、どのコミットから作ったかは残りません。`scripts.agent_code` は、各バージョンの zip を `azd ai agent code download` で取り出し、中のファイルのパス、サイズ、SHA-256 を `data/raw/agent-code.json` に記録します。zip は作業フォルダーから作られていて、gitignore 済みの `obs.local.json`（観測用の接続先）も入っているので、zip 自体は残しません。
+
+`analysis.versioning` は、この記録をエージェントのフォルダーを変えたコミットと突き合わせ、各実行が評価したコードと、各実行のベースラインがどこから来たかをまとめます。記事の第 10 章の数字は `data/derived/versioning.json` から取っています。
+
+```sh
+uv run python -m scripts.agent_code --agent expense-review-agent --versions 1 2 3 4 --out data/raw/agent-code.json
+uv run python -m analysis.versioning --out data/derived/versioning.json
+```
+
 ## ライセンス
 
 MIT

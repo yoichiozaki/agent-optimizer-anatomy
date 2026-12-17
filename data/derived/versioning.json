@@ -1,0 +1,220 @@
+{
+  "generated_by": "agent-optimizer-anatomy: uv run python -m analysis.versioning",
+  "agent_commits": [
+    {
+      "sha": "2cc7792",
+      "committed_at": "2026-12-07T20:42:13+09:00",
+      "subject": "Add the Agent Optimizer anatomy experiment"
+    },
+    {
+      "sha": "c86f08a",
+      "committed_at": "2026-12-07T21:30:37+09:00",
+      "subject": "Add boundary companion lines to each report"
+    },
+    {
+      "sha": "44c73f2",
+      "committed_at": "2026-12-07T21:30:50+09:00",
+      "subject": "Price the foreign companion purchase like a real e-book"
+    },
+    {
+      "sha": "014b09d",
+      "committed_at": "2026-12-07T21:56:19+09:00",
+      "subject": "Submit run A and record what the CLI rewrote"
+    }
+  ],
+  "versions": [
+    {
+      "version": "1",
+      "created_at": "2026-12-07T21:00:53+09:00",
+      "content_hash": "9fc49a30d5c4",
+      "zip_sha256_is_content_hash": true,
+      "zip_entry_times": [
+        "1980-00-00T00:00:00"
+      ],
+      "obs_local_json": "3a1f714649c7",
+      "run_tag": "smoke",
+      "same_tracked_content_as": [
+        "2cc7792"
+      ],
+      "not_tracked": [
+        "obs.local.json"
+      ],
+      "tracked_not_shipped": [
+        ".env.example"
+      ]
+    },
+    {
+      "version": "2",
+      "created_at": "2026-12-07T21:33:14+09:00",
+      "content_hash": "7c90eaf10bb9",
+      "zip_sha256_is_content_hash": true,
+      "zip_entry_times": [
+        "1980-00-00T00:00:00"
+      ],
+      "obs_local_json": "3a1f714649c7",
+      "run_tag": "smoke",
+      "same_tracked_content_as": [
+        "44c73f2"
+      ],
+      "not_tracked": [
+        "obs.local.json"
+      ],
+      "tracked_not_shipped": [
+        ".env.example"
+      ]
+    },
+    {
+      "version": "3",
+      "created_at": "2026-12-07T21:37:13+09:00",
+      "content_hash": "b86537096b4c",
+      "zip_sha256_is_content_hash": true,
+      "zip_entry_times": [
+        "1980-00-00T00:00:00"
+      ],
+      "obs_local_json": "52abfa8a1b6d",
+      "run_tag": "run-a",
+      "same_tracked_content_as": [
+        "44c73f2"
+      ],
+      "not_tracked": [
+        "obs.local.json"
+      ],
+      "tracked_not_shipped": [
+        ".env.example"
+      ]
+    },
+    {
+      "version": "4",
+      "created_at": "2026-12-07T22:44:41+09:00",
+      "content_hash": "b8ecca0dea14",
+      "zip_sha256_is_content_hash": true,
+      "zip_entry_times": [
+        "1980-00-00T00:00:00"
+      ],
+      "obs_local_json": "5fc7561b4552",
+      "run_tag": "run-b",
+      "same_tracked_content_as": [
+        "014b09d"
+      ],
+      "not_tracked": [
+        "obs.local.json"
+      ],
+      "tracked_not_shipped": [
+        ".env.example"
+      ]
+    }
+  ],
+  "jobs": {
+    "run-a": {
+      "job_created_at": "2026-12-07T21:39:46+09:00",
+      "job_updated_at": "2026-12-07T22:26:16+09:00",
+      "minutes": 46.2,
+      "target_version": "3",
+      "datasets": {
+        "training_set": "expense-train:2",
+        "validation_set": "expense-validation:2"
+      },
+      "evaluators": [
+        "task_adherence"
+      ],
+      "baseline_keys": [
+        "current_model",
+        "skills",
+        "system_prompt",
+        "tools"
+      ],
+      "drafts": 10,
+      "first_draft_at": "2026-12-07T21:40:03+09:00",
+      "draft_content_hashes": [
+        "b86537096b4c"
+      ],
+      "drafts_run_target_code": true
+    },
+    "run-b": {
+      "job_created_at": "2026-12-07T22:51:47+09:00",
+      "job_updated_at": "2026-12-07T23:15:47+09:00",
+      "minutes": 23.8,
+      "target_version": "4",
+      "datasets": {
+        "training_set": "expense-train:2"
+      },
+      "evaluators": [
+        "task_adherence"
+      ],
+      "baseline_keys": [
+        "current_model",
+        "skills",
+        "system_prompt",
+        "tools"
+      ],
+      "drafts": 2,
+      "first_draft_at": "2026-12-07T23:01:09+09:00",
+      "draft_content_hashes": [
+        "b8ecca0dea14"
+      ],
+      "drafts_run_target_code": true
+    }
+  },
+  "metadata_yaml": {
+    "as_written": {
+      "commit": "2cc7792",
+      "text": "model: gpt-4.1-mini\ntemperature: 0\ninstruction_file: instructions.md\ntool_file: tools.json\nskill_dir: skills\n",
+      "bytes": 109,
+      "sha": "2d5572643476"
+    },
+    "rewritten": {
+      "commit": "014b09d",
+      "text": "model: gpt-4.1-mini\ninstruction_file: instructions.md\nskill_dir: skills\ntool_file: tools.json\n",
+      "bytes": 94,
+      "sha": "d6db761a276b"
+    },
+    "diff": " model: gpt-4.1-mini\n-temperature: 0\n instruction_file: instructions.md\n-tool_file: tools.json\n skill_dir: skills\n+tool_file: tools.json\n"
+  },
+  "baseline_loads": {
+    "run-a": {
+      "agent_version": "draft-1796647203413",
+      "source": "resolver",
+      "config_fp": "37d3b99e333f",
+      "fingerprints": {
+        "config": "37d3b99e333f",
+        "instructions": "e5b943734acb",
+        "model": "gpt-4.1-mini",
+        "skills": "14803183d280",
+        "temperature": null,
+        "tools": "e9dd009f8305",
+        "tools_schema": "d88e3e3b7976"
+      },
+      "tool_text_chars": 144,
+      "container_metadata_yaml": {
+        "bytes": 109,
+        "sha": "2d5572643476",
+        "matches": "as_written"
+      }
+    },
+    "run-b": {
+      "agent_version": "4",
+      "source": "local",
+      "config_fp": "f6c7f6518fd0",
+      "fingerprints": {
+        "config": "f6c7f6518fd0",
+        "instructions": "e5b943734acb",
+        "model": "gpt-4.1-mini",
+        "skills": "14803183d280",
+        "temperature": null,
+        "tools": "9e30a46e57a2",
+        "tools_schema": "94cdffdef3d9"
+      },
+      "tool_text_chars": 128,
+      "container_metadata_yaml": {
+        "bytes": 94,
+        "sha": "d6db761a276b",
+        "matches": "rewritten"
+      }
+    },
+    "differing_fingerprints": [
+      "config",
+      "tools",
+      "tools_schema"
+    ]
+  }
+}

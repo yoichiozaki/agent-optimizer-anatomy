@@ -14,9 +14,24 @@ Microsoft Foundry の Agent Optimizer が、ホスト型エージェントに対
 | `evals/azure.eval.yaml` | Run B の評価（`azd ai eval init` で作成） |
 | `scripts/` | データ生成、ローカル評価、ジョブ・候補・評価ラン・観測ログの取得、事前見積もり、価格表 |
 | `analysis/` | 生データから記事の数字を出すスクリプト |
-| `data/raw/` | 取得した生データ。サブスクリプション ID などは取り除いてから置く |
+| `data/raw/` | 取得した生データ。接続文字列などの秘密は `scripts/redact.py` で取り除き、Azure の環境を特定できる値は下の表のとおり置き換えてある |
 | `data/derived/` | `analysis/` と `scripts/run_local_eval.py` の出力。`run-a/` と `run-b/` が最適化ジョブの解析、`local-eval/` が手元での評価（較正とホールドアウト）、`figures.json` が記事のグラフの数値 |
 | `notes/discrepancies.md` | ドキュメント間の食い違いと、観測で確かめた結果 |
+
+`data/` では、公開する前に、Azure の環境と手元の PC を特定できる値を次の文字列に置き換えています。置き換えたのは値だけで、同じ値は同じ文字列になります。解析をやり直すと、コミットしてある `data/derived/` と同じものが出ます。
+
+| 置き換え後 | 元の値 |
+|---|---|
+| `<account>` | Foundry（AI Services）のアカウント名。エンドポイントのホスト名に入る |
+| `<project>` | Foundry のプロジェクト名 |
+| `<resource-group>` | リソースグループ名（ポータルの URL に入る） |
+| `<subscription>` | ポータルの URL に base64 で入るサブスクリプション ID |
+| `<agent-identity>` | エージェントのインスタンスの ID（principal ID と client ID） |
+| `<blueprint-principal>`、`<blueprint-client>` | エージェントのブループリントの principal ID と client ID |
+| `<agent-guid>` | Foundry でのエージェントの GUID |
+| `<local-pc>` | 手元で評価を回した PC のホスト名 |
+
+依頼のヘッダーのうち `x-agent-user-id` は、エージェントが受け取った値の SHA-256 の先頭 12 文字だけを記録しています（`main.py`）。手元で評価を回したときに記録したパス（作業ディレクトリーと設定の置き場所）は、リポジトリーのルートからの相対パスにしています。
 
 ## エージェントが記録するもの
 
